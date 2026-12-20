@@ -1,5 +1,5 @@
 # Study Hub
-**Classmate beta · 1.1.1-beta.1**
+**Classmate beta · 1.1.1-beta.2**
 
 Build your own study schedule from your class materials. Choose the tools you use, your daily time budget and how you want to review. The examples use fictional data.
 
