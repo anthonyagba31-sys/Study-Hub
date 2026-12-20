@@ -1,5 +1,5 @@
 # Study Hub
-**Classmate beta · 1.3.0-beta.2**
+**Classmate beta · 1.3.0-beta.3**
 
 Plan your entire GI block from the first class through your final exam. Use Google Calendar for classes, labs and exams, then choose Blackboard or uploaded lecture slides for daily assignments. Choose the tools you use, your daily time budget and how you want to review. The examples use fictional data. Both installation options include the same v4.30-based widget when you choose Planning. The sample plan is a standalone browser exercise.
 
@@ -52,6 +52,8 @@ Your own ChatGPT Site keeps your assignments, progress and custom tasks together
 Your local preview remains separate. If your account lacks Sites, the Planning guide offers a separate self-hosted option. Only that option needs a running server on your own computer. Daily checks for new lecture files require separate setup.
 
 ### Updating and feedback
+
+In this release, a date with an exam and no study tasks shows **Exam day**. The countdown moves to the next exam when the current one ends. Adding a task brings back the usual task count. Existing plans keep their current display until you rebuild them with the updated Planning tools.
 
 Installing a new release is optional. Keep a backup of the old tool outside the project. Move the old tool folder out of skill discovery and install the new copy into the same project. The installer refuses to overwrite an existing tool. Keep your preferences and coursework. A rebuild is a separate choice. Preserve the plan ID and unchanged task IDs, give replacement tasks new IDs and use the same private Site and database for revisions. If you chose self-hosting, stop the server and back up the progress folder before switching builds. Legacy offline checklists have separate progress and do not migrate automatically. An updated tool doesn't silently rewrite an installed widget.
 

@@ -85,8 +85,11 @@ function summary(day){
     else left+=task.minutes;
   }
   const n = day.tasks.length;
+  const examDay = plan.exams.some(e=>e.ordinal===day.ordinal);
+  const focus = examDay ? (day.focus || "").replace(/^\s*rest day\b[\s.:;!·—–-]*/i,'') : day.focus;
   return {count, n, left, total, unknown, percent:n ? Math.round(count/n*100) : 0,
-    remaining:!n ? "Rest day" : count===n ? "All done" : unknown ? (left ? left+" min + untimed" : "Untimed") : left+" min left"};
+    focus:focus || (examDay ? "Exam day" : ""),
+    remaining:!n ? (examDay ? "Exam day" : "Rest day") : count===n ? "All done" : unknown ? (left ? left+" min + untimed" : "Untimed") : left+" min left"};
 }
 function groups(day,layout){
   if (layout==="daily") return [["Daily list",day.tasks]];
@@ -149,7 +152,7 @@ function update(){
  let total=0;taskIds.forEach(id=>{if(done.has(id))total++});
  const pct=n?Math.round(total/n*100):0;
  put("block",total+" of "+n+" tasks");put("overall",pct+"%");$("bar").style.width=pct+"%";
- put("counts",s.count+" of "+s.n+" done · "+s.remaining);
+ put("counts",s.n ? s.count+" of "+s.n+" done · "+s.remaining : s.remaining);
  document.querySelectorAll(".group span").forEach(span=>{
    const controls=span.parentNode.parentNode.querySelectorAll("input");
    span.textContent=Array.from(controls).filter(el=>el.checked).length+" / "+controls.length;
@@ -176,7 +179,7 @@ function go(i){
  }
  const exam=nextExam(day);$("examBox").hidden=!exam;
  if(exam){put("exam",exam.title);put("when",exam.date);put("distance",exam.label)}
- put("focus",day.focus);put("budget",s.total+" / "+plan.minutes+" min");
+ put("focus",s.focus);put("budget",s.total+" / "+plan.minutes+" min");
  $("paceBar").style.width=Math.min(100,s.total/plan.minutes*100)+"%";
  $("paceBar").classList.toggle("over",s.total>plan.minutes);
  const untimed=day.tasks.some(t=>t.minutes===null);
