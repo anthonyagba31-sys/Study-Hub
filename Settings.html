@@ -37,6 +37,9 @@ textarea{font-size:16px;font-weight:450;margin-top:6px;resize:vertical;display:b
 #tagShortcuts summary{font-weight:650;cursor:pointer}
 #tagShortcuts summary:focus-visible{outline:3px solid #e39137;outline-offset:3px}
 #cardPrefs #paceSummary{font-weight:650;color:var(--forest);border-top:1px solid var(--rule);padding-top:10px;margin-top:13px}
+#blockRequest summary{color:#1d684b;font-weight:600;cursor:pointer;margin-top:12px}
+#copyRequest{background:#e0f2e6;border-color:#afcfbf;color:var(--forest);margin-top:12px}
+#copyStatus:empty{display:none}
 [hidden]{display:none!important}
 @media(max-width:850px){main{grid-template-columns:1fr;gap:16px;max-width:700px;padding-top:18px}aside{position:relative;top:auto;padding:20px 23px}h1{margin:15px 0 6px;font-size:35px}.summary{margin:12px 0;padding:10px 0}.summary strong{font-size:16px}.side-actions{display:flex;gap:10px}.side-actions button.save{margin:0}}
 @media(max-width:550px){main{padding:12px}.grid,.grid.triple{grid-template-columns:1fr;gap:11px}.foot{flex-wrap:wrap}.foot .save{width:100%}section,aside{padding:16px}.side-actions{display:grid;grid-template-columns:1fr 1fr}.side-actions button{padding:8px 5px;font-size:14px}.line{gap:9px}.segments{grid-template-columns:1fr 1fr}.toggle{font-size:12px}.toggle span{display:none}h2{font-size:18px}}
@@ -62,6 +65,18 @@ textarea{font-size:16px;font-weight:450;margin-top:6px;resize:vertical;display:b
 <label>Time zone<input id="timezone" list="zones" required autocomplete="off"><datalist id="zones"></datalist></label>
 <label>Minutes per day<input id="minutes" type="number" min="1" max="1440" required></label>
 <label>Exam focus<select id="exam"><option value="both">Both</option><option>NBME</option><option value="in-house">In-house</option></select></label>
+</div>
+</section>
+<section id="sources" hidden>
+<h2 id="sourceTitle">Plan the entire block</h2>
+<p id="dates"><strong>Google Calendar</strong> · Tell Codex which calendar and term to read for classes, labs and exams. If you can’t connect it, provide your schedule.</p>
+<label style="margin-top:14px">Course materials<select id="resourceSource"><option value="files">Local files · upload lecture slides</option><option value="blackboard">Blackboard</option></select></label>
+<p id="slideHelp" aria-live="polite"></p>
+<div id="blockRequest">
+<p>Export settings, attach <strong>choices.json</strong> in your private Codex project, then paste this request.</p>
+<details><summary>Preview the full block request</summary><p id="requestText"></p></details>
+<button type="button" id="copyRequest">Copy full block request</button>
+<p role="status" id="copyStatus"></p>
 </div>
 </section>
 <div class="kicker">Tools in this package</div>
@@ -117,7 +132,7 @@ textarea{font-size:16px;font-weight:450;margin-top:6px;resize:vertical;display:b
 </template>
 <template id="resources">
 <div class="grid">
-<label>Course materials<select id="resourceSource"><option value="files">Local files</option><option value="blackboard">Blackboard</option></select></label>
+
 <label>Notability<select id="notability"><option value="false">Skip</option><option value="true">Preview filing list</option></select></label>
 </div>
 <p>Review additions and replacements before filing. Keep annotated originals.</p>
@@ -126,7 +141,7 @@ textarea{font-size:16px;font-weight:450;margin-top:6px;resize:vertical;display:b
 const SCOPE=["planning","videos","flashcards","practice","resources"];
 const $=id=>document.getElementById(id);
 const spec={
- planning:['Planning & widget','M3 5h18v16H3ZM7 3v4M17 3v4M3 10h18M7 14h3M14 14h3M7 17h3',['layout','theme']],
+ planning:['Planning & widget','M3 5h18v16H3ZM7 3v4M17 3v4M3 10h18M7 14h3M14 14h3M7 17h3',['layout','theme','resourceSource']],
  videos:['Video review','M3 5h18v14H3ZM10 9l5 3-5 3Z',['provider','videos','speed']],
  flashcards:['Flashcards','M6 8h15v12H6ZM3 16V4h14M10 12h7M10 16h4',['cards','newCards','yield','yieldMode','yieldTags','includeUntagged']],
  practice:['Practice','M5 3h14v18H5ZM9 8h6M9 12h6M9 16h2',[]],
@@ -134,7 +149,7 @@ const spec={
 };
 const filters={yieldMode:'all',yieldTags:[],includeUntagged:false};
 const defaults={course:'My block',timezone:'America/Chicago',minutes:60,exam:'both',layout:'resources',theme:'forest',provider:'none',videos:'clips',speed:1,cards:'off',newCards:null,yield:'balanced',...filters,resourceSource:'files',notability:false,modules:SCOPE};
-const fields=['course','timezone','minutes','exam',...SCOPE.flatMap(k=>spec[k][2])];
+const fields=[...new Set(['course','timezone','minutes','exam',...SCOPE.flatMap(k=>spec[k][2])])];
 for(const k of SCOPE){
  const [name,path]=spec[k],section=document.createElement('section');
  section.dataset.key=k;
@@ -181,8 +196,36 @@ function getValue(f){
  return $(f).type==='number'?Number(v):v;
 }
 const selected=()=>SCOPE.filter(k=>$('on-'+k).checked);
+function showSources(use){
+ const plan=use.includes('planning'), materials=use.includes('resources');
+ $('sources').hidden=!plan&&!materials;
+ $('sourceTitle').textContent=plan?'Plan the entire block':'Lecture slides';
+ $('dates').hidden=$('blockRequest').hidden=!plan;
+ $('copyStatus').textContent='';
+ const blackboard=getValue('resourceSource')==='blackboard';
+ $('slideHelp').textContent=blackboard
+   ?'Tell Codex your Blackboard course and lecture folder. Sign in with your own account when prompted.'
+   :'Upload your lecture slides in Codex or give it a private folder to read.';
+ const raw=$('course').value.trim();
+ const course=!raw||raw==='My block'?'GI block':(/\bblock$/i.test(raw)?raw:raw+' block');
+ const source=blackboard?'Read slides only from the Blackboard course and lecture folders I identify.':'Use only my uploaded lecture slides or the private folder I identify. Do not access Blackboard.';
+ $('requestText').textContent='Plan my entire '+course+' from the first class through the final exam using choices.json. Read only relevant classes, labs and exams in my Google Calendar. '+source+' Ask for missing details. Show each week and its daily tasks, cite slides, and flag missing materials and days over budget. Make a new local draft for review. Leave accounts, Anki, existing plans and widgets unchanged.';
+}
+$('copyRequest').onclick=async()=>{
+ const message=$('requestText');
+ try{
+  await navigator.clipboard.writeText(message.textContent);
+  $('copyStatus').textContent='Copied. Paste with your exported choices.json in Codex.';
+ }catch{
+  message.closest('details').open=true;
+  const r=document.createRange();r.selectNodeContents(message);
+  const selection=getSelection();selection.removeAllRanges();selection.addRange(r);
+  $('copyStatus').textContent='Request selected. Copy and paste it into Codex.';
+ }
+};
 function refresh(){
  const use=selected();
+ showSources(use);
  const active=use.filter(k=>(k!=='videos'||getValue('provider')!=='none')&&(k!=='flashcards'||getValue('cards')!=='off'));
  for(const k of SCOPE){
  const area=$('area-'+k);area.hidden=!use.includes(k);
@@ -261,7 +304,7 @@ $('settings').onsubmit=ev=>{
  validate(d);
  const url=URL.createObjectURL(new Blob([JSON.stringify(d,null,2)],{type:'application/json'}));
  const a=document.createElement('a');a.href=url;a.download='choices.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),3000);
- notify('Give choices.json to Codex to apply these settings to your project.')
+ notify(d.modules.includes('planning')?'Attach choices.json in Codex and use Copy full block request.':'Give choices.json to Codex to apply these settings to your project.')
  }catch(err){notify(err.message)}
 };
 apply(defaults);

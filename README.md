@@ -1,18 +1,18 @@
 # Study Hub
-**Classmate beta · 1.3.0-beta.1**
+**Classmate beta · 1.3.0-beta.2**
 
-Build your own study schedule from your class materials. Choose the tools you use, your daily time budget and how you want to review. The examples use fictional data. Both installation options include the same v4.30-based widget when you choose Planning. The sample plan is a standalone browser exercise.
+Plan your entire GI block from the first class through your final exam. Use Google Calendar for classes, labs and exams, then choose Blackboard or uploaded lecture slides for daily assignments. Choose the tools you use, your daily time budget and how you want to review. The examples use fictional data. Both installation options include the same v4.30-based widget when you choose Planning. The sample plan is a standalone browser exercise.
 
-### Try it on your computer
+### Get started
 
 1. On GitHub choose **Code → Download ZIP**. If a classmate sent you a ZIP, start with that.
 2. Extract the whole folder. Double-click **Start-Here.html** in the extracted folder. Keep the files together. GitHub’s file view shows source code.
-3. Choose **Open sample plan**. Select January 4, then check off *Trace the digestive tract*. The remaining time should fall from 45 to 30 minutes. Switch between **By resource** and **Daily list**. Checkmarks belong to your browser.
+3. For your own block, follow **Install → Preferences → GI block plan → iPhone**. To try the optional offline example, choose **Try a sample day**. Select January 4, then check off *Trace the digestive tract*. The remaining time should fall from 45 to 30 minutes. Switch between **By resource** and **Daily list**. Checkmarks belong to your browser.
 4. Try **Update-Demo.html** for a simulation of a voluntary update, or **Sample-Quiz.html** for a practice run. No account or installation is needed for these examples.
 
 ### Set up your course
 
-You need Codex on a computer, Python 3.9 or newer with time zone support, and your own lecture files. Setup uses Node 24 or newer. To sync your iPhone with your own private plan, you’ll need Scriptable, [ChatGPT Sites access](https://help.openai.com/en/articles/20001339-creating-and-using-chatgpt-sites) and a private way to transfer a Site credential to your iPhone. Each learner uses a separate private folder. No GitHub repository of your own is required.
+You need Codex on a computer, Python 3.9 or newer with time zone support, and your own Blackboard access or lecture files. Setup uses Node 24 or newer. To sync your iPhone with your own private plan, you’ll need Scriptable, [ChatGPT Sites access](https://help.openai.com/en/articles/20001339-creating-and-using-chatgpt-sites) and a private way to transfer a Site credential to your iPhone. Each learner uses a separate private folder. No GitHub repository of your own is required.
 
 | Pick one | What to extract |
 | --- | --- |
@@ -21,11 +21,16 @@ You need Codex on a computer, Python 3.9 or newer with time zone support, and yo
 
 Open a new folder such as **My GI Block** in Codex, away from this download. Give Codex the path to your extracted tool folder and ask
 
-> Install the attached tools in this project only, using the included install.py. Show the installed version. Leave my other projects and accounts alone.
+> Install the attached tools in this project only, using the included install.py. Show the installed version. If Planning is included, ask which Google Calendar and slide source to use for my entire GI block. Wait for my choices before accessing any account. Leave my other projects alone.
 
-Open the project again if needed. Open Settings.html in your extracted tool, export choices.json and give it to Codex with the dates and one lecture you’re authorized to use. For individual tools import your latest profile before editing. Get a first draft by asking
+### Plan your entire GI block
 
-> Apply my settings. Use only this lecture and my dates to build one study day and show me the source slides, gaps and anything over budget. Keep my accounts and Anki unchanged. If Planning is enabled, make a local preview of my personal dashboard in a new folder.
+1. Reopen the project if needed. In your extracted Study Hub or Study Planning folder, open **Settings.html**. Import your latest profile first if you have one. Enter your course, time zone and daily budget. Keep Planning enabled.
+2. Choose **Blackboard** to use your own authorized GI course and lecture folders, or **Local files** to upload slides or provide a private folder. Export **choices.json** and attach it in your private Codex project. Keep files and sign-in details off GitHub.
+3. Name the GI calendar and term. Allow Codex to read GI dates in **Google Calendar**. If access is unavailable, share your course schedule or an exported calendar. For Blackboard, specify the course and folder. If you chose Local files, attach your slides.
+4. In **Start-Here.html → GI block plan**, copy the plan request, or use the matching request in Settings. Review all weeks, source references and gaps before publishing. Saving preferences alone does not connect accounts or schedule checks.
+
+> Plan my entire GI block from the first class through the final exam using choices.json. Read only my GI classes, labs and exams in Google Calendar. Use the slide source I selected. For Blackboard, read only my authorized GI lecture folders. For Local files, use only the slides I upload. Ask for any missing course or date details. Show each week and its daily tasks, cite slides, and flag missing materials and days over budget. Make a new local draft for review. Leave my accounts, Anki, existing plans and widgets unchanged.
 
 - **Videos** use your own access. Review lecture objectives first, then check access and mute before playback. A transcript alone doesn't establish that a clip was watched.
 - **Flashcards** start off. Choose AnKing, in-house, both or neither. Choose exact yield tags or include every tier. A daily cap applies across chosen sources. Blank leaves new cards uncapped. Zero holds new work. Review the suggested matches before using them.
