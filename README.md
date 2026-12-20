@@ -1,5 +1,5 @@
 # Study Hub
-**Classmate beta · 1.2.0-beta.1**
+**Classmate beta · 1.3.0-beta.1**
 
 Build your own study schedule from your class materials. Choose the tools you use, your daily time budget and how you want to review. The examples use fictional data. Both installation options include the same v4.30-based widget when you choose Planning. The sample plan is a standalone browser exercise.
 
@@ -12,7 +12,7 @@ Build your own study schedule from your class materials. Choose the tools you us
 
 ### Set up your course
 
-You need Codex on a computer, Python 3.9 or newer with time zone support, and your own lecture files. The personal dashboard needs Node 24 or newer. Phone sync also needs Scriptable and your own private HTTPS connection. Each learner uses a separate private folder. No GitHub repository of your own is required.
+You need Codex on a computer, Python 3.9 or newer with time zone support, and your own lecture files. Setup uses Node 24 or newer. To sync your iPhone with your own private plan, you’ll need Scriptable, [ChatGPT Sites access](https://help.openai.com/en/articles/20001339-creating-and-using-chatgpt-sites) and a private way to transfer a Site credential to your iPhone. Each learner uses a separate private folder. No GitHub repository of your own is required.
 
 | Pick one | What to extract |
 | --- | --- |
@@ -32,18 +32,23 @@ Open the project again if needed. Open Settings.html in your extracted tool, exp
 - **Study plans** are drafts. Check coverage against your slides, course objectives and instructor updates. The materials here contain no official course content or commercial assets.
 - **Privacy** matters. Keep real course files, login details, choices, progress and exports out of this repository. Use your own approved services. A project folder is separate from this download. Materials provided to external services remain subject to their data policies.
 
-### Pair your own iPhone
+### Publish your private plan and pair your iPhone
 
-Keep the dashboard service running on your computer while syncing. Each student has a separate address and progress folder. GitHub supplies the tools. It does not run the service or store your checkmarks.
+Your own ChatGPT Site keeps your assignments, progress and custom tasks together. You can turn off your computer after pairing. GitHub distributes the kit. Each student creates their Site separately.
 
-1. Ask Codex to follow the Planning guide to set up a dedicated private HTTPS address on your devices, then build the paired version with the same plan ID and progress folder. Open the private startup link on your computer. Keep the link secret.
-2. Select **Widget → Download widget**. Transfer **Study_Hub.js** privately to your iPhone and import it into Scriptable as a new script. Choose **Create pairing code** on the computer. Run the script on your phone and enter the code within ten minutes.
-3. Add a large Scriptable Home Screen widget. Use **Edit Widget** to select the script. Tap the background to open the dashboard. Try **By resource** or **Daily list** and set your colors.
-4. Check a task on your phone and look for the change in the open browser. Undo it there and refresh the widget. Checks and custom tasks sync when the widget runs. Your computer must be awake and reachable. Pairing a replacement phone disconnects the previous one. The phone link expires after 90 days.
+> Use the Planning module’s private Site guide to create and publish a new owner-only ChatGPT Site for my reviewed study plan under my account. Verify it’s private, then help me activate it and pair my own v4.30 Scriptable widget. Leave existing plans, scripts and Anki alone.
+
+1. Open your new Site while signed in. Find the setup code in the local **PRIVATE-SETUP.txt** file and enter it on the Site within 24 hours. Keep the file private.
+2. Choose **Widget → Download widget**. Save **Study_Hub.js** in iCloud Drive → Scriptable under a new name. Run it on your iPhone. Confirm it shows your private Site address.
+3. Choose **Create pairing code** on your Site. Paste the code into the first field in Scriptable within ten minutes. Ask Codex for a private handoff of this Site’s service token to the second field. This is a sensitive credential for the whole Site. Never put it in chat, a script, a screenshot or this repository. Use only your own trusted devices. If a private transfer is unavailable, stop at the browser plan.
+4. Add a large Scriptable Home Screen widget. Choose **Edit Widget** and select your script. Tap its background to see the dashboard. Try **By resource** or **Daily list** and set your colors.
+5. Check a task on the phone. Undo it in your open Site and refresh the widget. Test a custom task too. The phone syncs on actions and refreshes. Pairing replaces a previous phone and lasts 90 days. **Disconnect widget** revokes progress access. For a lost device, also rotate that Site’s credential.
+
+Your local preview remains separate. If your account lacks Sites, the Planning guide offers a separate self-hosted option. Only that option needs a running server on your own computer. Daily checks for new lecture files require separate setup.
 
 ### Updating and feedback
 
-Installing a new release is optional. Keep a backup of the old tool outside the project. Move the old tool folder out of skill discovery and install the new copy into the same project. The installer refuses to overwrite an existing tool. Keep your preferences and coursework. A rebuild is a separate choice. Preserve the plan ID and unchanged task IDs, give replacement tasks new IDs, and stop the server and back up your progress folder before switching builds. Reuse that folder and the same private address. Legacy offline checklists have separate progress and do not migrate automatically. An updated tool doesn't silently rewrite an installed widget.
+Installing a new release is optional. Keep a backup of the old tool outside the project. Move the old tool folder out of skill discovery and install the new copy into the same project. The installer refuses to overwrite an existing tool. Keep your preferences and coursework. A rebuild is a separate choice. Preserve the plan ID and unchanged task IDs, give replacement tasks new IDs and use the same private Site and database for revisions. If you chose self-hosting, stop the server and back up the progress folder before switching builds. Legacy offline checklists have separate progress and do not migrate automatically. An updated tool doesn't silently rewrite an installed widget.
 
 Send the organizer the beta version, device, step, expected result and actual result. Use the example files if possible. Please leave out screenshots of private information, personal decks and lecture material.
 
