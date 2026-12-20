@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>Study practice</title>
+<style>
+:root{--ink:#173b32;--muted:#51695f;--light:#edf3ed;--forest:#114736;--accent:#a5ecc1;--rule:#d6e2d9;--paper:#fffefa;--bad:#982e22}
+*{box-sizing:border-box}body{margin:0;background:#f1f4ec;color:var(--ink);font:16px/1.5 system-ui,-apple-system,sans-serif;overflow-wrap:anywhere}header,main,footer{width:min(92%,780px);margin:auto}
+header,.row,.actions,.progress,.choices button,.bar{display:flex;align-items:center;gap:12px}.row,.bar,header{justify-content:space-between}.row,.actions{flex-wrap:wrap}
+header{padding:26px 0}header .label{display:flex;align-items:center;gap:12px;font-size:17px;font-weight:730;letter-spacing:-.4px}header svg{width:35px;height:35px;background:var(--forest);padding:7px;border-radius:10px}
+h1,h2,h3,p{margin:0 0 14px}h1{font:500 clamp(2.05rem,6vw,3.4rem)/1.1 Georgia,serif;letter-spacing:-1.2px}h2{font-size:clamp(1.3rem,4vw,1.65rem);line-height:1.28;letter-spacing:-.45px}h3{font-size:1.06rem}small,.sub,footer{font-size:.89rem;color:var(--muted)}.eyebrow{font-size:.76rem;font-weight:760;text-transform:uppercase;letter-spacing:1.4px;color:#29694e}
+.panel{background:var(--paper);border-radius:23px;padding:clamp(18px,4vw,34px);margin-bottom:16px;border:1px solid var(--rule)}
+.hero{background:linear-gradient(125deg,#134b38,#103930);color:#fffdf6;border:0;position:relative;isolation:isolate;overflow:hidden;padding-block:38px}
+.hero:after{content:"";position:absolute;right:-155px;top:-250px;width:520px;height:560px;z-index:-1;opacity:.36;background:repeating-radial-gradient(ellipse,transparent 0 13px,#71b48d60 14px,transparent 15px);transform:rotate(-22deg)}
+.hero .eyebrow{color:var(--accent)}.hero p:last-child{color:#c9e4d6;margin:0}.grid{display:grid;gap:16px;grid-template-columns:1fr 1fr}.grid .panel{display:flex;flex-direction:column}.grid p{flex-grow:1;color:var(--muted)}.symbol{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:#dbf1df;margin-bottom:18px;color:var(--forest)}.symbol.gold{background:#ffe8bc}.symbol svg{width:25px;height:25px}
+button{font:inherit;font-size:.95rem;font-weight:650;min-height:46px;line-height:1.4;padding:12px 18px;border-radius:13px;border:1px solid var(--rule);background:#fff;color:var(--ink);cursor:pointer}button.primary{background:var(--forest);color:white;border-color:var(--forest)}button:hover{box-shadow:inset 0 0 0 2px #539a6c77}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #b46514;outline-offset:4px}button:disabled{opacity:.48;cursor:default}.choices{display:grid;gap:10px;margin:22px 0}.choices button{text-align:left;justify-content:start;padding:13px;letter-spacing:0;min-width:0}.choices button span:last-child{min-width:0}.choices b{border-radius:9px;background:var(--light);min-width:32px;height:32px;display:grid;place-items:center}.choices .picked{border-color:#39825b;background:#e7f5e9;box-shadow:0 0 0 1px #39825b}.choices .picked b{background:var(--forest);color:white}.choices .bad{border-color:#be4c3b;background:#fff1e9}.choices button:disabled{opacity:1}
+.progress{margin-bottom:22px}.track{height:7px;flex:1;overflow:hidden;border-radius:10px;background:var(--light)}.track i{display:block;height:100%;background:#3a9866;border-radius:10px}.number{font-variant-numeric:tabular-nums;font-weight:700}#clock{background:#ffe9c3;border-radius:20px;padding:5px 14px}
+.good,.bad{font-weight:bold;color:#146342}.bad{color:var(--bad)}.box,details{background:var(--light);padding:17px;margin-bottom:18px;border-radius:13px}.box.missed{background:#fff0e7}.box p:last-child,details p:last-child{margin-bottom:0}.box .source{margin:14px 0 0;border-top:1px solid #1645322b;padding-top:10px}.source p{font-size:.93rem}summary{color:#145034;font-weight:680;cursor:pointer}details[open] summary{margin-bottom:10px}.source a{display:inline-block;margin-top:12px;color:#135334}footer{padding:6px 0 34px;text-align:center}
+.bar{border-bottom:1px solid var(--rule);padding:10px 0}.bar:last-child{border:0}.bar span:last-child{white-space:nowrap}p.sub{margin-top:10px}.jump{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}.jump button{padding:6px 11px;min-width:40px;min-height:40px}.jump .answered{background:#ddf1e4}.jump [aria-current=true]{box-shadow:inset 0 0 0 2px var(--forest)}main:focus{outline:none}
+@media(max-width:580px){header{padding:17px 0}.grid{display:block}.hero{padding-block:27px}.symbol{margin-bottom:12px}.actions button{flex-grow:1}.panel{border-radius:18px}.choices button{font-size:1rem}.actions{gap:7px}.row{gap:9px}}
+</style>
+</head>
+<body>
+<header><span class="label"><svg viewBox="0 0 24 24" fill="none" stroke="#abf2c6" stroke-width="2" aria-hidden="true"><path d="M3 4h7l2 2 2-2h7v15h-7l-2 2-2-2H3ZM12 6v14"/></svg> Study practice</span><small id="mode">Private session</small></header>
+<main id="app" tabindex="-1"></main>
+<footer>Saved in this tab only. Reloading clears your answers.</footer>
+<script type="application/json" id="bank">{"title": "Reading a route map", "minutes": 5, "sources": [{"id": "map-1", "title": "Map club \u00b7 Field notes", "unit": "slide", "page": 1, "evidence": "On the practice map blue circles mark water, green triangles mark shelters, and dashed paths mark foot trails."}, {"id": "map-2", "title": "Map club \u00b7 Field notes", "unit": "slide", "page": 2, "evidence": "Each full grid square represents 200 meters along one side. Measure a trail by adding the length of each segment."}, {"id": "map-3", "title": "Map club \u00b7 Field notes", "unit": "slide", "page": 3, "evidence": "North is at the top. East is right and west is left. Returning along the same path reverses the order and direction of every segment."}], "questions": [{"id": "map-q1", "topic": "Legend", "source": "map-1", "prompt": "Which symbol marks a shelter on the practice map?", "choices": ["A blue circle", "A dashed path", "A green triangle", "A blue triangle"], "answer": "C", "hint": "Look for the marker in the same color as the trees.", "rationale": "The legend pairs shelter with a green triangle. A blue circle marks water, and a dashed path marks a trail."}, {"id": "map-q2", "topic": "Distance", "source": "map-2", "prompt": "A straight path follows the edges of three full grid squares. How far does it run?", "choices": ["200 m", "300 m", "600 m", "900 m"], "answer": "C", "hint": "Multiply the number of edges by the length of one edge.", "rationale": "Three full edges at 200 meters each give 600 meters."}, {"id": "map-q3", "topic": "Direction", "source": "map-3", "prompt": "You walk one block east, then two blocks north. Which direction starts your return along the same route?", "choices": ["South", "North", "East", "West"], "answer": "A", "hint": "Reverse the last part of the walk first.", "rationale": "The final outbound segment runs north. Retracing it takes you south before you turn west."}, {"id": "map-q4", "topic": "Distance", "source": "map-2", "prompt": "A trail follows two grid edges, then turns and follows another half edge. What distance should you record?", "choices": ["250 m", "400 m", "450 m", "500 m"], "answer": "D", "hint": "Include the half edge after the turn.", "rationale": "Two complete edges cover 400 meters. Half an edge adds 100 meters for a total of 500 meters."}, {"id": "map-q5", "topic": "Legend", "source": "map-1", "prompt": "You need water. What should you find on the map?", "choices": ["A dashed path", "A blue circle", "A green triangle", "A green circle"], "answer": "B", "hint": "Look for a round symbol.", "rationale": "A blue circle marks water on this map. A green triangle would take you to a shelter."}], "bankSha256": "3f5772495437b9eb19a5c92ef229001c0096e633b0dace0d01aa9831cd35c31b"}</script>
+<script>
+"use strict";
+const bank=JSON.parse(document.getElementById('bank').textContent);
+document.title=bank.title+' · Study practice';
+const app=document.getElementById('app'), label=document.getElementById('mode');
+const sources=new Map(bank.sources.map(s=>[s.id,s]));
+let questions,answers,mode,index,submitted,showHint,deadline,ticker,finished,misses;
+const e=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const btn=(action,text,primary=false,off=false)=>'<button type="button" data-act="'+action+'" class="'+(primary?'primary':'')+'" '+(off?'disabled':'')+'>'+text+'</button>';
+const letter=i=>'ABCDEF'[i];
+const choice=(q,val)=>val==null?'Unanswered':val+' · '+e(q.choices[val.charCodeAt(0)-65]);
+const count=()=>answers.filter(Boolean).length;
+function display(html,focus=true){
+ app.innerHTML=html;
+ if(focus){window.scrollTo(0,0);app.focus({preventScroll:true})}
+}
+function startPage(){
+ clearInterval(ticker);finished=true;label.textContent='Private session';
+ const n=bank.questions.length, topics=new Set(bank.questions.map(q=>q.topic)).size;
+ const icon=(path,gold='')=>'<div class="symbol '+gold+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+path+'</svg></div>';
+ display('<section class="hero panel"><p class="eyebrow">Choose your session</p><h1>'+e(bank.title)+'</h1><p>'+n+' question'+(n===1?'':'s')+' &nbsp;·&nbsp; '+topics+' topic'+(topics===1?'':'s')+'</p></section>'+
+ '<div class="grid"><section class="panel">'+icon('<path d="M3 5h18v15H3ZM7 10h10M7 15h5"/>')+'<h2>Guided practice</h2><p>Take one question at a time. Check your reasoning against the source after each answer.</p>'+btn('drill','Start practice →',true)+'</section>'+
+ '<section class="panel">'+icon('<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6M12 2v3"/>','gold')+'<h2>Timed exam</h2><p>Finish in '+bank.minutes+' min. Revisit any answer before submitting. The timer submits automatically.</p>'+btn('exam','Start exam →')+'</section></div>');
+}
+function start(kind,list){
+ questions=list; mode=kind;answers=Array(list.length).fill(null);index=0;submitted=false;showHint=false;finished=false;
+ label.textContent=kind==='exam'?'Timed exam':'Guided practice';
+ if(kind==='exam'){deadline=Date.now()+bank.minutes*60000;ticker=setInterval(tick,250)}
+ question();
+}
+function timeRemaining(){
+ const secs=Math.max(0,Math.ceil((deadline-Date.now())/1000));
+ return Math.floor(secs/60)+':'+String(secs%60).padStart(2,'0');
+}
+function tick(){
+ if(finished||mode!=='exam')return;
+ if(Date.now()>=deadline){results(true);return}
+ const clock=document.getElementById('clock');if(clock)clock.textContent=timeRemaining();
+}
+function source(q){
+ const s=sources.get(q.source);
+ const pdf=s.file?'<a target="_blank" rel="noopener noreferrer" href="'+s.file.split('/').map(encodeURIComponent).join('/')+'#page='+s.page+'">Open cited PDF page ↗</a>':'';
+ return '<details class="source"><summary>'+e(s.title)+' · '+s.unit+' '+s.page+'</summary><p>'+e(s.evidence)+pdf+'</p></details>';
+}
+function rationale(q,a){
+ let status=a===q.answer?'Correct':a?'Incorrect':'Unanswered';
+ return '<div class="box '+(a===q.answer?'':'missed')+'"><p class="'+(a===q.answer?'good':'bad')+'">'+status+'</p>'+
+ (a!==q.answer?'<p>Your choice · '+choice(q,a)+'</p>':'')+
+ '<p><b>Answer · '+choice(q,q.answer)+'</b></p><p>'+e(q.rationale)+'</p>'+source(q)+'</div>';
+}
+function question(){
+ const q=questions[index],a=answers[index],exam=mode==='exam',last=index===questions.length-1;
+ let html='<section class="panel"><div class="row"><span class="eyebrow">'+(exam?'Exam':e(q.topic))+'</span>'+
+ (exam?'<span class="number" id="clock" role="timer">'+timeRemaining()+'</span>':'')+'</div><div class="progress"><span class="number">'+(index+1)+' / '+questions.length+'</span><div class="track"><i style="width:'+100*(index+1)/questions.length+'%"></i></div></div>'+
+ '<h2>'+e(q.prompt)+'</h2><div class="choices" role="group" aria-label="Answer options">'+q.choices.map((v,i)=>{
+ const pick=letter(i),chosen=a===pick;
+ return '<button data-act="pick-'+pick+'" aria-pressed="'+chosen+'" '+(submitted?'disabled':'')+' class="'+(submitted&&q.answer===pick?'picked':chosen?submitted?'bad':'picked':'')+'"><b>'+pick+'</b><span>'+e(v)+'</span></button>'
+ }).join('')+'</div>';
+ if(submitted)html+=rationale(q,a);
+ if(!exam&&!submitted&&showHint)html+='<div class="box">'+e(q.hint)+'</div>';
+ html+='<div class="row actions">';
+ if(exam)html+=btn('back','Previous',false,index===0)+btn('review','Review exam',last)+(last?'':btn('next','Next →',true));
+ else if(submitted)html+=btn('next',last?'See results':'Next question →',true);
+ else html+=(!showHint&&q.hint?btn('hint','Hint'):'')+btn('skip','Skip')+btn('check','Check answer',true,!a);
+ html+='</div></section>';
+ if(exam)html+='<section class="panel"><strong>'+count()+' of '+questions.length+' answered</strong><div class="jump">'+questions.map((_,i)=>'<button data-act="go-'+i+'" class="'+(answers[i]?'answered':'')+'" aria-current="'+(index===i)+'" aria-label="Question '+(i+1)+(answers[i]?', answered':', unanswered')+'">'+(i+1)+'</button>').join('')+'</div></section>';
+ display(html)
+}
+function review(){
+ const n=questions.length-count(),first=answers.indexOf(null);
+ display('<section class="panel"><div class="row"><h2>Review exam</h2><span id="clock" role="timer" class="number">'+timeRemaining()+'</span></div><p>'+count()+' of '+questions.length+' answered. '+(n?n+' unanswered will receive no credit.':'You can still change your choices.')+'</p><div class="actions">'+btn('go-'+(n?first:index),n?'First unanswered':'Back to exam')+btn('submit','Submit exam',true)+'</div></section>')
+}
+function results(timeout=false){
+ finished=true;clearInterval(ticker);label.textContent='Results';
+ misses=questions.filter((q,i)=>answers[i]!==q.answer);
+ const correct=questions.length-misses.length,skipped=questions.length-count(),wrong=misses.length-skipped;
+ const topics=new Map();
+ questions.forEach((q,i)=>{
+ const t=topics.get(q.topic)||{ok:0,total:0,skipped:0};t.total++;
+ if(q.answer===answers[i])t.ok++;if(!answers[i])t.skipped++;topics.set(q.topic,t)
+ });
+ const byTopic=[...topics.entries()].sort((a,b)=>a[1].ok/a[1].total-b[1].ok/b[1].total);
+ display('<section class="hero panel"><p class="eyebrow">'+(timeout?'Time expired · Auto-submitted':'Session complete')+'</p><h1>'+Math.round(100*correct/questions.length)+'% correct</h1><p>'+correct+' correct · '+wrong+' incorrect · '+skipped+' unanswered</p></section>'+
+ '<section class="panel"><h2>Review by topic</h2>'+byTopic.map(([name,t])=>'<div class="bar"><strong>'+e(name)+'</strong><span>'+t.ok+'/'+t.total+' correct · '+t.skipped+' skipped</span></div>').join('')+'<p class="sub">These results cover this attempt only. Small samples can be misleading.</p>'+
+ '<div class="actions">'+(misses.length?btn('retry','Practice missed items',true)+btn('export','Export missed topics'):'')+btn('home','Start over')+'</div><p class="sub">'+(misses.length?'Keep your export private. It includes missed and skipped topics, source references, session type and quiz version. Retrying starts a new attempt.':'')+'</p></section>'+
+ '<section class="panel"><h2>Answer review</h2>'+questions.map((q,i)=>'<article><h3>'+(i+1)+'. '+e(q.prompt)+'</h3>'+rationale(q,answers[i])+'</article>').join('')+'</section>')
+}
+function exportMisses(){
+ const data={schema:'study-hub.misses.v1',bankSha256:bank.bankSha256,mode,items:questions.flatMap((q,i)=>{
+ if(answers[i]===q.answer)return [];
+ const s=sources.get(q.source);return [{questionId:q.id,topic:q.topic,status:answers[i]?'incorrect':'unanswered',sourceId:q.source,unit:s.unit,page:s.page}]
+ })};
+ const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
+ const a=document.createElement('a');a.href=url;a.download='missed-topics.json';a.click();
+ setTimeout(()=>URL.revokeObjectURL(url),2000)
+}
+app.addEventListener('click',ev=>{
+ const target=ev.target.closest('[data-act]');if(!target)return;
+ if(!finished&&mode==='exam'&&Date.now()>=deadline){results(true);return}
+ const act=target.dataset.act;
+ if(act==='drill'||act==='exam')return start(act,bank.questions);
+ if(act==='retry')return start('drill',misses);
+ if(act==='home')return startPage();
+ if(act==='export')return exportMisses();
+ if(act==='review')return review();
+ if(act==='submit')return results();
+ if(act.startsWith('pick-')){
+ answers[index]=act.slice(5);question();
+ const picked=app.querySelector('[aria-pressed=true]');if(picked)picked.focus({preventScroll:true});return
+ }
+ if(act==='hint')showHint=true;
+ if(act==='check'||act==='skip'){if(act==='skip')answers[index]=null;submitted=true}
+ if(act==='next'){if(index===questions.length-1)return results();index++;showHint=false;submitted=false}
+ if(act==='back')index--;
+ if(act.startsWith('go-'))index=Number(act.slice(3));
+ question()
+});
+document.addEventListener('visibilitychange',tick);
+startPage();
+</script>
+</body>
+</html>

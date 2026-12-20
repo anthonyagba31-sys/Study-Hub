@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer"><title>Study plan</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#192824;background:#f6f7f2;font:15px/1.45 system-ui,sans-serif;--deep:#103E34;--panel:#1F5949;--mint:#ADF3CF;--soft:#DFEFE5;--accent:#15674E;--line:#dfe5e0;--muted:#54635e}button,a,input,select,textarea{font:inherit;color:inherit}button,select,a,input{cursor:pointer;touch-action:manipulation}button,select{border:1px solid var(--line);background:white;border-radius:12px;padding:10px 15px;font-size:14px;font-weight:600}button:hover:not(:disabled),a:hover{background:var(--soft)}button:disabled{opacity:.32;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #c38c24;outline-offset:2px}h1,h2,h3,p{margin:0;overflow-wrap:anywhere}h1{font:500 clamp(30px,4vw,48px)/1.13 Georgia,serif;letter-spacing:-.045em}h2{font-size:23px;letter-spacing:-.035em}h3{font-size:16px;letter-spacing:-.02em}small,.sub{font-size:13px;color:var(--muted)}.cap{font-weight:700;letter-spacing:.13em;text-transform:uppercase;font-size:11px}.row,nav{display:flex;align-items:center;gap:10px;justify-content:space-between}.flex{display:flex;align-items:center;gap:8px}.shell{max-width:1110px;padding:0 24px;margin:auto}nav{min-height:84px}.brand{font-size:17px;font-weight:700;letter-spacing:-.04em;color:var(--deep)}.icon{width:33px;height:33px;background:var(--deep);border-radius:12px;display:grid;place-items:center}.icon svg{width:22px;stroke:var(--mint);stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}.local{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:13px;margin-right:6px}.local:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent)}
+header{background:var(--deep);color:white;border-radius:26px;position:relative;overflow:hidden;padding:34px;display:grid;grid-template-columns:1fr 246px;gap:32px;align-items:center}header:before{content:"";display:block;position:absolute;right:-100px;top:-260px;width:590px;height:680px;transform:rotate(50deg);background:repeating-radial-gradient(ellipse 58% 35% at center,transparent 0 15px,var(--mint) 16px 17px);opacity:.12}header>*{position:relative}header .cap{color:var(--mint);margin-bottom:11px}.summary{background:var(--panel);padding:18px 20px;border-radius:18px}.summary .cap{margin-bottom:4px}.summary strong{font-size:24px;letter-spacing:-.05em}.summary p{font-size:14px;color:#fff}.track{height:7px;background:var(--soft);border-radius:6px;overflow:hidden}.fill{height:100%;background:var(--accent);transition:width .18s ease}.summary .track{margin:13px 0 8px;background:#ffffff33}.summary .fill{background:var(--mint)}.summary .pct{color:var(--mint);font-weight:700}
+main{display:grid;grid-template-columns:minmax(0,1fr) 295px;gap:26px;margin-top:26px}section,aside{min-width:0}.toolbar{flex-wrap:wrap;margin-bottom:16px}.toolbar select{background:transparent;border:none;padding:8px 1px;max-width:100%;font-size:21px;letter-spacing:-.035em}.toolbar button{min-width:42px}.arr{padding:4px;font-size:21px}.strip{display:grid;gap:6px;grid-template-columns:repeat(var(--n),minmax(0,1fr));margin-bottom:22px}.strip button{display:grid;justify-items:center;padding:9px 1px;min-height:74px;gap:1px;color:var(--muted);font-weight:500;font-size:12px}.strip b{font-size:19px;color:#192824}.strip button[aria-current=true]{background:var(--deep);color:var(--mint);border-color:var(--deep)}.strip button[aria-current=true] b{color:white}.strip i{width:5px;height:5px;background:var(--accent);border-radius:100%;margin-top:4px}.strip button[aria-current=true] i{background:var(--mint)}.strip i.empty{opacity:0}
+.card{border:1px solid var(--line);border-radius:18px;background:white;overflow:hidden;margin-bottom:15px}.pad{padding:20px}.note{background:var(--soft);border:0;color:var(--deep)}.pad p{margin-top:8px}.exam{background:#fff2cf;color:#54370d;border:0}.exam strong{font:500 28px/1 Georgia,serif;letter-spacing:-.04em}.exam .row{margin-top:16px}aside h2{margin-top:6px;line-height:1.18}.pace .row{margin:10px 0}.pace b{font-size:18px}.pace .track{margin-top:4px}.pace .over{background:#dc9025}.lede{margin-bottom:16px;align-items:end;flex-wrap:wrap}.lede .sub{margin-top:3px}.tabs{padding:3px;gap:2px;display:flex;border-radius:12px;background:#e9ece7}.tabs button{background:transparent;padding:8px 11px;font-size:12px;border:0;border-radius:9px;color:var(--muted)}.tabs button[aria-pressed=true]{background:white;box-shadow:0 1px 4px #0001;color:var(--deep)}.group{padding:13px 18px;background:#fcfdfb;color:var(--accent)}.group span{font-size:13px;font-weight:600}.task{border-top:1px solid var(--line);padding:0 16px;gap:6px}.task label{display:flex;align-items:center;gap:14px;flex:1;cursor:pointer;padding:14px 0;min-width:0;overflow-wrap:anywhere}.task label span{flex:1}.task small{display:block;margin-top:4px}.task a{color:var(--accent);padding:10px 4px;text-decoration:none;font-size:19px}.task input{width:21px;height:21px;accent-color:var(--accent);margin:0;flex-shrink:0}.task input:checked+span b{color:#73817a;text-decoration:line-through}.task em{font-size:13px;color:var(--muted);font-style:normal;white-space:nowrap}.task b{font-weight:600}.task:hover{background:#f8faf8}footer{padding:16px 0 30px;border-top:1px solid var(--line);margin-top:20px}dialog{border:0;border-radius:24px;max-width:min(92vw,510px);color:inherit;padding:24px}dialog::backdrop{background:#0d1916a1}dialog p{margin:12px 0;font-size:14px}textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:12px;font:13px monospace}dialog .flex{margin-top:10px;flex-wrap:wrap}#warn{color:#773b02;background:#fff0d0;padding:12px;border-radius:12px;margin-top:12px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr) 236px;gap:15px}.shell{padding:0 16px}header{padding:24px;gap:18px}.pad{padding:16px}.toolbar select{font-size:18px}}@media(max-width:700px){main{display:flex;flex-direction:column;gap:0;margin-top:16px}.local{display:none}nav{min-height:68px}nav button{padding:9px 10px}header{grid-template-columns:1fr;padding:20px;border-radius:20px}.summary{padding:0;background:transparent}.summary .cap,.summary p{display:none}.summary strong,.summary .pct{font-size:15px;letter-spacing:0}.summary .track{margin:8px 0 0}.toolbar{gap:5px;margin-bottom:12px}.toolbar .flex{gap:4px}.toolbar button{min-width:35px;padding:7px}.toolbar .arr{padding:1px}.toolbar select{font-size:16px}.strip{gap:4px;margin-bottom:16px}.strip button{min-height:64px;padding:7px 0}.lede{margin-top:4px}.task{padding:0 12px}.task label{gap:10px}.group{padding:11px 13px}aside{display:contents}#focusBox{order:-1;margin-bottom:6px}#examBox{order:-2;margin-bottom:10px}#examBox .cap{display:none}#examBox h2{font-size:17px;margin:0}#examBox .row{margin-top:5px}#examBox strong{font-size:20px}#examBox,#focusBox{padding:12px 15px}#focusBox p{margin-top:4px}footer{font-size:12px}}
+</style></head>
+<body><div class="shell">
+<nav><div class="brand flex"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8 12 4 21 8 12 12Z M3 12 12 16 21 12 M3 16 12 20 21 16"/></svg></span>Study Hub</div><div class="flex"><span class="local">Offline plan</span><button id="manage">Transfer progress</button></div></nav>
+<header><div><div class="cap" id="period"></div><h1 id="course"></h1></div><div class="summary"><div class="cap">Block progress</div><div class="row"><strong id="block"></strong><span id="overall" class="pct"></span></div><div class="track"><div class="fill" id="bar"></div></div><p id="days"></p></div></header>
+<p id="warn" role="alert" hidden></p>
+<main><section>
+<div class="row toolbar"><select aria-label="Jump to a study day" id="jump"></select><div class="flex"><button id="prev" class="arr" aria-label="Previous study day">‹</button><button id="now">Today</button><button id="next" class="arr" aria-label="Next study day">›</button></div></div>
+<div id="strip" class="strip"></div>
+<div class="row lede"><div><h2 id="heading">Study tasks</h2><p id="counts" class="sub" aria-live="polite"></p></div><div class="tabs"><button id="resources">By resource</button><button id="daily">Daily list</button></div></div>
+<div id="tasks"></div>
+</section>
+<aside>
+<div class="card pad exam" id="examBox"><div class="cap">Next exam · from selected day</div><h2 id="exam"></h2><div class="row"><span id="when"></span><strong id="distance"></strong></div></div>
+<div class="card pad note" id="focusBox"><div class="cap">Study focus</div><p id="focus"></p></div>
+<div class="card pad pace"><div class="cap">Daily budget</div><div class="row"><b id="budget"></b></div><div class="track"><div class="fill" id="paceBar"></div></div><p class="sub" id="pace"></p></div>
+</aside></main>
+<footer class="sub" id="footer"></footer>
+</div>
+<dialog id="transfer"><div class="row"><h2>Transfer progress</h2><button id="close">Close</button></div>
+<p>Your browser and widget save separate checkmarks. To send this snapshot to your phone, copy it below and choose <b>Paste progress</b> in your Scriptable checklist.</p>
+<p>To bring progress back, use <b>Copy progress</b> in Scriptable, paste it below, then choose Replace. This replaces checkmarks for this plan, including any unchecked tasks.</p>
+<textarea aria-label="Private progress snapshot" id="json" spellcheck="false" rows="5"></textarea>
+<div class="flex"><button id="copy">Copy progress</button><button id="reset">Show current</button><button id="restore">Replace</button></div><p id="notice" aria-live="polite"></p></dialog>
+<script>
+"use strict";
+const plan = {"id":"demo-foundations","course":"GI foundations","timezone":"America/Chicago","minutes":60,"palette":["#103E34","#1F5949","#ADF3CF","#DFEFE5","#15674E"],"layout":"resources","days":[{"date":"2027-01-04","start":1799042400000,"end":1799128800000,"weekday":0,"ordinal":739985,"day":4,"month":1,"year":2027,"focus":"Identify the organs in the abdominal diagram and explain how they connect.","tasks":[{"id":"map-read","title":"Trace the digestive tract","group":"Lecture slides","minutes":15,"source":"Sample lecture 1 \u00b7 slides 3\u20138","url":null},{"id":"map-fig","title":"Label the abdominal diagram","group":"Lecture slides","minutes":12,"source":"Sample lecture 1 \u00b7 figure on slide 9","url":null},{"id":"map-recall","title":"Redraw the route from memory","group":"Review \u0026 practice","minutes":10,"source":"Sample lecture 1 \u00b7 objective 1","url":null},{"id":"map-compare","title":"Check labels against the key","group":"Review \u0026 practice","minutes":8,"source":"Sample lecture 1 \u00b7 slide 10","url":null}]},{"date":"2027-01-05","start":1799128800000,"end":1799215200000,"weekday":1,"ordinal":739986,"day":5,"month":1,"year":2027,"focus":"Find the landmarks that distinguish neighboring regions.","tasks":[{"id":"landmarks","title":"Compare anatomical landmarks","group":"Lecture slides","minutes":24,"source":"Sample lecture 2 \u00b7 slides 2\u201312","url":null},{"id":"landmarks-test","title":"Cover the labels and name each region","group":"Review \u0026 practice","minutes":12,"source":"Sample lecture 2 \u00b7 slide 7","url":null}]},{"date":"2027-01-06","start":1799215200000,"end":1799301600000,"weekday":2,"ordinal":739987,"day":6,"month":1,"year":2027,"focus":"Describe how the gut wall changes across regions.","tasks":[{"id":"histology","title":"Compare the three sample fields","group":"Microscopy","minutes":25,"source":"Sample lab 1 \u00b7 figures A\u2013C","url":null},{"id":"histology-review","title":"Explain each distinguishing feature","group":"Review \u0026 practice","minutes":10,"source":"Sample lab 1 \u00b7 objective 2","url":null}]},{"date":"2027-01-07","start":1799301600000,"end":1799388000000,"weekday":3,"ordinal":739988,"day":7,"month":1,"year":2027,"focus":"Practice using the relationships in the diagram.","tasks":[{"id":"supply","title":"Sketch the blood supply","group":"Lecture slides","minutes":30,"source":"Sample lecture 3 \u00b7 slides 8\u201315","url":null}]},{"date":"2027-01-08","start":1799388000000,"end":1799474400000,"weekday":4,"ordinal":739989,"day":8,"month":1,"year":2027,"focus":"Use your own notes to identify weak spots.","tasks":[{"id":"weekly","title":"Revisit the diagrams you missed","group":"Review \u0026 practice","minutes":25,"source":"Sample lectures 1\u20133 \u00b7 practice set","url":null}]},{"date":"2027-01-09","start":1799474400000,"end":1799560800000,"weekday":5,"ordinal":739990,"day":9,"month":1,"year":2027,"focus":"Review the week\u2019s most challenging diagram.","tasks":[{"id":"selftest","title":"Explain the diagram out loud","group":"Review \u0026 practice","minutes":15,"source":"Sample lab 1 \u00b7 figure C","url":null}]},{"date":"2027-01-10","start":1799560800000,"end":1799647200000,"weekday":6,"ordinal":739991,"day":10,"month":1,"year":2027,"focus":"Rest day. No new assignments.","tasks":[]}],"exams":[{"date":"2027-01-15","start":1799992800000,"end":1800079200000,"weekday":4,"ordinal":739996,"day":15,"month":1,"year":2027,"title":"Foundations quiz"}]};
+const monthNames = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ");
+const weekdays = "Monday Tuesday Wednesday Thursday Friday Saturday Sunday".split(" ");
+const taskIds = new Set(plan.days.flatMap(day => day.tasks.map(task => task.id)));
+const stateKey = "study-hub-progress-v1-" + plan.id;
+const dateLabel = day => monthNames[day.month-1] + " " + day.day;
+const isToday = day => day.start <= Date.now() && Date.now() < day.end;
+function currentDay(){
+  const index = plan.days.findIndex(day => Date.now() < day.end);
+  return index < 0 ? plan.days.length - 1 : index;
+}
+function currentLabel(){
+  const day=plan.days[currentDay()];
+  if (isToday(day))return "Today";
+  if (Date.now()<plan.days[0].start)return "Start";
+  return Date.now()>=day.end?"End":"Upcoming";
+}
+function relativeLabel(day){
+  return isToday(day) ? "Today" : day.start > Date.now() ? "Upcoming" : "Past";
+}
+function nextExam(day){
+  const exam = plan.exams.find(e=>e.ordinal>=day.ordinal);
+  if (!exam) return null;
+  const days = exam.ordinal-day.ordinal;
+  return {title:exam.title, date:dateLabel(exam), label:days===0 ? (isToday(day) ? "Today" : "Exam day") :
+    days===1 ? (isToday(day) ? "Tomorrow" : "1 day") : days + " days", days};
+}
+let done = new Set();
+function readProgress(json){
+  const value = JSON.parse(json);
+  if (!value || value.format!=="study-hub-v1" || value.plan!==plan.id ||
+      !Array.isArray(value.done) || value.done.some(id=>typeof id!=="string" || !/^[a-zA-Z0-9][a-zA-Z0-9_-]{0,79}$/.test(id)))
+    throw new Error("Check that you copied progress for this plan.");
+  return new Set(value.done);
+}
+function snapshot(){
+  return JSON.stringify({format:"study-hub-v1", plan:plan.id, done:Array.from(done).sort()});
+}
+function transferSummary(received){
+  const known=Array.from(received).filter(id=>taskIds.has(id)).length;
+  const extra=received.size-known;
+  return known+" completed tasks in this version."+(extra?" "+extra+" other checks will be kept for other versions.":"");
+}
+function summary(day){
+  let count=0, left=0, total=0, unknown=0;
+  for(const task of day.tasks){
+    if(task.minutes!==null) total+=task.minutes;
+    if(done.has(task.id)) count++;
+    else if(task.minutes===null) unknown++;
+    else left+=task.minutes;
+  }
+  const n = day.tasks.length;
+  return {count, n, left, total, unknown, percent:n ? Math.round(count/n*100) : 0,
+    remaining:!n ? "Rest day" : count===n ? "All done" : unknown ? (left ? left+" min + untimed" : "Untimed") : left+" min left"};
+}
+function groups(day,layout){
+  if (layout==="daily") return [["Daily list",day.tasks]];
+  const map = new Map();
+  for (const task of day.tasks) {
+    if(!map.has(task.group)) map.set(task.group,[]);
+    map.get(task.group).push(task);
+  }
+  return Array.from(map);
+}
+
+const $=id=>document.getElementById(id);
+const put=(id,text)=>$(id).textContent=text;
+const make=(tag,parent,text,cls)=>{
+  const el=document.createElement(tag);
+  if(text!==undefined)el.textContent=text;
+  if(cls)el.className=cls;
+  parent.appendChild(el);
+  return el;
+};
+["deep","panel","mint","soft","accent"].forEach((key,i)=>document.body.style.setProperty("--"+key,plan.palette[i]));
+const last=plan.days.length-1;
+let pos=currentDay(),layout=plan.layout;
+const warn=t=>{$("warn").hidden=false;put("warn",t)};
+let invalid=false,lastSaved=null,temporary=false;
+try{
+ lastSaved=localStorage.getItem(stateKey);
+ if(lastSaved!==null){
+   try{done=readProgress(lastSaved)}catch(e){invalid=true;warn("Saved data could not be read. Changes remain in this tab until you explicitly replace progress.")}
+ }
+}catch(e){warn("Browser storage is unavailable. Copy progress before closing this tab.")}
+function save(id,checked){
+ if(invalid)return false;
+ let redraw=false;
+ try{
+   // Apply just this checkbox to the latest saved list. Only an explicit
+   // transfer may replace the entire list from another open tab.
+   const current=localStorage.getItem(stateKey);
+   if(id && current!==lastSaved){
+     try{done=current===null?new Set():readProgress(current)}
+     catch(e){invalid=true;warn("Saved progress changed and could not be read. Copy this tab’s progress before reloading.");return false}
+     if(checked)done.add(id);else done.delete(id);
+     redraw=true;
+   }
+   const encoded=snapshot();
+   localStorage.setItem(stateKey,encoded);lastSaved=encoded;temporary=false;$("warn").hidden=true;
+ }
+ catch(e){temporary=true;warn("Progress is temporary here. Copy it before closing this tab.")}
+ return redraw;
+}
+document.title=plan.course+" · Study plan";
+const first=plan.days[0],endDay=plan.days[last]; 
+put("period",dateLabel(first)+(first.year!==endDay.year?", "+first.year:"")+(last?" – "+dateLabel(endDay):"")+", "+endDay.year);
+put("course",plan.course);
+put("days",plan.days.length+" study date"+(last?"s":""));
+put("footer",plan.timezone+" · Saved in this browser when available. No automatic sync. Use Transfer progress before changing browsers or plan files.");
+plan.days.forEach((d,i)=>make("option",$("jump"),weekdays[d.weekday].slice(0,3)+", "+dateLabel(d)+", "+d.year).value=i);
+function update(){
+ const day=plan.days[pos],s=summary(day),n=taskIds.size;
+ let total=0;taskIds.forEach(id=>{if(done.has(id))total++});
+ const pct=n?Math.round(total/n*100):0;
+ put("block",total+" of "+n+" tasks");put("overall",pct+"%");$("bar").style.width=pct+"%";
+ put("counts",s.count+" of "+s.n+" done · "+s.remaining);
+ document.querySelectorAll(".group span").forEach(span=>{
+   const controls=span.parentNode.parentNode.querySelectorAll("input");
+   span.textContent=Array.from(controls).filter(el=>el.checked).length+" / "+controls.length;
+ });
+ document.querySelectorAll("#strip button").forEach(btn=>{
+   const entry=summary(plan.days[Number(btn.value)]);
+   btn.querySelector("i").className=entry.count&&entry.count===entry.n?"":"empty";
+ });
+}
+function go(i){
+ pos=Math.min(last,Math.max(0,i));
+ const day=plan.days[pos],s=summary(day);
+ $("prev").disabled=!pos;$("next").disabled=pos===last;$("jump").value=pos;
+ put("now",currentLabel());
+ put("heading",isToday(day)?"Today’s tasks":"Study tasks");
+ $("strip").replaceChildren();$("strip").style.setProperty("--n",Math.min(7,last+1));
+ const start=Math.max(0,Math.min(pos-3,last-6));
+ for(let j=start;j<=Math.min(last,start+6);j++){
+   const d=plan.days[j],button=make("button",$("strip"));
+   button.setAttribute("aria-current",String(j===pos));button.value=j;
+   button.setAttribute("aria-label",weekdays[d.weekday]+", "+dateLabel(d)+", "+d.year);
+   make("span",button,weekdays[d.weekday].slice(0,3));make("b",button,d.day);make("i",button);
+   button.onclick=()=>go(j);
+ }
+ const exam=nextExam(day);$("examBox").hidden=!exam;
+ if(exam){put("exam",exam.title);put("when",exam.date);put("distance",exam.label)}
+ put("focus",day.focus);put("budget",s.total+" / "+plan.minutes+" min");
+ $("paceBar").style.width=Math.min(100,s.total/plan.minutes*100)+"%";
+ $("paceBar").classList.toggle("over",s.total>plan.minutes);
+ const untimed=day.tasks.some(t=>t.minutes===null);
+ put("pace",(s.total>plan.minutes ? (s.total-plan.minutes)+" min over budget." : "Based on scheduled time.")+(untimed?" Untimed tasks are excluded.":""));
+ ["resources","daily"].forEach(k=>$(k).setAttribute("aria-pressed",String(k===layout)));
+ $("tasks").replaceChildren();
+ if(!s.n)make("p",$("tasks"),"No tasks scheduled.","card pad");
+ else for(const [name,items] of groups(day,layout)){
+   const card=make("div",$("tasks"),undefined,"card"),header=make("div",card,undefined,"row group");
+   make("h3",header,name);make("span",header,"");
+   for (const task of items){
+     const row=make("div",card,undefined,"row task"),label=make("label",row);
+     const check=make("input",label);check.type="checkbox";check.checked=done.has(task.id);
+     const text=make("span",label);make("b",text,task.title);
+     make("small",text,(layout==="daily"?task.group+" · ":"")+task.source);
+     check.onchange=()=>{if(check.checked)done.add(task.id);else done.delete(task.id);if(save(task.id,check.checked))go(pos);else update()};
+     make("em",row,task.minutes===null?"Untimed":task.minutes+" min");
+     if(task.url){
+       const a=make("a",row,"↗");a.href=task.url;a.target="_blank";a.rel="noreferrer noopener";a.setAttribute("aria-label","Open "+task.title);
+     }
+   }
+ }
+ update();
+}
+$("jump").onchange=e=>go(Number(e.target.value));
+$("prev").onclick=()=>go(pos-1);$("next").onclick=()=>go(pos+1);$("now").onclick=()=>go(currentDay());
+for(const key of ["daily","resources"])$(key).onclick=()=>{layout=key;go(pos)};
+function current(){
+ let message="";
+ if(!invalid&&!temporary){
+   try{
+     const saved=localStorage.getItem(stateKey);
+     if(saved!==lastSaved){
+       done=saved===null?new Set():readProgress(saved);
+       lastSaved=saved;go(pos);
+       message="Loaded the latest checks from this browser.";
+     }
+   }catch(e){message="Could not read saved progress. This snapshot only includes the checks shown in this tab."}
+ }
+ put("notice",message);$("json").value=snapshot();
+}
+$("manage").onclick=()=>{current();$("transfer").showModal()};
+$("close").onclick=()=>$("transfer").close();$("reset").onclick=current;
+$("copy").onclick=async()=>{
+ try{await navigator.clipboard.writeText($("json").value);put("notice","Copied. Keep this snapshot private.")}
+ catch(e){$("json").focus();$("json").select();put("notice","Choose Copy on the selected text.")}
+};
+$("restore").onclick=()=>{
+ let received;try{received=readProgress($("json").value)}catch(e){put("notice","Paste a valid snapshot for this plan.");return}
+ if(confirm(transferSummary(received)+" Replace all local checks for this plan?")){
+   done=received;invalid=false;save();go(pos);$("transfer").close();
+ }
+};
+go(pos);
+</script></body></html>
