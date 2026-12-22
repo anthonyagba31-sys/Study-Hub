@@ -1,0 +1,91 @@
+# Study Hub for Claude · Sync with your computer off
+
+Use your own Cloudflare account for **one student, one plan and one paired iPhone**. A Worker serves the dashboard and D1 saves progress. After setup, your phone and the hosted dashboard can sync over the internet even when Claude Code is closed and your computer is off. The downloaded Plan.html and the computer-hosted version keep their own checks. Existing progress does not transfer automatically.
+
+## Start in Claude Code
+
+1. Save Study-Hub-Claude.zip, your reviewed plan.json and choices.json in a **new private folder outside Git**. In Settings, choose **Planning & widget → iPhone sync → Cloudflare**. This records your preference only. If you have already used Plan.html, choose **Transfer progress** to save a backup.
+2. Open the folder in [Claude Code](https://code.claude.com/docs/en/overview). You need Python 3.9+, Node.js 24+, npm, Wrangler 4, and your own [Cloudflare account](https://dash.cloudflare.com/). Use a personal account where only you have access. Set up your account’s [workers.dev subdomain](https://developers.cloudflare.com/workers/configuration/routing/workers-dev/). Leave existing subdomains unchanged.
+3. Give Claude Code this request.
+
+> Help me install the Claude ZIP in this project and follow modules/planning/references/cloudflare.md. Use my reviewed plan.json and choices.json. Show me the Cloudflare account, expected limits, new resources and data that will leave my computer. Wait for my approval before creating resources and deploying. Never read my key into chat or log it. Leave existing plans, widgets and Anki alone. After setup, give me the dashboard address and walk me through pairing.
+
+Use the next section if you want to check what Claude Code does. You can skip to **Pair your iPhone** once it has deployed the plan.
+
+## Setup commands for Claude Code
+
+Use a fresh folder for each course. Run these examples in a Mac or Linux shell from the private folder. Stop on any error. If already installed, skip extraction and installation. Never overwrite an existing skill, Worker, database or script.
+
+```sh
+unzip Study-Hub-Claude.zip
+python3 -IB study-hub/install.py --project .
+P="$PWD/.claude/skills/study-hub/modules/planning"
+python3 --version
+node --version
+npm --version
+npx wrangler@4 login
+npx wrangler@4 whoami
+NAME=$(python3 -IB "$P/scripts/cloudflare.py" --new-name)
+echo "$NAME"
+```
+
+**Before creating anything**, verify the account and proposed name in the Cloudflare dashboard. Sign in yourself in the browser. Keep credentials and prompts for verification out of chat. Review [Worker costs](https://developers.cloudflare.com/workers/platform/pricing/) and [D1 limits and costs](https://developers.cloudflare.com/d1/platform/pricing/). Sync may pause at free limits. Do not enable paid services on the student’s behalf.
+
+Use only approved task descriptions, dates, references and links. Leave out raw lectures, student and patient identifiers, deck contents, private links and credentials. Review what will be sent with the student. The login screen is publicly reachable. The Worker contains the plan, and the database stores progress, custom tasks and sign-in records. People who administer this account could access that data. If these terms are unsuitable, use the local plan.
+
+With the student’s approval, replace the values in quotes below. Use the 32-character account ID from **whoami**. For an address ending in `.my-prefix.workers.dev`, the subdomain is just `my-prefix`.
+
+```sh
+export CLOUDFLARE_ACCOUNT_ID="your-account-id"
+SUBDOMAIN="your-workers-dev-prefix"
+npx wrangler@4 d1 create "$NAME"
+```
+
+Save the new database UUID from the [D1 creation step](https://developers.cloudflare.com/d1/get-started/). Decline automatic configuration edits if offered. If the name is already taken, stop and choose a fresh name. Do not connect to an existing database.
+
+```sh
+DB_ID="your-new-database-uuid"
+python3 -IB "$P/scripts/cloudflare.py" --input plan.json --settings choices.json \
+  --name "$NAME" --subdomain "$SUBDOMAIN" --account-id "$CLOUDFLARE_ACCOUNT_ID" \
+  --database-id "$DB_ID" --out cloud-v1
+(cd cloud-v1/worker && npx wrangler@4 deploy --dry-run)
+```
+
+**Review before publishing.** Check cloud-v1/REVIEW.json privately, compare the address in binding.json and the account, name and database ID in worker/wrangler.jsonc with Cloudflare. Stop if anything differs. The student should save the 64-character owner key from cloud-v1/OWNER-KEY.txt in a password manager. Never display it in a chat, terminal, URL or screenshot. Keep the entire project private. Publish only through the generated worker directory. Never serve the project as static files.
+
+After explicit approval for the verified destination and data, apply the initial migration and deploy. Check that the migration succeeded before continuing.
+
+```sh
+cd cloud-v1/worker
+npx wrangler@4 d1 migrations apply DB --remote
+npx wrangler@4 deploy
+cd ../..
+```
+
+Open the matching `https://NAME.SUBDOMAIN.workers.dev` address. The signed-out view should ask for the owner key and show no coursework. If Cloudflare returns a different address or requests an overwrite, stop and check the account and configuration.
+
+## Pair your iPhone
+
+1. Paste the **owner key** on your verified dashboard and tap **Open my plan**. Bookmark the address. The browser session lasts seven days unless you sign out.
+2. Install [Scriptable](https://apps.apple.com/us/app/scriptable/id1405459188). On the dashboard, select **Widget → Download widget**. Save **Study_Hub_Claude.js** in iCloud Drive → Scriptable. Keep any existing script by using a fresh name.
+3. Run the new script in Scriptable and verify the address on **Pair Study Hub**. On the dashboard choose **Create pairing code → Copy code**. Paste it under **One-time code** and tap **Pair widget** within ten minutes. Only the newest unused code works. Keep it private. The owner key belongs on the dashboard only.
+4. Long-press the Home Screen, choose **Edit → Add Widget → Scriptable** and add the large widget. Long-press it, tap **Edit Widget** and choose your new script. Leave **Parameter** blank.
+5. Close your laptop. Check a task on the widget. Open the hosted dashboard on your phone, confirm the check, undo it there and refresh the widget. Signing out of the browser leaves the phone paired. The phone needs internet to sync and iOS can delay refreshes.
+
+## Updates and recovery
+
+- **Missing checks** — Verify the address, connectivity and account limits. Open the widget background and select **Settings → Plan sync → Sync now**. Let queued changes finish before disconnecting. The downloaded Plan.html stays separate.
+- **Lost phone** — Choose **Widget → Disconnect widget**. Pairing a new phone replaces the previous one. Pair again after 90 days.
+- **New lectures** — Keep private backups of plan.json, choices.json and the entire cloud-v1 directory. Back up your D1 data privately before changes. Keep the original plan ID and the IDs of unchanged tasks. Save the revision as new-plan.json. In the private project folder, run the following steps using the latest deployment folder for `--previous` and a new folder for `--out`.
+
+```sh
+P="$PWD/.claude/skills/study-hub/modules/planning"
+python3 -IB "$P/scripts/cloudflare.py" --input new-plan.json --settings choices.json \
+  --previous cloud-v1 --out cloud-v2
+(cd cloud-v2/worker && npx wrangler@4 deploy --dry-run)
+```
+
+Review the revised data and verify the **same** account, Worker, address and D1 database. With approval run `(cd cloud-v2/worker && npx wrangler@4 deploy)`. Keep the existing database and skip the initial migration. Refresh both devices and confirm a previously completed task. Removing or changing a task ID can hide its previous check. Updating the GitHub download alone does not deploy a student’s plan or fetch new lectures.
+
+- **Lost or exposed key** — Use the same revision procedure with the current plan and add `--rotate-owner` to the Python command. Save the fresh key privately. Deploying this change invalidates old browser sessions. Sign in with the new key, disconnect any paired widget and pair your own phone again. Retain the latest binding and migration for future updates.
+- **Stop hosting** — Save any needed progress privately first. Disconnect the widget. In your account, identify this exact Worker and D1 database using binding.json. Removing the Worker stops access. Deleting the database also removes saved progress. Never remove a resource from another project.

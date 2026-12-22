@@ -4,6 +4,8 @@
 
 Use your own schedule and slides to plan an entire block. To try it before setup, download [Claude-Sample-Plan.html](./Claude-Sample-Plan.html) with **Download raw file** and open it locally. You can skip Anki, videos, and the iPhone widget.
 
+[Quick start (PDF)](./Study-Hub-for-Claude.pdf) · [Scriptable setup (PDF)](./Scriptable-Setup-Claude.pdf) · [Cloudflare setup](./Claude-Cloudflare.md)
+
 ## Try it in Claude
 
 1. Open **Study-Hub-Claude.zip** above and choose **Download raw file** on GitHub. Keep this ZIP intact. If you downloaded the entire repository, unzip that outer file first and find the Claude ZIP inside.
@@ -34,7 +36,10 @@ python3 -I install.py --project "/path/to/my-new-course"
 
 Open the course folder in [Claude Code](https://code.claude.com/docs/en/skills) and type `/study-hub`. The installer adds only `.claude/skills/study-hub` and refuses to replace an existing copy.
 
-**Live sync is optional and self-hosted.** The v4.30-based Scriptable widget needs your own running server with Node 24+, a separate private HTTPS address and a new script on your iPhone. Your computer must stay awake and reachable for sync. A Claude chat does not host this service. Start with the local preview in `modules/planning/GUIDE.md` inside the ZIP. Use a new progress folder. Never reuse another plan’s address, pairing code or installed script. The connected dashboard has its own progress.
+Choose **Planning & widget → iPhone sync** in [Claude Settings](./Claude-Settings.html) before exporting choices.json.
 
-If you only need the browser plan, stop after the first two sections. This beta keeps Claude settings, browser checks and widget data separate from the ChatGPT edition.
+- **Browser plan only** is the default. Use Plan.html on one browser without hosting.
+- **Cloudflare** keeps your v4.30-based widget connected with your computer off. Use your own Cloudflare account and Claude Code for the one-time setup. Follow the [Cloudflare instructions](./Claude-Cloudflare.md), then the [iPhone guide](./Scriptable-Setup-Claude.pdf). Each student gets a separate dashboard, database and pairing code. Review the data and account limits before deployment.
+- **My computer** uses a server you keep awake and reachable through your own private HTTPS address. See modules/planning/GUIDE.md in the ZIP.
 
+Use the hosted dashboard for synced checks. Each option starts with its own progress. Back up existing checks first. Keep your owner key, codes, generated files and plan private. Share only the original download.

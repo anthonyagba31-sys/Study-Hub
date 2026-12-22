@@ -89,6 +89,8 @@ textarea{font-size:16px;font-weight:450;margin-top:6px;resize:vertical;display:b
 <label>Dashboard style<select id="layout"><option value="resources">By resource</option><option value="daily">Daily list</option></select></label>
 <label>Widget palette<select id="theme"><option value="forest">Forest</option><option value="plum">Plum</option><option value="ocean">Ocean</option></select></label>
 </div>
+<label>iPhone sync<select id="widgetSync"><option value="browser">Browser plan only</option><option value="cloudflare">Cloudflare · sync with my computer off</option><option value="computer">My computer · keep it awake for sync</option></select></label>
+<p id="syncHint"></p>
 </template>
 <template id="videos">
 <div class="grid triple">
@@ -141,14 +143,14 @@ textarea{font-size:16px;font-weight:450;margin-top:6px;resize:vertical;display:b
 const SCOPE=["planning", "videos", "flashcards", "practice", "resources"];
 const $=id=>document.getElementById(id);
 const spec={
- planning:['Planning & widget','M3 5h18v16H3ZM7 3v4M17 3v4M3 10h18M7 14h3M14 14h3M7 17h3',['layout','theme','resourceSource']],
+ planning:['Planning & widget','M3 5h18v16H3ZM7 3v4M17 3v4M3 10h18M7 14h3M14 14h3M7 17h3',['layout','theme','resourceSource','widgetSync']],
  videos:['Video review','M3 5h18v14H3ZM10 9l5 3-5 3Z',['provider','videos','speed']],
  flashcards:['Flashcards','M6 8h15v12H6ZM3 16V4h14M10 12h7M10 16h4',['cards','newCards','yield','yieldMode','yieldTags','includeUntagged']],
  practice:['Practice','M5 3h14v18H5ZM9 8h6M9 12h6M9 16h2',[]],
  resources:['Resources','M2 6h8l2 2h10v12H2ZM2 11h20',['resourceSource','notability']]
 };
 const filters={yieldMode:'all',yieldTags:[],includeUntagged:false};
-const defaults={course:'My block',timezone:'America/Chicago',minutes:60,exam:'both',layout:'resources',theme:'forest',provider:'none',videos:'clips',speed:1,cards:'off',newCards:null,yield:'balanced',...filters,resourceSource:'files',notability:false,modules:SCOPE};
+const defaults={widgetSync:'browser',course:'My block',timezone:'America/Chicago',minutes:60,exam:'both',layout:'resources',theme:'forest',provider:'none',videos:'clips',speed:1,cards:'off',newCards:null,yield:'balanced',...filters,resourceSource:'files',notability:false,modules:SCOPE};
 const fields=[...new Set(['course','timezone','minutes','exam',...SCOPE.flatMap(k=>spec[k][2])])];
 for(const k of SCOPE){
  const [name,path]=spec[k],section=document.createElement('section');
@@ -209,7 +211,10 @@ function showSources(use){
  const raw=$('course').value.trim();
  const course=!raw||raw==='My block'?'block':(/\bblock$/i.test(raw)?raw:raw+' block');
  const source=blackboard?'Read slides only from the Blackboard course and lecture folders I identify.':'Use only my uploaded lecture slides or the private folder I identify. Do not access Blackboard.';
- $('requestText').textContent='Use Study Hub to plan my entire '+course+' from the first class through the final exam using choices.json. Read only relevant classes, labs and exams from my selected Google Calendar with my permission, or use the schedule I supply. '+source+' Ask for missing details. Show each week and its daily tasks, cite slides, and flag missing materials and days over budget. Return Plan.html, the editable plan and my settings for private review. Leave accounts, Anki, existing plans and widgets unchanged.';
+ const sync=plan?getValue('widgetSync'):'browser';
+ const hint={browser:'Your downloaded plan saves checks in this browser.',cloudflare:'Use your own Cloudflare account and Claude Code for setup. The connected plan starts with separate progress. Exporting settings does not publish anything.',computer:'Use Claude Code to set up a private connection. Keep your computer awake while syncing.'};
+ if($('syncHint'))$('syncHint').textContent=hint[sync];
+ $('requestText').textContent='Use Study Hub to plan my entire '+course+' from the first class through the final exam using choices.json. Read only relevant classes, labs and exams from my selected Google Calendar with my permission, or use the schedule I supply. '+source+' Ask for missing details. Show each week and its daily tasks, cite slides, and flag missing materials and days over budget. Return Plan.html, the editable plan and my settings for private review. Leave accounts, Anki, existing plans and widgets unchanged.'+(sync==='cloudflare'?' After review, explain the Cloudflare setup in Claude Code. Wait for my approval before publishing.':sync==='computer'?' After review, explain how to host on my own computer.':'');
 }
 $('copyRequest').onclick=async()=>{
  const message=$('requestText');
@@ -274,7 +279,7 @@ function validate(d){
 }
 function apply(d){
  validate(d);
- d={...filters,...d};
+ d={widgetSync:'browser',...filters,...d};
  for(const k of SCOPE)$('on-'+k).checked=d.modules.includes(k);
  for(const f of fields){
  if(!Object.hasOwn(d,f))continue;
