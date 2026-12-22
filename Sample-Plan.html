@@ -140,45 +140,32 @@ nav,nav>.flex{flex-wrap:wrap}
 .block-guide .guide-downloads p{color:var(--g-dim);font-size:.9rem}
 .block-guide .guide-downloads .guide-link{font-size:.9rem}
 
-/* Keep onboarding, pairing and compact mode independent of full plan styling. */
-:root:not([data-desktop=true]) body:has(#member:not([hidden]) #study:not([hidden]) [data-classic]),body:has(.shell #fullBlock[data-classic]){
+/* Full plan mode is explicit so hiding it cannot restyle pairing or compact mode. */
+:root{
  --c-head:#112f27;--c-tile:#21483b;--c-mint:#9eeacb;--c-paper:#f4f5ef;--c-brand:#005e4c;--c-line:#d5dfd6;--c-soft:#e4eee5;
- color:#17372f;background:var(--c-paper);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+ --c-title:#f5f7ec;--c-subtitle:#d0e1da;--c-text:#17372f;--c-quiet:#526860;
 }
-:root:not([data-desktop=true]):not([data-theme=forest])[data-theme] body:has(#study [data-classic]){
- --c-head:color-mix(in srgb,var(--base) 75%,#080e17);--c-mint:color-mix(in srgb,var(--mint) 65%,white);--c-brand:color-mix(in srgb,var(--base) 64%,#101923);
- --c-paper:color-mix(in srgb,var(--base) 6%,#fff);--c-soft:color-mix(in srgb,var(--base) 12%,white);--c-line:color-mix(in srgb,var(--base) 22%,#e3e6e7);
- --c-tile:color-mix(in srgb,var(--c-head) 89%,white);
+:root[data-full-plan=true]:not([data-desktop=true],[data-pairing=true]) body,body:has(.shell #fullBlock[data-classic]){
+ color:var(--c-text);background:var(--c-paper);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
 }
-:root:is([data-theme=glacier],[data-theme=linen]) body:has(#study [data-classic]){
- --c-head:color-mix(in srgb,var(--mint) 85%,#0b1420);--c-brand:var(--mint);--c-mint:var(--base);--c-tile:color-mix(in srgb,var(--c-head) 85%,#fff);
-}
-:root[data-theme=custom] body:has(#study [data-classic]){
- --c-head:color-mix(in srgb,var(--base) 48%,#0b111b);
- --c-mint:color-mix(in srgb,var(--mint) 40%,white);
- --c-brand:color-mix(in srgb,var(--base) 35%,#182027);
-}
-body[data-plan-theme]:not([data-plan-theme=forest]):has(.shell #fullBlock[data-classic]){
- --c-head:var(--deep);--c-mint:var(--mint);--c-brand:var(--accent);--c-soft:var(--soft);--c-line:var(--line);--c-tile:var(--panel);--c-paper:color-mix(in srgb,var(--soft) 42%,white);
-}
-:root:not([data-desktop=true]) body>main:has(#member:not([hidden]) #study:not([hidden]) [data-classic]),.shell:has(#fullBlock[data-classic]){
+:root[data-full-plan=true]:not([data-desktop=true],[data-pairing=true]) body>main,.shell:has(#fullBlock[data-classic]){
  width:100%;max-width:1220px;margin:auto;padding:0 36px 42px;position:relative;
 }
-:root:not([data-desktop=true]) body>main:has(#member:not([hidden]) #study:not([hidden]) [data-classic])>header,.shell:has(#fullBlock[data-classic])>nav{
- display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center;position:absolute;top:17px;left:50%;transform:translateX(-50%);margin:0;padding:0;z-index:1;min-width:max-content;color:#fff;
+:root[data-full-plan=true]:not([data-desktop=true],[data-pairing=true]) body>main>header,.shell:has(#fullBlock[data-classic])>nav{
+ display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center;position:absolute;top:17px;left:50%;transform:translateX(-50%);margin:0;padding:0;z-index:1;min-width:max-content;color:var(--c-title);
 }
-:root:not([data-desktop=true]) body>main:has(#member:not([hidden]) #study:not([hidden]) [data-classic])>header .brand div,.shell:has(#fullBlock[data-classic])>header,.shell:has(#fullBlock[data-classic])>nav .brand{display:none}
-:root:not([data-desktop=true]) body>main:has(#member:not([hidden]) #study:not([hidden]) [data-classic])>header .brand svg{width:28px;height:28px}
-:root:not([data-desktop=true]) main:has(#member:not([hidden]) #study:not([hidden]) [data-classic]) #views,.shell:has(#fullBlock[data-classic])>nav .flex{display:flex;gap:2px;flex-wrap:wrap;margin:0;padding:0;background:none;width:auto}
-:root:not([data-desktop=true]) main:has(#member:not([hidden]) #study:not([hidden]) [data-classic]) #views button,.shell:has(#fullBlock[data-classic])>nav button{
- margin:0;background:transparent;min-height:34px;padding:5px 8px;border:1px solid transparent;border-radius:8px;font-size:13px;color:#e2f0eb;line-height:1.35;
+:root[data-full-plan=true]:not([data-desktop=true],[data-pairing=true]) body>main>header .brand div,.shell:has(#fullBlock[data-classic])>header,.shell:has(#fullBlock[data-classic])>nav .brand{display:none}
+:root[data-full-plan=true]:not([data-desktop=true],[data-pairing=true]) body>main>header .brand svg{width:28px;height:28px}
+:root[data-full-plan=true]:not([data-desktop=true],[data-pairing=true]) body>main #views,.shell:has(#fullBlock[data-classic])>nav .flex{display:flex;gap:2px;flex-wrap:wrap;margin:0;padding:0;background:none;width:auto}
+:root[data-full-plan=true]:not([data-desktop=true],[data-pairing=true]) body>main #views button,.shell:has(#fullBlock[data-classic])>nav button{
+ margin:0;background:transparent;min-height:34px;padding:5px 8px;border:1px solid transparent;border-radius:8px;font-size:13px;color:var(--c-subtitle);line-height:1.35;
 }
-:root:not([data-desktop=true]) main:has(#member:not([hidden]) #study:not([hidden]) [data-classic]) #views button:is(:hover,[aria-pressed=true]),.shell:has(#fullBlock[data-classic])>nav button:hover{background:#ffffff16;border-color:#ffffff32}
+:root[data-full-plan=true]:not([data-desktop=true],[data-pairing=true]) body>main #views button:is(:hover,[aria-pressed=true]),.shell:has(#fullBlock[data-classic])>nav button:hover{background:var(--c-tile);border-color:var(--c-mint);color:var(--c-title)}
 :root:not([data-desktop=true]) [data-classic]~:is(.hero,.content,main){display:none!important}
-:root:not([data-desktop=true]) #member:has(#study:not([hidden]) [data-classic])>footer,.shell:has([data-classic])>footer{color:#526860;font-size:14px}
-:root:not([data-desktop=true]) #member:has(#study:not([hidden]) [data-classic]) .warn,.shell:has([data-classic]) #warn:not([hidden]){position:fixed;bottom:10px;left:5%;width:90%;z-index:4;color:#713013;background:#fff1da;border:1px solid #deaf84;padding:14px;border-radius:12px}
+:root[data-full-plan=true]:not([data-desktop=true],[data-pairing=true]) #member>footer,.shell:has([data-classic])>footer{color:var(--c-quiet);font-size:14px}
+:root[data-full-plan=true]:not([data-desktop=true],[data-pairing=true]) #member .warn,.shell:has([data-classic]) #warn:not([hidden]){position:fixed;bottom:10px;left:5%;width:90%;z-index:4;color:#713013;background:#fff1da;border:1px solid #deaf84;padding:14px;border-radius:12px}
 .block-guide[data-classic],.shell .block-guide[data-classic]{
- --brand:var(--c-brand);--line:var(--c-line);--quiet:#526860;--g-text:#17372f;--g-dim:var(--quiet);--g-surface:#fff;--g-accent:var(--brand);--g-bg:var(--c-paper);
+ --brand:var(--c-brand);--line:var(--c-line);--quiet:var(--c-quiet);--g-text:var(--c-text);--g-dim:var(--quiet);--g-surface:#fff;--g-accent:var(--brand);--g-bg:var(--c-paper);
  font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--g-text);margin:0;min-width:0;color-scheme:light;scroll-margin-top:0;
 }
 .block-guide[data-view]:not([data-view=day]) .classic-home{display:none}
@@ -197,15 +184,15 @@ body[data-plan-theme]:not([data-plan-theme=forest]):has(.shell #fullBlock[data-c
 .block-guide .classic-area .tag.urgent{background:#b8232c;color:white}
 .block-guide .classic-area .tag.soon{background:#ffab5e;color:#3c1b06}
 .block-guide .classic-area small{display:block;font-size:14px;color:var(--quiet);font-weight:400;line-height:1.5;overflow-wrap:anywhere}
-.block-guide .classic-head{background:var(--c-head);color:#f5f7ec;padding:25px 0 29px;box-shadow:0 0 0 100vmax var(--c-head);clip-path:inset(0 -100vmax);margin-bottom:25px}
-.block-guide .classic-head small{color:#d0e1da}
+.block-guide .classic-head{background:var(--c-head);color:var(--c-title);padding:25px 0 29px;box-shadow:0 0 0 100vmax var(--c-head);clip-path:inset(0 -100vmax);margin-bottom:25px}
+.block-guide .classic-head small{color:var(--c-subtitle)}
 .block-guide .classic-head .eyebrow,.block-guide .classic-head .tag.out{color:var(--c-mint)}
 .block-guide .classic-head .tag.out,.block-guide .classic-head .count{background:var(--c-tile);border:1px solid #ffffff38}
 .block-guide .classic-head .count{border-radius:15px;padding:16px 20px;min-width:285px}
 .block-guide .classic-head .count strong{font:35px Georgia,serif}
-.block-guide .classic-head .track{margin:8px 0;height:7px;border-radius:8px;overflow:hidden;background:#ffffff30}
+.block-guide .classic-head .track{margin:8px 0;height:7px;border-radius:8px;overflow:hidden;background:color-mix(in srgb,var(--c-title) 14%,var(--c-tile))}
 .block-guide .classic-head .track b{display:block;background:var(--c-mint);height:100%}
-.block-guide .classic-area :is(button,input,select,textarea){font:inherit;letter-spacing:normal;color:inherit;border:1px solid #c8d6cc;background:white;border-radius:9px;padding:8px 12px;min-height:38px;max-width:100%;margin:0}
+.block-guide .classic-area :is(button,input,select,textarea){font:inherit;letter-spacing:normal;color:inherit;border:1px solid var(--c-line);background:white;border-radius:9px;padding:8px 12px;min-height:38px;max-width:100%;margin:0}
 .block-guide .classic-area button{font-weight:600;font-size:14px;cursor:pointer;line-height:1.5}
 .block-guide .classic-area :is(button,summary):hover{color:var(--brand);background:var(--c-soft)}
 .block-guide .classic-area button.active,.block-guide .classic-area button.save{color:white;background:var(--brand);border-color:var(--brand)}
@@ -242,7 +229,7 @@ body[data-plan-theme]:not([data-plan-theme=forest]):has(.shell #fullBlock[data-c
 .block-guide .classic-area input[type=checkbox]{appearance:auto;width:21px;height:21px;min-height:0;accent-color:var(--brand);padding:0;cursor:pointer;margin:4px 0 0;flex:none}
 .block-guide .classic-area .task .row{gap:9px;margin:7px 0}
 .block-guide .classic-area .blurb{display:block;font-size:16px;margin:8px 0;white-space:pre-line}
-.block-guide .classic-area .done strong,.block-guide .classic-area .done label span{text-decoration:line-through;color:#65766c}
+.block-guide .classic-area .done strong,.block-guide .classic-area .done label span{text-decoration:line-through;color:var(--c-quiet)}
 .block-guide .classic-area .thin{padding:11px 0;border-bottom:1px solid var(--line)}
 .block-guide .classic-area .thin:last-child{border:0;padding-bottom:0}
 .block-guide .classic-area .thin>a,.block-guide .classic-area .thin .tag{margin-left:10px;font-size:14px}
@@ -256,10 +243,10 @@ body[data-plan-theme]:not([data-plan-theme=forest]):has(.shell #fullBlock[data-c
 .block-guide .classic-area .check{padding:13px 0;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .block-guide .classic-area .check label{display:flex;align-items:flex-start;gap:13px;flex:1 1 60%;cursor:pointer}
 .block-guide .classic-area .check:last-child{border:0;padding-bottom:0}
-.block-guide .classic-area .flash-day{padding:19px;background:linear-gradient(127deg,#f4fbf6,var(--c-soft));border:1px solid #bdd5c8}
+.block-guide .classic-area .flash-day{padding:19px;background:linear-gradient(127deg,white,var(--c-soft));border:1px solid var(--c-line)}
 .block-guide .classic-area .flash-day h3{font-size:1.28rem;margin:6px 0}
 .block-guide .classic-area .flash-day .tag{font:650 14px/1.5 -apple-system,BlinkMacSystemFont,sans-serif;letter-spacing:0;text-transform:none;padding:4px 9px}
-.block-guide .classic-area .flash-day details{margin-top:13px;padding-top:11px;border-top:1px solid #bed8ca}
+.block-guide .classic-area .flash-day details{margin-top:13px;padding-top:11px;border-top:1px solid var(--c-line)}
 .block-guide .classic-area .flash-day summary{color:var(--brand);padding:4px 0;font-size:16px}
 .block-guide .classic-area .flash-day small{margin-top:7px}
 .block-guide .classic-area .flash-acts{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:13px 0 6px}
@@ -271,11 +258,11 @@ body[data-plan-theme]:not([data-plan-theme=forest]):has(.shell #fullBlock[data-c
 .block-guide .classic-custom .add-form{background:var(--c-soft);margin-bottom:14px;padding:12px;display:flex;flex-wrap:wrap;gap:8px}
 .block-guide .classic-custom .add-form input:first-child{flex:1 1 180px}
 @media(max-width:1090px){
- :root:not([data-desktop=true]) body>main:has(#member:not([hidden]) #study:not([hidden]) [data-classic])>header,.shell:has(#fullBlock[data-classic])>nav{position:relative;top:0;left:0;transform:none;min-width:0;padding:10px 0 0;background:var(--c-head);box-shadow:0 0 0 100vmax var(--c-head);clip-path:inset(0 -100vmax);justify-content:flex-end}
+ :root[data-full-plan=true]:not([data-desktop=true],[data-pairing=true]) body>main>header,.shell:has(#fullBlock[data-classic])>nav{position:relative;top:0;left:0;transform:none;min-width:0;padding:10px 0 0;background:var(--c-head);box-shadow:0 0 0 100vmax var(--c-head);clip-path:inset(0 -100vmax);justify-content:flex-end}
  .block-guide .classic-head{padding-top:14px}
 }
 @media(max-width:830px){
- :root:not([data-desktop=true]) body>main:has(#member:not([hidden]) #study:not([hidden]) [data-classic]),.shell:has(#fullBlock[data-classic]){padding-inline:17px}
+ :root[data-full-plan=true]:not([data-desktop=true],[data-pairing=true]) body>main,.shell:has(#fullBlock[data-classic]){padding-inline:17px}
  .block-guide .classic-area .grid{grid-template-columns:minmax(0,1fr)}
  .block-guide .classic-head .count{min-width:0;flex:1 1 100%}
  .block-guide .classic-head .count strong{font-size:25px}
@@ -297,9 +284,9 @@ body[data-plan-theme]:not([data-plan-theme=forest]):has(.shell #fullBlock[data-c
  .block-guide .classic-area .task .tag{font-size:11px}
 }
 @media(max-width:530px){
- :root:not([data-desktop=true]) main:has(#study:not([hidden]) [data-classic])>header .brand{display:none}
- :root:not([data-desktop=true]) main:has(#member:not([hidden]) #study:not([hidden]) [data-classic]) #views{gap:2px;justify-content:space-between;width:100%}
- :root:not([data-desktop=true]) main:has(#member:not([hidden]) #study:not([hidden]) [data-classic]) #views button{padding:5px 4px;font-size:12px}
+ :root[data-full-plan=true]:not([data-desktop=true],[data-pairing=true]) body>main>header .brand{display:none}
+ :root[data-full-plan=true]:not([data-desktop=true],[data-pairing=true]) body>main #views{gap:2px;justify-content:space-between;width:100%}
+ :root[data-full-plan=true]:not([data-desktop=true],[data-pairing=true]) body>main #views button{padding:5px 4px;font-size:12px}
  .block-guide .classic-home .day .row{width:100%;display:grid;grid-template-columns:auto auto 32px minmax(0,1fr) 32px;gap:4px}
  .block-guide .classic-home .day button{font-size:13px;padding:5px}
  .block-guide .classic-home .day input{padding:5px 2px;width:100%;font-size:14px;max-width:100%}
@@ -308,7 +295,7 @@ body[data-plan-theme]:not([data-plan-theme=forest]):has(.shell #fullBlock[data-c
 }
 @media print{.guide-nav,.classic-week,.classic-actions,.classic-end,body>main>header,.shell>nav,.classic-area button{display:none!important}.block-guide .classic-area .grid{display:block}}
 
-.shell:has(#fullBlock[data-classic])>nav :is(.brand.flex,.local){color:white;opacity:1}
+.shell:has(#fullBlock[data-classic])>nav :is(.brand.flex,.local){color:var(--c-title);opacity:1}
 .shell:has(#fullBlock[data-classic])>nav .brand.flex{font-size:0;gap:0}
 .block-guide[data-classic] .classic-week button[aria-current=date] b{color:inherit}
 .block-guide .classic-area .classic-ref{margin:5px 0;font-size:14px}
@@ -502,9 +489,51 @@ const make=(tag,parent,text,cls)=>{
   parent.appendChild(el);
   return el;
 };
+// The full study plan has a colored masthead and a light reading surface.
+// Pick contrasting text for each independently. Never write study state here.
+function studyPlanPalette(theme,base,accent) {
+  if(theme==='forest') return {
+    head:'112f27',tile:'21483b',title:'f5f7ec',subtitle:'d0e1da',mint:'9eeacb',
+    paper:'f4f5ef',brand:'005e4c',line:'d5dfd6',soft:'e4eee5',text:'17372f',quiet:'526860'
+  };
+  const rgb=h=>[0,2,4].map(i=>parseInt(h.slice(i,i+2),16));
+  function mix(a,b,t){
+    const other=rgb(b);
+    return rgb(a).map((v,i)=>Math.round(v+(other[i]-v)*t).toString(16).padStart(2,'0')).join('');
+  }
+  function lum(c){
+    const [r,g,b]=rgb(c).map(v=>v/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);
+    return .2126*r+.7152*g+.0722*b+.05;
+  }
+  const white='ffffff',black='000000';
+  const light=lum(base)>=Math.sqrt(.05*1.05);
+  const fg=light?black:white;
+  function readable(start,end,surfaces){
+    for(let i=0;i<20;i++){
+      const c=mix(start,end,i/20),l=lum(c);
+      if(surfaces.every(s=>Math.max(l/ lum(s),lum(s)/l)>=4.6))return c;
+    }
+    return end;
+  }
+  let tile=mix(base,fg,.08);
+  if(Math.max(lum(tile)/lum(fg),lum(fg)/lum(tile))<4.6)tile=mix(base,light?white:black,.12);
+  const top=[base,tile],tint=light?accent:base;
+  const paper=mix(tint,white,.945),soft=mix(tint,white,.89);
+  const pages=[white,paper,soft];
+  return {head:base,tile,title:readable(mix(fg,base,.04),fg,top),
+    subtitle:readable(mix(fg,base,.18),fg,top),mint:readable(accent,fg,top),
+    paper,soft,line:mix(tint,white,.78),
+    brand:readable(light?accent:mix(base,accent,.22),black,pages),
+    text:readable(mix(tint,'141821',.68),black,pages),
+    quiet:readable(mix(tint,'586475',.78),black,pages)};
+}
+
 function paintColors(choice){
   const colors=offlineColors(choice);
-  if(document.body.dataset)document.body.dataset.planTheme=choice?.theme||plan.theme;
+  const pref=offlineChoice(choice);
+  const pair=pref.theme==='custom'?[pref.colors.base,pref.colors.accent]:plan.displayChoices[pref.theme];
+  const fullColors=studyPlanPalette(pref.theme,pair[0],pair[1]);
+  for(const [key,value] of Object.entries(fullColors))document.body.style.setProperty('--c-'+key,'#'+value);
   for(const [key,color] of Object.entries(colors))document.body.style.setProperty("--"+key,color);
   return colors;
 }

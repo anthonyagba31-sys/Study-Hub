@@ -1,5 +1,5 @@
 # Study Hub
-**Classmate beta · 1.6.0-beta.1**
+**Classmate beta · 1.6.1-beta.1**
 
 [Using Claude? Start here.](./Claude-Start-Here.md)
 
@@ -22,7 +22,7 @@ Pick any combination of **Boards & Beyond (B&B), Bootcamp, Sketchy, Pathoma** an
 
 **Choose your colors.** Ink & Iris is the desktop logo. Forest remains the default theme. In the settings form, open **Planning & widget → Dashboard & widget colors** to choose Forest, Midnight, Plum, Rose, Glacier, Linen or Custom for your new plan and widget. Export your choices before building.
 
-In a connected plan, open **Colors** in either desktop view and select **Apply**. Both views remember the choice in that browser. On iPhone, tap the widget background and open **Settings → Widget colors**. Phone colors stay on the phone. If your controls are missing, [update your existing setup](./Desktop-and-video-setup.md#upgrade-an-existing-setup).
+Choose **Colors** on the full plan to preview Forest, Midnight, Plum, Rose, Glacier, Linen, or a custom base and accent. **Apply** saves the choice for this plan in this browser. **Cancel** keeps the previous colors. The desktop widget shares the browser choice. On iPhone, tap the widget background and open **Settings → Widget colors**. Phone colors stay on the phone. If your controls are missing, [update your existing setup](./Desktop-and-video-setup.md#upgrade-an-existing-setup).
 
 ### Get started
 
