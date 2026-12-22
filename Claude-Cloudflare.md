@@ -90,9 +90,9 @@ Review the revised data and verify the **same** account, Worker, address and D1 
 - **Lost or exposed key** — Use the same revision procedure with the current plan and add `--rotate-owner` to the Python command. Save the fresh key privately. Deploying this change invalidates old browser sessions. Sign in with the new key, disconnect any paired widget and pair your own phone again. Retain the latest binding and migration for future updates.
 - **Stop hosting** — Save any needed progress privately first. Disconnect the widget. In your account, identify this exact Worker and D1 database using binding.json. Removing the Worker stops access. Deleting the database also removes saved progress. Never remove a resource from another project.
 
-## Use the plan from your desktop
+## Sync the dashboard with your iPhone
 
-Sign in and select **Desktop widget**. This opens a compact browser window on the selected day, or switches the current tab if popups are blocked. **Full plan** expands it. **Sync now** checks for new progress. You do not need another phone code. Checkmarks share the same account as your dashboard. The iPhone picks up changes when Scriptable runs or refreshes. Keep the downloaded offline Plan.html separate.
+Sign in to the dashboard in your browser. Use **Refresh** or **↻ Sync now** to check for new progress. If your iPhone is already paired, you do not need another code. The iPhone picks up changes when Scriptable runs or refreshes. Keep the downloaded offline Plan.html separate.
 
 ## Private files
 

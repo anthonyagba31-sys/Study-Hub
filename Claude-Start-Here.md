@@ -2,7 +2,7 @@
 
 **[Download Study-Hub-Claude.zip](./Study-Hub-Claude.zip)** · [Optional settings form](./Claude-Settings.html) · [ChatGPT instructions](./README.md)
 
-Choose **Colors** on the full plan to preview Forest, Midnight, Plum, Rose, Glacier, Linen, or a custom base and accent. **Apply** saves the choice for this plan in this browser. **Cancel** keeps the previous colors. The desktop widget shares the browser choice. Set iPhone colors separately in Scriptable.
+Choose **Colors** on the full plan to preview Forest, Midnight, Plum, Rose, Glacier, Linen, or a custom base and accent. **Apply** saves the choice for this plan in this browser. **Cancel** keeps the previous colors. Set iPhone colors separately in Scriptable.
 
 Use your own schedule and slides to plan an entire block. To try it before setup, download [Claude-Sample-Plan.html](./Claude-Sample-Plan.html) with **Download raw file** and open it locally. You can skip Anki, videos, and the iPhone widget.
 
@@ -19,13 +19,13 @@ In a paired plan, the dashboard and widget share one set of assigned tasks. Mark
 - Practice from memory in **Recall**, review missing material and revisions under **Gaps & changes**, and use **Sources** to find the original slides or handouts.
 - If you enable **Flashcards**, review the suggested handoff against your card preferences. It leaves your collection unchanged.
 
-## Video libraries and desktop widget
+## Video libraries and dashboard sync
 
-Pick any combination of **Boards & Beyond (B&B), Bootcamp, Sketchy, Pathoma** and **Other** in Settings. Other accepts one custom name, such as Osmosis. Leave every library unchecked to skip videos. [See how to update an existing plan and sync a desktop widget](./Desktop-and-video-setup.md).
+Pick any combination of **Boards & Beyond (B&B), Bootcamp, Sketchy, Pathoma** and **Other** in Settings. Other accepts one custom name, such as Osmosis. Leave every library unchecked to skip videos. [See how to update an existing plan and sync your iPhone](./Desktop-and-video-setup.md).
 
-**Choose your colors.** Ink & Iris is the desktop logo. Forest remains the default theme. In the settings form, open **Planning & widget → Dashboard & widget colors** to choose Forest, Midnight, Plum, Rose, Glacier, Linen or Custom for your new plan and widget. Export your choices before building.
+**Choose your colors.** Ink & Iris is the dashboard logo. Forest remains the default theme. In the settings form, open **Planning & widget → Dashboard & widget colors** to choose Forest, Midnight, Plum, Rose, Glacier, Linen or Custom for your new plan and widget. Export your choices before building.
 
-In a connected plan, open **Colors** in either desktop view and select **Apply**. Both views remember the choice in that browser. On iPhone, tap the widget background and open **Settings → Widget colors**. Phone colors stay on the phone. If your controls are missing, [update your existing setup](./Desktop-and-video-setup.md#upgrade-an-existing-setup).
+On the connected dashboard, open **Colors** and select **Apply**. The browser remembers the choice for this plan. On iPhone, tap the widget background and open **Settings → Widget colors**. Phone colors stay on the phone. If your controls are missing, [update your existing setup](./Desktop-and-video-setup.md#upgrade-an-existing-setup).
 
 ## Try it in Claude
 
@@ -69,4 +69,4 @@ Choose **Planning & widget → iPhone sync** in [Claude Settings](./Claude-Setti
 
 Use the hosted dashboard for synced checks. Each option starts with its own progress. Back up existing checks first. Keep your owner key, codes, generated files and plan private. Share only the original download.
 
-See [desktop setup and upgrades](./Desktop-and-video-setup.md) to update a paired plan, use your phone links and recover interrupted edits.
+See [dashboard setup and upgrades](./Desktop-and-video-setup.md) to update a paired plan, use your phone links and recover interrupted edits.

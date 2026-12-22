@@ -1,5 +1,5 @@
 # Study Hub
-**Classmate beta · 1.7.0-beta.1**
+**Classmate beta · 1.7.0-beta.2**
 
 [Using Claude? Start here.](./Claude-Start-Here.md)
 
@@ -16,13 +16,13 @@ In a paired plan, the dashboard and widget share one set of assigned tasks. Mark
 - Practice from memory in **Recall**, review missing material and revisions under **Gaps & changes**, and use **Sources** to find the original slides or handouts.
 - If you enable **Flashcards**, review the suggested handoff against your card preferences. It leaves your collection unchanged.
 
-### Video libraries and desktop widget
+### Video libraries and dashboard sync
 
-Pick any combination of **Boards & Beyond (B&B), Bootcamp, Sketchy, Pathoma** and **Other** in Settings. Other accepts one custom name, such as Osmosis. Leave every library unchecked to skip videos. [See how to update an existing plan and sync a desktop widget](./Desktop-and-video-setup.md).
+Pick any combination of **Boards & Beyond (B&B), Bootcamp, Sketchy, Pathoma** and **Other** in Settings. Other accepts one custom name, such as Osmosis. Leave every library unchecked to skip videos. [See how to update an existing plan and sync your iPhone](./Desktop-and-video-setup.md).
 
-**Choose your colors.** Ink & Iris is the desktop logo. Forest remains the default theme. In the settings form, open **Planning & widget → Dashboard & widget colors** to choose Forest, Midnight, Plum, Rose, Glacier, Linen or Custom for your new plan and widget. Export your choices before building.
+**Choose your colors.** Ink & Iris is the dashboard logo. Forest remains the default theme. In the settings form, open **Planning & widget → Dashboard & widget colors** to choose Forest, Midnight, Plum, Rose, Glacier, Linen or Custom for your new plan and widget. Export your choices before building.
 
-Choose **Colors** on the full plan to preview Forest, Midnight, Plum, Rose, Glacier, Linen, or a custom base and accent. **Apply** saves the choice for this plan in this browser. **Cancel** keeps the previous colors. The desktop widget shares the browser choice. On iPhone, tap the widget background and open **Settings → Widget colors**. Phone colors stay on the phone. If your controls are missing, [update your existing setup](./Desktop-and-video-setup.md#upgrade-an-existing-setup).
+Choose **Colors** on the full plan to preview Forest, Midnight, Plum, Rose, Glacier, Linen, or a custom base and accent. **Apply** saves the choice for this plan in this browser. **Cancel** keeps the previous colors. On iPhone, tap the widget background and open **Settings → Widget colors**. Phone colors stay on the phone. If your controls are missing, [update your existing setup](./Desktop-and-video-setup.md#upgrade-an-existing-setup).
 
 ### Get started
 
@@ -88,4 +88,4 @@ Send the organizer the beta version, device, step, expected result and actual re
 
 Study-Kit-Source.zip contains the editable modules, installer, tests and fictional fixtures. See its README for the rebuild commands. Use disposable projects for testing. Keep class materials and personal progress in separate folders.
 
-This release adds private file links, slide and page references, section filters, review details, exam end times and recovery for interrupted edits. See [desktop setup and upgrades](./Desktop-and-video-setup.md).
+This release adds private file links, slide and page references, section filters, review details, exam end times and recovery for interrupted edits. See [dashboard setup and upgrades](./Desktop-and-video-setup.md).
