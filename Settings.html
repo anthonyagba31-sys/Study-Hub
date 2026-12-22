@@ -298,7 +298,7 @@ function showSources(use){
  const raw=$('course').value.trim();
  const course=!raw||raw==='My block'?'GI block':(/\bblock$/i.test(raw)?raw:raw+' block');
  const source=blackboard?'Read slides only from the Blackboard course and lecture folders I identify.':'Use only my uploaded lecture slides or the private folder I identify. Do not access Blackboard.';
- $('requestText').textContent='Plan my entire '+course+' from the first class through the final exam using choices.json. Read only relevant classes, labs and exams in my Google Calendar. '+source+' Ask for missing details. Show each week and its daily tasks, cite slides, and flag missing materials and days over budget. Make a new local draft for review. Leave accounts, Anki, existing plans and widgets unchanged.';
+ $('requestText').textContent='Plan my entire '+course+' from the first class through the final exam using choices.json. Read only relevant classes, labs and exams in my Google Calendar. '+source+' Ask for missing details. Show each week and its daily tasks, cite slides, and flag missing materials and days over budget. Include the block overview, lecture objectives linked to tasks and sources, recall prompts, gaps and changes, and a review sprint. Include videos and a flashcard preview only as selected. Check each section before delivery. Make a new local draft for review. Leave accounts, Anki, existing plans and widgets unchanged.';
  if(plan)$('requestText').textContent+=' Use my dashboard and widget colors from choices.json.';
  const ids=use.includes('videos')?getValue('providers'):[];
  const names=ids.map(k=>k==='other'?(getValue('otherLabel')||'the library I name'):libraries[k]);

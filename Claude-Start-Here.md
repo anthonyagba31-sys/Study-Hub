@@ -6,6 +6,13 @@ Use your own schedule and slides to plan an entire block. To try it before setup
 
 [Quick start (PDF)](./Study-Hub-for-Claude.pdf) · [Scriptable setup (PDF)](./Scriptable-Setup-Claude.pdf) · [Cloudflare setup](./Claude-Cloudflare.md)
 
+## Explore the full plan
+
+- Open **Start here** for daily assignments. Use **Overview** to check exams and the final review sprint.
+- In the fictional sample, open **By lecture** and find *Sample microscope lab*. Compare its objectives and figures with the assigned clip *Reading an unlabeled field* in **Video library**. Check the clip, then go back to January 6. The same task should be complete. Optional videos never count toward your total.
+- Practice from memory in **Recall**, review missing material and revisions under **Gaps & changes**, and use **Sources** to find the original slides or handouts.
+- If you enable **Flashcards**, review the suggested handoff against your card preferences. It leaves your collection unchanged.
+
 ## Video libraries and desktop widget
 
 Pick any combination of **Boards & Beyond (B&B), Bootcamp, Sketchy, Pathoma** and **Other** in Settings. Other accepts one custom name, such as Osmosis. Leave every library unchecked to skip videos. [See how to update an existing plan and sync a desktop widget](./Desktop-and-video-setup.md).
@@ -28,11 +35,15 @@ Download **Plan.html** and open it in a browser. The sample spans January 4–15
 
 You can tell Claude your preferences in chat, or download [Claude-Settings.html](./Claude-Settings.html) with **Download raw file**, open it locally, and export **choices.json**. Attach the file if you made one. Start with a schedule and lecture slides you’re allowed to share. Keep all personal files outside this repository.
 
-> Use Study Hub to plan my entire GI block from the first class through the final exam. Ask which schedule or Google Calendar to use and whether I want Blackboard or uploaded slides. Confirm my time zone, daily study time, exam dates and selected video libraries. Give me one watchlist across libraries within my daily budget. Include labs and exams. Cite the slides for each task and flag missing lectures and days over budget. Give me Plan.html, plan.json and choices.json for review. Leave my existing plans, accounts, cards and widgets unchanged.
+> Use Study Hub to plan my entire GI block from the first class through the final exam. Ask which schedule or Google Calendar to use and whether I want Blackboard or uploaded slides. Confirm my time zone, daily study time, exam dates and selected video libraries. If I select videos, build one watchlist across libraries within my daily budget. Include labs and exams. Cite the slides for each task and flag missing lectures and days over budget. Include the block overview, lecture objectives linked to tasks and sources, recall prompts, gaps and changes, and a review sprint. Include videos and a flashcard preview only as selected. Check each section before delivery. Give me Plan.html, plan.json and choices.json for review. Leave my existing plans, accounts, cards and widgets unchanged.
 
 - **Calendar and lectures** — [Google Calendar](https://support.claude.com/en/articles/10166901-use-google-workspace-connectors) needs your own authorized connection. Blackboard requires a permitted way for Claude to read your course. If either is unavailable, attach the schedule or slides. Daily checks require separate setup.
 - **Videos, cards and quizzes** — Choose whether to match videos, preview AnKing or in-house cards, or generate practice questions. Card previews support your own yield tags and daily limit. They leave your collection unchanged. Verify any flagged material before studying.
 - **Revisions** — Save both JSON files privately. Use **Transfer progress** in the browser plan to back up your checks before switching files, browsers or devices. For updates give Claude your saved files and ask it to preserve the plan ID and existing task IDs. The downloaded page runs locally and has no automatic sync.
+
+For a revision, give Claude your latest plan and settings in your private project and ask
+
+> Add the full detailed views to my current block using my reviewed materials. Keep the same plan ID, unchanged task IDs, saved checks and custom tasks. Show me changes and gaps before replacing anything. If I already sync my widget, keep the existing connection and pairing. For Cloudflare, update the same Worker and database only after I confirm. Verify my saved progress afterward.
 
 ## Optional Claude Code setup and iPhone sync
 

@@ -1,7 +1,16 @@
 # Study Hub
-**Classmate beta · 1.4.0-beta.2**
+**Classmate beta · 1.5.0-beta.1**
+
+[Using Claude? Start here.](./Claude-Start-Here.md)
 
 Plan your entire GI block from the first class through your final exam. Use Google Calendar for classes, labs and exams, then choose Blackboard or uploaded lecture slides for daily assignments. Choose the tools you use, your daily time budget and how you want to review. The examples use fictional data. Both installation options include the same v4.30-based widget when you choose Planning. The sample plan is a standalone browser exercise.
+
+### Explore the full plan
+
+- Open **Start here** for daily assignments. Use **Overview** to check exams and the final review sprint.
+- In the fictional sample, open **By lecture** and find *Sample microscope lab*. Compare its objectives and figures with the assigned clip *Reading an unlabeled field* in **Video library**. Check the clip, then go back to January 6. The same task should be complete. Optional videos never count toward your total.
+- Practice from memory in **Recall**, review missing material and revisions under **Gaps & changes**, and use **Sources** to find the original slides or handouts.
+- If you enable **Flashcards**, review the suggested handoff against your card preferences. It leaves your collection unchanged.
 
 ### Video libraries and desktop widget
 
@@ -15,7 +24,7 @@ In a connected plan, open **Colors** in either desktop view and select **Apply**
 
 1. On GitHub choose **Code → Download ZIP**. If a classmate sent you a ZIP, start with that.
 2. Extract the whole folder. Double-click **Start-Here.html** in the extracted folder. Keep the files together. GitHub’s file view shows source code.
-3. For your own block, follow **Install → Preferences → GI block plan → iPhone**. To try the optional offline example, choose **Try a sample day**. Select January 4, then check off *Trace the digestive tract*. The remaining time should fall from 45 to 30 minutes. Switch between **By resource** and **Daily list**. Checkmarks belong to your browser.
+3. For your own block, follow **Install → Preferences → GI block plan → iPhone**. To try the optional offline example, choose **Explore a sample plan**. Select January 4, then check off *Trace the digestive tract*. The remaining time should fall from 45 to 30 minutes. Switch between **By resource** and **Daily list**. Checkmarks belong to your browser.
 4. Try **Update-Demo.html** for a simulation of a voluntary update, or **Sample-Quiz.html** for a practice run. No account or installation is needed for these examples.
 
 ### Set up your course
@@ -38,7 +47,7 @@ Open a new folder such as **My GI Block** in Codex, away from this download. Giv
 3. Name the GI calendar and term. Allow Codex to read GI dates in **Google Calendar**. If access is unavailable, share your course schedule or an exported calendar. For Blackboard, specify the course and folder. If you chose Local files, attach your slides.
 4. In **Start-Here.html → GI block plan**, copy the plan request, or use the matching request in Settings. Review all weeks, source references and gaps before publishing. Saving preferences alone does not connect accounts or schedule checks.
 
-> Plan my entire GI block from the first class through the final exam using choices.json. Read only my GI classes, labs and exams in Google Calendar. Use the slide source I selected. For Blackboard, read only my authorized GI lecture folders. For Local files, use only the slides I upload. Ask for any missing course or date details. Show each week and its daily tasks, cite slides, and flag missing materials and days over budget. Make a new local draft for review. Leave my accounts, Anki, existing plans and widgets unchanged.
+> Plan my entire GI block from the first class through the final exam using choices.json. Read only my GI classes, labs and exams in Google Calendar. Use the slide source I selected. For Blackboard, read only my authorized GI lecture folders. For Local files, use only the slides I upload. Ask for any missing course or date details. Show each week and its daily tasks, cite slides, and flag missing materials and days over budget. Include the block overview, lecture objectives linked to tasks and sources, recall prompts, gaps and changes, and a review sprint. Include videos and a flashcard preview only as selected. Check each section before delivery. Make a new local draft for review. Leave my accounts, Anki, existing plans and widgets unchanged.
 
 - **Videos** use your own access. Review lecture objectives first, then check access and mute before playback. A transcript alone doesn't establish that a clip was watched.
 - **Flashcards** start off. Choose AnKing, in-house, both or neither. Choose exact yield tags or include every tier. A daily cap applies across chosen sources. Blank leaves new cards uncapped. Zero holds new work. Review the suggested matches before using them.
@@ -64,6 +73,10 @@ Your local preview remains separate. If your account lacks Sites, the Planning g
 A date with an exam and no study tasks shows **Exam day**. The countdown moves to the next exam when the current one ends. Adding a task brings back the usual task count. Existing plans keep their current display until you rebuild them with the updated Planning tools.
 
 Installing a new release is optional. Keep a backup of the old tool outside the project. Move the old tool folder out of skill discovery and install the new copy into the same project. The installer refuses to overwrite an existing tool. Keep your preferences and coursework. A rebuild is a separate choice. Preserve the plan ID and unchanged task IDs, give replacement tasks new IDs and use the same private Site and database for revisions. If you chose self-hosting, stop the server and back up the progress folder before switching builds. Legacy offline checklists have separate progress and do not migrate automatically. An updated tool doesn't silently rewrite an installed widget.
+
+To upgrade an existing connected plan, use this request in the same project after installing the update.
+
+> Add the full detailed views to my current block using my reviewed materials. Keep the same plan ID, unchanged task IDs, saved checks, custom tasks and widget pairing. Show me the changes and gaps before publishing. After I confirm, update the same private Site and database and verify my existing progress.
 
 Send the organizer the beta version, device, step, expected result and actual result. Use the example files if possible. Please leave out screenshots of private information, personal decks and lecture material.
 
