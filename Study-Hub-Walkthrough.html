@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Study Hub · A classmate’s guide to Codex and Claude Code</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#211c50;--dark:#211e3e;--quiet:#5c5a70;--iris:#6653ad;--line:#dfdeea;--wash:#f0eefb;--paper:#fbfafc;--accent:#11624f;--tint:#e2f3ea;--night:#0f382f;--darkcard:#204e42;--mint:#aff1d1;--border:#497267;--dim:#c5dfd5;--serif:Georgia,'Times New Roman',serif}
+body[data-app=claude]{--accent:#94431f;--tint:#fbe9df;--night:#542d27;--darkcard:#693e35;--mint:#ffd0ac;--border:#92655a;--dim:#f4d8cb}
+body{margin:0;background:var(--paper);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--dark);-webkit-text-size-adjust:100%}
+main{margin:auto;width:min(1180px,93%);padding:0 12px}
+[hidden]{display:none!important}
+button,select,summary{cursor:pointer}
+button,select{font:inherit;border:0;color:inherit;background:none;border-radius:10px;padding:0}
+button{font-size:14px;font-weight:650;letter-spacing:-.01em;min-height:42px}
+button:hover{filter:brightness(.92)}
+button:disabled{opacity:.35;cursor:default}
+button:active{transform:translateY(1px)}
+:focus-visible{outline:3px solid #9063e3;outline-offset:3px}
+:focus:not(:focus-visible){outline:none}
+a{color:var(--iris);font-weight:600;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+h1,h2,h3,p,ol,ul{margin:0}
+h1,.name{color:var(--ink)}
+h1{font:normal clamp(38px,3.82vw,54px)/1.05 var(--serif);letter-spacing:-.047em;text-wrap:balance}
+h2,h3{font-weight:680;letter-spacing:-.025em;line-height:1.25}
+h2{font-size:21px}
+h3{font-size:16px}
+strong,b{font-weight:660}
+svg{display:block;flex:none}
+svg.i{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+code{font:.92em/1.45 ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;padding:.1em .26em;background:var(--wash);border-radius:4px;overflow-wrap:anywhere}
+.top,.name,.switch,.source,.rail,.rail button,.next,.secondary,.copy,.bar,.try .cap,.try .title,.line,.picker,.phone-day,.exam,.stat,.group,.statusline,footer,.return{display:flex;align-items:center}
+.top,.bar,.try .cap,.try .title,.line,.phone-day,.exam,.stat,.group,.statusline,footer,.return{justify-content:space-between}
+.top{padding:24px 0;gap:18px}
+.name{font-weight:760;font-size:23px;letter-spacing:-.055em;gap:10px}
+.name svg{width:42px;height:42px}
+.name small{font-size:14px;font-weight:500;letter-spacing:0;color:var(--quiet);border-left:1px solid #ceccdc;margin-left:5px;padding-left:14px}
+.switch{background:#edeaf3;border-radius:15px;padding:4px;gap:2px;margin-left:auto}
+.switch button{padding:0 22px;color:var(--quiet);white-space:nowrap}
+.switch [aria-pressed=true]{background:#fff;color:var(--accent);box-shadow:0 1px 4px #25164824}
+.switch [aria-pressed=true]::before{content:'';display:inline-block;vertical-align:2px;width:7px;height:7px;background:var(--accent);border-radius:50%;margin-right:7px}
+.source{font-size:14px;gap:5px;text-decoration:none;padding:8px 0 8px 6px;color:var(--ink)}
+.source svg.i{width:16px}
+.rail{gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.rail button{position:relative;flex:1;justify-content:center;gap:10px;padding:16px 0;color:var(--quiet);font-size:15px;white-space:nowrap}
+.rail button+button::before{content:'';width:1px;height:18px;background:var(--line);position:absolute;left:0}
+.rail .num{display:grid;place-items:center;width:27px;height:27px;border-radius:50%;color:var(--quiet);font-size:13px;background:#ecebf2}
+.rail [aria-current=step]{color:var(--ink)}
+.rail [aria-current=step] .num{background:var(--ink);color:white}
+.rail [aria-current=step]::after{content:'';height:3px;border-radius:2px;background:var(--ink);position:absolute;bottom:-1px;left:0;right:0}
+.rail button:hover{color:var(--iris)}
+.short{display:none}
+.layout{display:grid;grid-template-columns:minmax(0,1.09fr) minmax(0,.91fr);gap:5.5%;align-items:start;padding:34px 0 30px}
+.lesson{min-width:0;padding:10px 0 0 4px;scroll-margin-top:12px}
+.kicker{font-size:11px;font-weight:720;text-transform:uppercase;letter-spacing:.135em;line-height:1.35;color:var(--accent);display:block}
+.lesson>.kicker{margin-bottom:14px}
+.intro{font-size:17px;line-height:1.48;letter-spacing:-.011em;color:var(--quiet);margin:13px 0 20px;text-wrap:pretty}
+.intro strong,.detail strong,li strong,.detail b{color:var(--dark)}
+.detail,li{font-size:15px;color:var(--quiet);line-height:1.48;text-wrap:pretty}
+.detail{margin-top:12px}
+ol{list-style:none;padding:0;counter-reset:guide}
+ol li{counter-increment:guide;position:relative;padding-left:32px}
+ol li::before{content:counter(guide);position:absolute;inset:0 auto auto 0;color:var(--accent);background:var(--tint);width:23px;height:23px;text-align:center;font-size:13px;font-weight:670;border-radius:50%;line-height:23px}
+li+li{margin-top:12px}
+h3+ol,.paste+ol,.paste+h3,details+ol,.lesson h3+div{margin-top:17px}
+.paste{padding:14px 17px 17px;border:1px solid var(--line);background:white;border-radius:15px;margin:16px 0}
+.paste.console{background:#211c50;color:white;border:0}
+.bar{gap:12px;font-size:13px;letter-spacing:.005em;font-weight:620;color:var(--iris)}
+.console .bar{color:#d4ccff}
+.copy{min-height:36px;padding:7px 12px;gap:7px;font-size:13px;line-height:1.2;background:var(--wash);color:#45358a;white-space:nowrap}
+.copy svg.i{height:15px;width:15px}
+.console .copy{background:#e7fb99;color:var(--ink)}
+.copytext{display:block;font-size:15px;user-select:all;-webkit-user-select:all;overflow-wrap:anywhere;margin-top:10px;color:var(--dark);line-height:1.51}
+code.copytext{font-size:clamp(13px,1.08vw,15px);background:none;padding:0;white-space:pre-wrap}
+.console .copytext{color:white}
+.feedback{display:block;font-size:13px;font-weight:550;color:var(--accent)}
+.console .feedback{color:#e7fb99}
+.feedback:not(:empty){margin-top:11px}
+details{margin:15px 0;font-size:14px}
+summary{color:var(--iris);font-weight:635;line-height:1.4;padding:4px 0}
+details .detail{font-size:14px;margin-top:6px}
+details .paste{margin:10px 0;padding:9px 13px 13px}
+.actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:22px}
+.next,.secondary{min-height:45px;gap:10px;border-radius:12px;font-size:15px}
+.next{color:white;background:var(--accent);padding:12px 19px}
+.secondary{color:var(--quiet);padding:8px 2px}
+.return{gap:12px;font-size:14px;padding:14px 0 0;margin-top:21px;border-top:1px solid var(--line);color:var(--quiet);flex-wrap:wrap}
+.return a{white-space:nowrap}
+.settings{display:grid;grid-template-columns:1fr 1fr;gap:13px 14px}
+label{font-weight:625;font-size:14px;min-width:0}
+select{font-size:15px;font-weight:530;border:1px solid #cdcadd;background:white;color:var(--dark);display:block;padding:10px 7px;width:100%;margin-top:5px;min-height:43px}
+.try{background:linear-gradient(134deg,#eae7fb,#f3f0fc 64%,#e9e5fc);border:1px solid #ded8f6;border-radius:26px;padding:21px clamp(20px,2.45vw,38px) 24px;position:relative;isolation:isolate;overflow:hidden;min-width:0;scroll-margin-top:10px}
+.try::before{content:'';position:absolute;inset:-25% -25% -17% 0;background:repeating-radial-gradient(ellipse 54% 45% at 54% 14%,transparent 0 15px,#8c7ac22b 16px,transparent 17px 20px);transform:rotate(32deg);z-index:-1;pointer-events:none}
+.try .cap{margin-bottom:11px;gap:8px}
+.try .cap .kicker{color:#544789}
+.try .cap button{min-height:34px;color:#554688;font-size:13px}
+.widget{padding:21px 20px 18px;background:linear-gradient(145deg,var(--darkcard),var(--night) 59%);border-radius:26px;color:#fff;box-shadow:0 16px 26px -15px #19123e61}
+.phone-day{gap:12px;font-size:15px;font-weight:620}
+.phone-day strong{font-size:19px;letter-spacing:-.026em}
+.phone-day .sub{color:var(--mint);font-weight:600;font-size:12.5px;margin-top:1px}
+.picker{gap:6px}
+.picker button{width:39px;min-height:39px;display:grid;place-items:center;background:#ffffff1a;color:white;border-radius:12px}
+.picker svg.i{width:19px;height:19px}
+.picker button:hover{background:#ffffff33}
+.exam{background:repeating-radial-gradient(ellipse 46% 170% at 90% -60%,#e2953600 0px 10px,#ca81231f 11px,#eee3d200 12px 14px),linear-gradient(112deg,#ffe7af,#ffd586);display:flex;gap:5px;padding:10px 13px;border-radius:13px;color:#442a0a;font-size:16px;letter-spacing:-.015em;margin-top:15px}
+.exam small{display:block;font-size:12px;letter-spacing:0}
+.exam[data-due=soon]{background-color:#ffc689;background-image:none}
+.exam[data-due=now]{background-color:#fcb3b3;background-image:none;color:#4f1017}
+.exam b{font-weight:760;font-size:21px;white-space:nowrap;letter-spacing:-.045em}
+.stat{font-weight:650;font-size:14px;color:var(--mint);margin-top:16px;gap:10px}
+.stat span:first-child{color:#fff}
+.meter{height:5px;background:#ffffff38;border-radius:7px;margin:7px 0 13px;overflow:hidden}
+.meter div{height:100%;background:var(--mint);border-radius:7px;transition:width .22s}
+.box{background:#ffffff10;border:1px solid #ffffff26;border-radius:14px;overflow:hidden}
+.box+.box{margin-top:9px}
+.group{font-size:12.5px;letter-spacing:.005em;line-height:1.3;padding:11px 12px 5px;color:var(--mint);font-weight:645}
+.task{display:grid;grid-template-columns:20px minmax(0,1fr) max-content;align-items:center;text-align:left;gap:9px;min-height:44px;padding:9px 12px;width:100%;font-size:14.5px;line-height:1.29;letter-spacing:-.01em;font-weight:545;border-radius:0}
+.task+.task{border-top:1px solid #ffffff19}
+.task:hover{background:#ffffff10}
+.task .duration{color:var(--dim);font-size:13px;font-variant-numeric:tabular-nums}
+.task .mark{height:18px;width:18px;border:1.5px solid var(--dim);border-radius:5px;display:grid;place-items:center}
+.mark svg.i{visibility:hidden;width:14px;height:14px;stroke-width:2.5}
+.task[aria-pressed=true] .mark{background:var(--mint);color:var(--night);border-color:var(--mint)}
+.task[aria-pressed=true] .mark svg{visibility:visible}
+.task[aria-pressed=true] .taskname{text-decoration:line-through;opacity:.75}
+.note{color:var(--dim);font-size:13px;line-height:1.36;margin-top:14px}
+.note strong{color:var(--mint)}
+.line{gap:10px;margin-top:17px;font-size:13px;color:var(--mint)}
+.line button{min-height:34px;font-size:13px;padding:7px 11px;background:#ffffff12;color:white}
+.try .title{margin:19px 0 0;font-size:14px;color:#4f4770;gap:9px;line-height:1.4}
+.try .title svg{color:var(--iris);align-self:start}
+.try .title p{width:100%}
+.empty{font-size:14px;line-height:1.4;padding:13px}
+.mirror{border-radius:16px;border:1px solid var(--line);background:white;overflow:hidden;margin-top:17px}
+.mirror .statusline{padding:14px 14px 10px;color:var(--accent);gap:10px;font-size:14px;background:var(--tint)}
+.mirror .task{color:var(--dark);font-size:15px;padding:12px 14px}
+.mirror .task+.task{border-top:1px solid var(--line)}
+.mirror .task .duration{color:var(--quiet)}
+.mirror .task .mark{border-color:var(--accent)}
+.mirror .task:hover{background:var(--tint)}
+.mirror .task[aria-pressed=true] .mark{background:var(--accent);color:white}
+.mirror .empty{color:var(--quiet)}
+.bubble{font-size:14px;line-height:1.45;background:var(--tint);color:var(--accent);font-weight:550;border-radius:10px;padding:12px 14px;margin-top:13px}
+footer{color:var(--quiet);font-size:13px;gap:16px;border-top:1px solid var(--line);padding:19px 0 32px}
+footer a{white-space:nowrap}
+@media(min-width:961px){.try{position:sticky;top:16px}}
+@media(max-width:960px){
+.layout{gap:3%}.try{padding:16px 15px}.widget{padding:17px 15px}.top{gap:12px}.task{font-size:14px;gap:7px;padding:8px 10px}.name small{display:none}
+}
+@media(max-width:800px){
+main{width:min(96%,610px);padding:0 12px}.layout{display:flex;flex-direction:column;gap:24px;padding-top:21px}.lesson,.try{width:100%}.lesson{padding-left:0}.top{padding:16px 0;gap:7px}.source{display:none}.switch button{padding:0 12px}.name{font-size:20px;gap:8px}.name svg{width:34px;height:34px}.rail button{font-size:14px;gap:7px;padding:12px 0}.rail .num{height:23px;width:23px;font-size:12px}.short{display:inline}.long{display:none}.try{padding:13px 25px 20px}.widget{padding:22px}.try .cap{margin-bottom:6px}.try .title{margin-top:14px}.next,.secondary{font-size:14px}.intro{font-size:16px}footer{flex-wrap:wrap;gap:8px}
+}
+@media(max-width:500px){
+main{width:100%;padding:0 17px}.top{flex-wrap:wrap;justify-content:center;padding:16px 0 12px;gap:14px}.name{width:100%;font-size:21px}.name small{display:block;font-size:13px}.switch{width:100%;margin-left:0}.switch button{flex:1;padding:0 8px}.rail button{flex-direction:column;gap:4px;font-size:13px;padding:9px 2px}.rail button+button::before{height:28px;top:17px}.layout{padding-top:14px}.try{padding:10px 12px 16px;margin-inline:-4px;width:calc(100% + 8px);border-radius:21px}.widget{padding:16px 14px;border-radius:19px}.try .title{font-size:13px;margin-inline:3px}.try .cap{padding-inline:3px}.kicker{font-size:10.5px}.task{font-size:14px;min-height:47px}.exam b{font-size:17px}.exam strong{font-size:15px}.phone-day strong{font-size:17px}.actions{gap:9px}.next{padding:11px 14px}.return{gap:7px}.paste{padding:13px 14px 15px}.bar{gap:8px}.intro{margin:12px 0 16px}.picker button{min-height:40px;width:40px}select{font-size:16px}.settings{gap:11px 9px}
+}
+@media(max-width:365px){.settings{grid-template-columns:1fr}.exam{flex-wrap:wrap}.exam b{font-size:16px}.phone-day strong{font-size:16px}.next{padding:10px}.actions{gap:6px}h1{font-size:36px}.paste{padding-inline:11px}}
+@media print{main{width:100%}.layout{display:block}.switch,.actions,.rail,.try,button,footer,.return{display:none}.paste.console{background:white;color:var(--ink);border:1px solid var(--line)}.console .copytext,.console .bar{color:var(--ink)}}
+</style>
+</head>
+<body data-app="codex">
+<main id="top">
+<header class="top">
+<div class="name"><svg class="desktop-logo" aria-hidden="true" width="33" height="33" viewBox="0 0 100 100"><rect width="100" height="100" rx="24" fill="#211C50"/><path fill="#C6BBFF" d="M16 29Q16 25 20 26L37 31Q45 33 47 39V77Q44 73 38 71L19 66Q16 65 16 62Z"/><path fill="#C6BBFF" d="M53 54L84 31V62Q84 65 81 66L62 71Q56 73 53 77Z"/><path d="M34 43L49 56 79 22" fill="none" stroke="#211C50" stroke-width="18" stroke-linejoin="round"/><path d="M34 43L49 56 79 22" fill="none" stroke="#E7FB99" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/></svg> Study Hub<small>Setup &amp; demo</small></div>
+<div class="switch" role="group" aria-label="Choose your app">
+<button id="codex" aria-pressed="true">Codex</button>
+<button id="claude" aria-pressed="false">Claude Code</button>
+</div>
+<a class="source" href="https://github.com/anthonyagba31-sys/Study-Hub" rel="noopener noreferrer" target="_blank">GitHub <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+</header>
+<noscript><h1>Study Hub quick install</h1>
+<p>Open this file in a browser with JavaScript for the full demo.</p>
+<p>In Terminal for Codex</p><code>npx skills add anthonyagba31-sys/Study-Hub --global --agent codex</code>
+<p>In Claude Code</p><code>/plugin install study-hub --marketplace anthonyagba31-sys/Study-Hub</code>
+<p><a href="https://github.com/anthonyagba31-sys/Study-Hub#quick-install">Read the guide on GitHub</a></p>
+</noscript>
+<nav class="rail" aria-label="Setup steps" hidden></nav>
+<div class="layout" hidden>
+<section class="lesson" aria-labelledby="title"></section>
+<aside class="try" id="sample" aria-label="Interactive sample widget">
+<div class="cap"><span class="kicker">Try the widget · Sample data</span><button id="reset">Reset demo</button></div>
+<div class="widget">
+<div class="phone-day"><div><strong id="date"></strong><div class="sub">GI foundations · 2027</div></div>
+<div class="picker"><button id="prev" aria-label="Previous day">‹</button><button id="next" aria-label="Next day">›</button></div></div>
+<div class="exam"><div><strong>Foundations quiz</strong><small>Jan 15 · 8–9 AM</small></div><b id="countdown"></b></div>
+<div class="stat" aria-live="polite"><span id="amount"></span><span id="time"></span></div>
+<div class="meter"><div></div></div>
+<div id="phone"></div>
+<p class="note" id="focus"></p>
+<div class="line"><span id="total"></span><button id="layout"></button></div>
+</div>
+<div class="title"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-5m0-3v-.3"/></svg><p id="hint"></p></div>
+</aside>
+</div>
+<footer><span>Fictional GI course · Nothing connects to an account here. Reload to clear the demo.</span><a id="more" rel="noopener noreferrer" target="_blank" href="https://github.com/anthonyagba31-sys/Study-Hub">Full guide ↗</a></footer>
+</main>
+<script>
+'use strict';
+const $=selector=>document.querySelector(selector);
+const data=[{"day":4,"events":["9 AM–10 AM · Class · Mapping the digestive tract"],"focus":"Identify the organs in the abdominal diagram and explain how they connect.","tasks":[{"id":"map-read","title":"Trace the digestive tract","group":"Lecture slides","minutes":15},{"id":"map-fig","title":"Label the abdominal diagram","group":"Lecture slides","minutes":12},{"id":"map-recall","title":"Redraw the route from memory","group":"Review &amp; practice","minutes":10},{"id":"map-compare","title":"Check labels against the key","group":"Review &amp; practice","minutes":8}]},{"day":5,"events":["10 AM–11 AM · Class · Abdominal landmarks"],"focus":"Find the landmarks that distinguish neighboring regions.","tasks":[{"id":"landmarks","title":"Compare anatomical landmarks","group":"Lecture slides","minutes":24},{"id":"landmarks-test","title":"Cover the labels and name each region","group":"Recall","minutes":12}]},{"day":6,"events":["11 AM–12 PM · Lab · Sample microscope lab"],"focus":"Describe how the gut wall changes across regions.","tasks":[{"id":"histology","title":"Compare the three sample fields","group":"Microscopy","minutes":25},{"id":"lab-clip","title":"Reading an unlabeled field","group":"Lab Studio videos","minutes":10},{"id":"histology-review","title":"Explain each distinguishing feature","group":"Review &amp; practice","minutes":10}]},{"day":7,"events":["9 AM–10 AM · Class · Blood supply on the regional map"],"focus":"Practice using the relationships in the diagram.","tasks":[{"id":"supply","title":"Sketch the blood supply","group":"Lecture slides","minutes":30}]},{"day":8,"events":[],"focus":"Use your own notes to identify weak spots.","tasks":[{"id":"weekly","title":"Revisit the diagrams you missed","group":"Review &amp; practice","minutes":25}]},{"day":9,"events":[],"focus":"Review the week’s most challenging diagram.","tasks":[{"id":"selftest","title":"Explain the diagram out loud","group":"Recall","minutes":15}]},{"day":10,"events":[],"focus":"Rest day. No new assignments.","tasks":[]},{"day":11,"events":[],"focus":"Revisit the route you drew last week.","tasks":[{"id":"practice-11","title":"Revisit the route you drew last week.","group":"Review &amp; practice","minutes":15}]},{"day":12,"events":[],"focus":"Check labels and landmarks.","tasks":[{"id":"practice-12","title":"Check labels and landmarks.","group":"Review &amp; practice","minutes":15}]},{"day":13,"events":["10 AM–11 AM · Class · Review session"],"focus":"Bring any questions to the review session.","tasks":[]},{"day":14,"events":[],"focus":"Practice before the quiz.","tasks":[{"id":"practice-14","title":"Practice before the quiz.","group":"Review &amp; practice","minutes":15}]},{"day":15,"events":["8 AM–9 AM · Exam · Foundations quiz"],"focus":"Foundations quiz. No extra work scheduled.","tasks":[]}];
+const repo='https://github.com/anthonyagba31-sys/Study-Hub';
+const info={
+  codex:{name:'Codex',command:'npx skills add anthonyagba31-sys/Study-Hub --global --agent codex',start:'$study-hub',host:'ChatGPT Site',file:'Study_Hub.js',more:repo+'#quick-install'},
+  claude:{name:'Claude Code',command:'/plugin install study-hub --marketplace anthonyagba31-sys/Study-Hub',start:'/study-hub',host:'Cloudflare',file:'Study_Hub_Claude.js',more:repo+'/blob/main/Claude-Start-Here.md'}
+};
+const steps=[['Install','Install'],['Plan your block','Plan'],['Pair iPhone','Pair'],['Try sync','Try sync']];
+const icons={right:'M5 12h14m-6-6 6 6-6 6',left:'M19 12H5m6-6-6 6 6 6',copy:'M8 7H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3 M10 3h9q2 0 2 2v9q0 2-2 2h-9q-2 0-2-2V5q0-2 2-2Z',prev:'M15 5 8 12l7 7',next:'M9 5l7 7-7 7',check:'M4 12l5 5 11-11'};
+const icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24" class="i"><path d="'+icons[k]+'"/></svg>';
+const link=(path,label)=>'<a href="'+repo+'/blob/main/'+path+'" target="_blank" rel="noopener noreferrer">'+label+' ↗</a>';
+const empty=()=>({index:0,daily:false,done:new Set(),source:'Uploaded slides',minutes:'45',cards:'Skip cards',video:'Skip videos'});
+let states={codex:empty(),claude:empty()},app='codex',step=0;
+const state=()=>states[app];
+const paste=(label,text,cmd=false)=>'<div class="paste'+(cmd?' console':'')+'"><div class="bar">'+label+'<button class="copy" aria-label="Copy '+label+'">'+icon('copy')+'Copy</button></div><'+(cmd?'code':'p')+' class="copytext">'+text+'</'+(cmd?'code':'p')+'><span class="feedback" role="status"></span></div>';
+function first(){
+  const c=app==='claude',a=info[app];
+  const opener=c?'Open a new, private folder such as <strong>My GI Block</strong> in Claude Code. Send the command below inside Claude Code.':'On your computer, open <strong>Terminal</strong> and run the command below. Install Git and Node.js first if needed.';
+  const text=c?'Check the source is <strong>anthonyagba31-sys/Study-Hub</strong> before confirming.':'Confirm <strong>study-hub</strong>. You can decline the separate <code>find-skills</code> offer.';
+  const detail=c?'<details><summary>Does your version reject <code>--marketplace</code>?</summary><p class="detail">Send these commands one at a time in Claude Code. If the marketplace is already registered, use only the second.</p>'+paste('1 · Add marketplace','/plugin marketplace add anthonyagba31-sys/Study-Hub',true)+paste('2 · Install plugin','/plugin install study-hub@study-hub',true)+'</details>':'';
+  return '<h1 tabindex="-1" id="title">Set up '+a.name+'.</h1><p class="intro">'+opener+'</p>'+
+  paste(c?'In Claude Code':'In Terminal',a.command,true)+
+  '<ol><li>'+text+'</li><li>'+(c?'Start a new Claude Code session in the same folder.':'Start a new Codex chat in a private course folder such as <strong>My GI Block</strong>.')+'</li><li>Type <code>'+a.start+'</code> and select Study Hub.'+(c?' The full command is <code>/study-hub:study-hub</code>.':'')+'</li></ol>'+detail+
+  '<p class="detail">Use <strong>Python 3.9+</strong> for course tools and <strong>Node.js 24+</strong> for the dashboard. Save your files in the private course folder.</p>';
+}
+function field(id,label,options){
+  return '<label>'+label+'<select id="'+id+'">'+options.map(item=>'<option'+(state()[id]===item?' selected':'')+'>'+item+'</option>').join('')+'</select></label>';
+}
+function request(){
+  const s=state();
+  return 'Plan my entire GI block from the first class through the final exam. Confirm the term, time zone and GI calendar. Ask before reading my GI classes, labs and exams in Google Calendar. '+
+  (s.source==='Blackboard'?'Use only my authorized GI folders in Blackboard. Ask me which folders to use.':'Use only the lecture slides I upload.')+
+  ' Aim for '+s.minutes+' minutes a day. '+(s.video==='Skip videos'?'Skip videos.':'Ask which video libraries I use. Match videos to my lectures within the time I have.')+
+  (s.cards==='Skip cards'?' Skip flashcards.':' Preview '+s.cards+' cards. Ask for my yield tags and daily new-card limit first.')+
+  ' Show me a weekly overview, daily tasks, slide references and a final review plan. Flag missing lectures, conflicts and days over budget. Let me review the draft before publishing. Keep existing plans, cards and widgets unchanged.';
+}
+function plan(){
+  return '<h1 tabindex="-1" id="title">Plan the whole block.</h1><p class="intro">Choose your preferences here to customize the request below. Copy it into '+info[app].name+' after opening Study Hub.</p>'+
+  '<div class="settings">'+field('source','Lecture source',['Uploaded slides','Blackboard'])+field('minutes','Minutes per day',['30','45','60','90','120'])+field('video','Study videos',['Skip videos','Choose libraries'])+field('cards','Flashcards',['Skip cards','AnKing','In-house','AnKing and in-house'])+'</div>'+
+  '<div id="prompt">'+paste('Your request',request())+'</div>'+
+  '<p class="detail">Use your own approved account or share a course schedule and permitted files. Check each week against the syllabus. Daily checks for slides need separate setup.</p>'+
+  '<details><summary>Where do I save my preferences?</summary><p class="detail">Ask Study Hub to open Settings. Keep Planning on and confirm your time zone, budget, library choices and optional cards. You can choose exact yield tags and a daily cap. Leave the cap blank for no limit, or set it to zero to pause new cards.</p><p class="detail">'+(app==='claude'?'To sync with your computer off, select <strong>Planning &amp; widget → iPhone sync → Cloudflare</strong>. ':'')+'If using the settings form, export <code>choices.json</code> and attach it in your private project. Saving the file alone does not connect accounts.</p></details>';
+}
+function pairing(){
+  const c=app==='claude',a=info[app];
+  const intro=c?'Choose <strong>Cloudflare</strong> in Planning &amp; widget → iPhone sync. Use your own account. Check costs and approve what leaves your computer before deploying.':'Use your own <strong>ChatGPT Sites</strong> account and a private transfer method for the Site token. If either is unavailable, keep the local draft.';
+  const brief=c?'Use my installed tools to review my plan for Cloudflare. Show the account, costs, data and proposed Worker and database. Wait for approval before deploying. Verify that the signed-out page hides my plan. Keep my owner key out of chat.':'Help me publish my reviewed plan as a new owner-only ChatGPT Site. Confirm the destination and ask before publishing. Verify private access and help me pair my iPhone. Keep all codes and tokens out of chat.';
+  const gate=c?'Verify the Cloudflare address. Enter the key from <code>OWNER-KEY.txt</code> only on your dashboard. Choose <strong>Open my plan</strong>.':'Sign into your owner-only Site. Activate it with the code in <code>PRIVATE-SETUP.txt</code> within 24 hours.';
+  const code=c?'Use <strong>One-time code</strong> in Scriptable. Keep the owner key on the dashboard.':'Paste the code in the first field. Ask Codex to transfer the Site service token privately to the second field on a trusted device. If that’s unavailable, stop at the browser plan.';
+  return '<h1 tabindex="-1" id="title">Pair your iPhone.</h1><p class="intro">Optional for a reviewed draft. '+intro+'</p>'+
+  paste('Hosting request',brief)+
+  '<ol><li>'+gate+'</li><li>Install <a target="_blank" rel="noopener noreferrer" href="https://apps.apple.com/us/app/scriptable/id1405459188">Scriptable</a>. On the dashboard, choose <strong>iPhone widget → Download widget</strong>. Save <code>'+a.file+'</code> in <strong>iCloud Drive → Scriptable</strong> under a new name.</li><li>Run that script on your phone and verify the address. Select <strong>Create pairing code</strong> on the dashboard. '+code+' Tap <strong>Pair widget</strong> within 10 minutes.</li><li>Long-press the Home Screen. Choose <strong>Edit → Add Widget → Scriptable</strong> and add a large widget. Long-press it, tap <strong>Edit Widget</strong> and select the new script. Leave Parameter blank.</li></ol>'+
+  '<p class="detail">Keep credentials out of chats, screenshots and shared files. Already paired? Skip setup. A new pairing replaces the old phone.'+(c?' '+link('Claude-Cloudflare.md','Cloudflare guide'):'')+'</p>';
+}
+function simulation(){
+  return '<h1 tabindex="-1" id="title">Try a two-way sync.</h1><p class="intro">Tap a task on the sample widget. Undo it on this dashboard. Both previews share the same practice checklist.</p>'+
+  '<div class="mirror"><div class="statusline"><b>Sample dashboard</b><span id="count"></span></div><div id="desk"></div></div>'+
+  '<div class="bubble" id="activity" role="status">Use either preview. Changes stay on this page.</div>'+
+  '<p class="detail">On your own phone, check a task, confirm it on your hosted '+(app==='claude'?'Cloudflare dashboard':'ChatGPT Site')+', undo it there and refresh the widget. Your computer can be off. Both devices need internet, and iOS may delay refreshes.</p>'+
+  '<details><summary>Why aren’t my checks showing?</summary><p class="detail">Check the date and account. Use the hosted plan for synced checks. The local preview keeps separate progress. Tap the widget background, open <strong>Settings → Plan sync → Sync now</strong> and refresh your hosted plan. Wait for pending edits before changing anything.</p></details>';
+}
+function paintStep(focus=false){
+  document.body.dataset.app=app;
+  document.querySelectorAll('.switch button').forEach(b=>b.setAttribute('aria-pressed',String(b.id===app)));
+  document.querySelectorAll('.rail button').forEach((b,i)=>{if(i===step)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});
+  const a=info[app];
+  $('#more').href=a.more;$('#more').textContent='Full '+a.name+' guide ↗';
+  const label=['Plan your block','Pair iPhone','Try sync','Back to setup'][step];
+  $('.lesson').innerHTML='<span class="kicker">'+a.name+' &nbsp; / &nbsp; '+(step+1)+' of 4</span>'+[first,plan,pairing,simulation][step]()+
+  '<div class="actions"><button class="next" data-step="'+((step+1)%4)+'">'+label+icon('right')+'</button><button class="secondary" data-step="'+(step===3?2:3)+'">'+(step===3?'Pairing steps':'Try the demo')+'</button></div>'+
+  (step===0?'<div class="return"><span>Already using Study Hub? Skip installation.</span>'+link('Updates.md','Check for updates')+'</div>':'');
+  render();
+  if(focus){
+    $('#title').focus({preventScroll:true});
+    if($('.rail').getBoundingClientRect().top<0)$('.rail').scrollIntoView({block:'start'});
+  }
+}
+function row(t){
+  const done=state().done.has(t.id);
+  return '<button class="task" data-id="'+t.id+'" aria-pressed="'+done+'"><span class="mark">'+icon('check')+'</span><span class="taskname">'+t.title+'</span><span class="duration">'+t.minutes+'m</span></button>';
+}
+function render(){
+  const s=state(),d=data[s.index],n=d.tasks.length;
+  const count=d.tasks.filter(t=>s.done.has(t.id)).length;
+  const remaining=d.tasks.reduce((sum,t)=>sum+(s.done.has(t.id)?0:t.minutes),0);
+  const left=data.length-s.index-1;
+  const label=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'][s.index%7]+', Jan '+d.day;
+  $('#date').textContent=label;
+  $('#prev').disabled=s.index===0;
+  $('#next').disabled=!left;
+  $('.exam').dataset.due=left===0?'now':left===1?'soon':'later';
+  $('#countdown').textContent=!left?'Exam day':left===1?'Tomorrow':left+' days';
+  $('#amount').textContent=n?count+' of '+n+' done':!left?'Exam day':d.events.length?'Class day':'Rest day';
+  $('#time').textContent=n?(remaining?remaining+' min left':'All done'):'No tasks';
+  $('.meter div').style.width=(n?count/n*100:0)+'%';
+  const flat=d.tasks.map(row).join('')||'<p class="empty">'+(d.events[0]||d.focus)+'</p>';
+  $('#phone').innerHTML=n?[...new Set(d.tasks.map(t=>s.daily?'Daily list':t.group))].map(name=>{
+    const tasks=d.tasks.filter(t=>s.daily||t.group===name);
+    return '<div class="box"><div class="group"><span>'+name+'</span><span>'+tasks.filter(t=>s.done.has(t.id)).length+'/'+tasks.length+'</span></div>'+tasks.map(row).join('')+'</div>';
+  }).join(''):'<div class="box">'+flat+'</div>';
+  $('#focus').textContent=n?(d.events[0]||d.focus):'';
+  $('#focus').hidden=!n;
+  $('#total').textContent=s.done.size+' / '+data.reduce((acc,day)=>acc+day.tasks.length,0)+' tasks in block';
+  $('#layout').textContent=s.daily?'By resource':'Daily list';
+  $('#layout').setAttribute('aria-label','Switch to '+$('#layout').textContent);
+  $('#layout').hidden=!n;
+  $('#hint').textContent=!n?'Use the date arrows to explore classes, rest days and the quiz.':step===3?'The sample mirrors each tap immediately. Your real phone may need a refresh.':s.index===0?'Try the 15-minute task. Watch the remaining time change, then switch layouts.':'Use the arrows to explore the sample, January 4–15. Your own plan spans your entire block.';
+  if(step===3){
+    $('#desk').innerHTML=flat;
+    $('#count').textContent=label+' · '+count+'/'+n;
+    $('#activity').textContent=n?'Use either preview. Changes stay on this page.':'There are no tasks this day. Try another date on the widget.';
+  }
+}
+function jump(index){
+  step=index;
+  if(step===3&&!data[state().index].tasks.length)state().index=0;
+  paintStep(true);
+}
+function toggle(btn){
+  const id=btn.dataset.id,phone=!!btn.closest('#phone');
+  const s=state(),task=data[s.index].tasks.find(t=>t.id===id);
+  if(!task)return;
+  const now=!s.done.has(id);
+  if(now)s.done.add(id);else s.done.delete(id);
+  render();
+  const target=phone?'#phone':'#desk';
+  Array.from(document.querySelectorAll(target+' .task')).find(b=>b.dataset.id===id)?.focus({preventScroll:true});
+  if($('#activity'))$('#activity').textContent=(phone?'Widget → dashboard':'Dashboard → widget')+' · '+(now?'Checked':'Unchecked')+' “'+task.title+'” in both previews.';
+}
+async function copy(btn){
+  const box=btn.closest('.paste'),value=box.querySelector('.copytext'),report=box.querySelector('.feedback');
+  try{
+    await navigator.clipboard.writeText(value.textContent);
+    report.textContent='Copied. Paste into '+(app==='codex'&&box.classList.contains('console')?'Terminal':info[app].name)+'.';
+  }catch{
+    const range=document.createRange();range.selectNodeContents(value);
+    const selected=window.getSelection();selected.removeAllRanges();selected.addRange(range);
+    report.textContent='Text selected. Choose Copy or use ⌘C on Mac or Ctrl+C on Windows.';
+  }
+}
+function choose(key){
+  if(app===key)return;
+  app=key;step=0;paintStep();
+}
+$('.rail').innerHTML=steps.map((s,i)=>'<button data-step="'+i+'"><span class="num">'+(i+1)+'</span><span class="long">'+s[0]+'</span><span class="short">'+s[1]+'</span></button>').join('');
+$('#prev').innerHTML=icon('prev');$('#next').innerHTML=icon('next');
+document.addEventListener('click',ev=>{
+  const b=ev.target.closest('button');if(!b||b.disabled)return;
+  if(b.closest('.switch'))choose(b.id);
+  else if(b.dataset.step!==undefined)jump(Number(b.dataset.step));
+  else if(b.classList.contains('copy'))copy(b);
+  else if(b.classList.contains('task'))toggle(b);
+  else{
+    const s=state();
+    if(b.id==='reset'){s.done.clear();s.index=0;s.daily=false}
+    if(b.id==='layout')s.daily=!s.daily;
+    if(b.id==='prev'||b.id==='next')s.index+=b.id==='next'?1:-1;
+    render();
+  }
+});
+document.addEventListener('change',ev=>{
+  if(step!==1||!ev.target.matches('select'))return;
+  state()[ev.target.id]=ev.target.value;
+  $('#prompt .copytext').textContent=request();
+  $('#prompt .feedback').textContent='';
+});
+function startup(){
+ const hash=location.hash.slice(1).toLowerCase().split('-');
+ app=hash[0]==='claude'?'claude':'codex';
+ step=hash.includes('demo')||hash.includes('sync')?3:hash.includes('plan')?1:hash.includes('pair')?2:0;
+ paintStep();
+ $('.rail').hidden=false;$('.layout').hidden=false;
+}
+window.addEventListener('hashchange',startup);
+startup();
+
+</script>
+</body>
+</html>

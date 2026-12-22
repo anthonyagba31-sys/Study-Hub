@@ -1,73 +1,324 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<title>Study Hub · Get started</title>
+<title>Study Hub · Classmate setup</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f6f7f1;color:#173a31;font:16px/1.52 system-ui,-apple-system,sans-serif}main{width:min(960px,94%);margin:auto;padding:26px 0 38px}nav,header,.flex,footer,.tabs{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:10px;font-weight:730;letter-spacing:-.4px;font-size:19px}nav,footer{padding:0 3px}nav{margin-bottom:24px}nav svg{background:#123f35;border-radius:11px;padding:8px;width:38px;height:38px}nav small,footer{color:#54675f;font-size:14px}header{color:#fffef2;background:#103e34;border-radius:26px;padding:37px 40px;gap:28px;overflow:hidden}header p{color:#d2ebe0;max-width:420px;margin:15px 0 21px}h1,h2,h3,p{margin:0}h1{font:normal clamp(40px,5vw,60px)/1.05 Georgia,serif;letter-spacing:-1.7px}h2{font:normal 33px/1.1 Georgia,serif;letter-spacing:-.7px;margin:8px 0 18px}h3{font-size:17px;letter-spacing:-.3px}a{color:#12664c;text-underline-offset:3px;font-weight:650}button,.cta{display:inline-flex;justify-content:center;align-items:center;font:inherit;font-weight:680;cursor:pointer;border:none;background:#123f35;color:#fff;border-radius:12px;padding:11px 17px;text-decoration:none;min-height:45px;gap:18px}button:hover,.cta:hover{filter:brightness(1.1)}header .cta{color:#103e34;background:#adf3cf}a:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid #db9442;outline-offset:3px}
-.paper{flex:0 0 40%;position:relative;isolation:isolate;color:#18382f;background:#fffdf3;box-shadow:7px 7px 0 #9fd8bd,14px 14px 0 #367363;padding:21px 23px;border-radius:15px;transform:rotate(1.7deg);margin:0 14px 10px 0}.paper strong{font:normal 26px Georgia,serif}.paper div{display:flex;gap:10px;font-size:14px;border-top:1px solid #dce3dc;padding:8px 0}.paper div:first-of-type{margin-top:14px}.paper span{margin-left:auto;white-space:nowrap}.paper div:before{content:'';width:13px;height:13px;border-radius:5px;border:1.7px solid #527466;margin-top:3px;flex-shrink:0}.tag{display:block;font-size:11px;letter-spacing:1.8px;text-transform:uppercase;font-weight:750;color:#456c5b;margin-bottom:5px}header>div:first-child>.tag{color:#adf3cf;margin-bottom:14px}
-.tabs{margin:25px 0 15px;gap:6px;flex-wrap:wrap}.tabs button{background:transparent;color:#496358;font-size:15px;justify-content:flex-start;gap:9px;flex-grow:1;padding:8px 11px}.tabs button[aria-current]{color:#143b30;background:#e0eee4}.tabs span{border-radius:50%;background:#e9ece4;padding:4px;min-width:28px;font-size:13px}.tabs button[aria-current] span{background:#185a46;color:white}article{display:grid;grid-template-columns:1.2fr 1fr;gap:34px;background:white;border:1px solid #dce5da;border-radius:22px;padding:31px 33px}[hidden]{display:none}p{color:#446158;margin:9px 0 16px}aside{background:#f3f6f1;padding:20px;border-radius:16px;align-self:start}aside p{font-size:15px;white-space:pre-wrap;color:#24473e}aside button{font-size:14px}select{width:100%;background:white;font:inherit;padding:10px;border:1px solid #aec3b6;border-radius:10px;margin:6px 0 14px;color:#143b30}label{font-weight:660;font-size:14px}.flex{justify-content:flex-start;flex-wrap:wrap}footer{margin-top:19px;flex-wrap:wrap}.notice{font-size:13px;margin-top:8px}.notice:empty{display:none}details{margin:18px 4px}summary{cursor:pointer;font-weight:650}details p{max-width:770px}code{font-size:.91em;overflow-wrap:anywhere}
-@media(max-width:760px){main{padding-top:17px;width:92%}header{padding:26px}.paper{display:none}article{grid-template-columns:1fr;gap:16px;padding:23px}.tabs{display:grid;grid-template-columns:1fr 1fr;gap:3px}.tabs button{padding:8px;line-height:1.15}nav small{max-width:150px;text-align:right}h2{font-size:29px}}
+*{box-sizing:border-box}
+:root{--ink:#211c50;--text:#202534;--mute:#566075;--rule:#e1e2eb;--main:#114939;--deep:#0e342f;--action:#126348;--light:#b0f2cf;--wash:#e6f4ee;--edge:#cce6d9}
+body[data-app=claude]{--main:#70372b;--deep:#48221e;--action:#953c29;--light:#ffd1b1;--wash:#fff0e6;--edge:#f6d4be}
+body{background:#f7f7fb;color:var(--text);font:16px/1.53 system-ui,-apple-system,sans-serif;margin:0}
+main{width:min(1010px,94%);margin:auto;padding:22px 0 42px}
+h1,h2,h3,p,ol{margin:0}
+a{color:var(--action);font-weight:680;text-decoration-thickness:1px;text-underline-offset:3px;overflow-wrap:anywhere}
+button,.cta{border:0;border-radius:11px;color:white;background:var(--main);font:inherit;font-weight:680;min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:10px 16px;gap:8px;cursor:pointer;text-decoration:none}
+button:hover,.cta:hover{filter:brightness(1.12)}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #c87822;outline-offset:3px}
+[hidden]{display:none!important}
+.top,.brand,.picker,header,.preview div,footer,.tabs,.links{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.top{margin-bottom:20px}.brand{font-size:21px;letter-spacing:-.7px;font-weight:730;color:var(--ink);justify-content:flex-start}
+.picker{padding:4px;background:#ebeaf3;border-radius:15px;gap:2px}
+.picker button{min-height:42px;padding:8px 18px;color:#545370;background:transparent;font-size:15px}
+.picker [aria-pressed=true]{background:var(--ink);color:white;box-shadow:0 2px 6px #211c5017}
+header{border-radius:24px;padding:26px 36px;overflow:hidden;color:white;isolation:isolate;position:relative;background:linear-gradient(105deg,var(--deep),var(--main))}
+header:before{content:"";position:absolute;inset:-60% -27% -160% 33%;background:repeating-radial-gradient(ellipse,transparent 0 12px,#ffffff20 13px,transparent 14px);transform:rotate(-27deg);z-index:-1}
+.kicker{font-size:11px;letter-spacing:1.55px;text-transform:uppercase;font-weight:800;color:var(--action)}
+header>div:first-child .kicker{color:var(--light)}
+h1{font:normal clamp(36px,4.7vw,54px)/1.04 Georgia,serif;letter-spacing:-1.8px;margin:9px 0 10px}
+h1 em{color:var(--light)}
+header p{max-width:495px;color:white;font-size:15px;line-height:1.48;opacity:.93}
+header a{color:var(--light);font-size:14px}
+.links{flex-wrap:wrap;justify-content:flex-start;gap:12px 23px;margin-top:14px}
+.preview{flex:0 0 34%;background:#fffdf6;color:var(--text);padding:16px 21px;border-radius:14px;box-shadow:5px 5px var(--light),9px 9px #ffffff38;transform:rotate(2deg);margin:0 8px 7px 0}
+.preview strong{display:block;font:normal 23px Georgia;color:var(--main);margin-bottom:9px}
+.preview div{font-size:13px;border-top:1px solid #e5e5da;padding:6px 0;color:#44536a}
+.preview b{white-space:nowrap;color:var(--main);font-size:12px;font-variant-numeric:tabular-nums}
+.tabs{gap:6px;margin:20px 0 12px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));scroll-margin:16px}
+.tabs button{font-size:15px;padding:9px 11px;background:transparent;color:var(--mute);text-align:left;justify-content:flex-start}
+.tabs span{width:27px;flex:0 0 27px;line-height:27px;font-size:13px;text-align:center;border-radius:50%;background:#e8e9f1}
+.tabs [aria-current]{background:var(--wash);color:var(--main)}
+.tabs [aria-current] span{background:var(--main);color:white}
+article{padding:27px 30px;display:grid;grid-template-columns:1fr 1.08fr;gap:28px;background:white;border:1px solid var(--rule);border-radius:20px}
+article>*{min-width:0}h2{font:normal clamp(28px,3vw,34px)/1.07 Georgia,serif;letter-spacing:-.9px;color:var(--ink);margin:8px 0 16px}
+h3{font-size:17px;line-height:1.25;letter-spacing:-.35px;color:var(--ink)}
+article p,details p{margin:11px 0;color:#404c61}
+article p:first-child{margin-top:0}p:last-child{margin-bottom:0}
+ol{padding-left:22px}li{padding:0 0 0 4px}li+li{margin-top:10px}
+li::marker{font-weight:750;color:var(--action)}
+aside{padding:21px;border-radius:15px;background:var(--wash);align-self:start;border:1px solid var(--edge)}
+aside p{font-size:15px;color:#303b48}
+aside .kicker{display:block;margin-bottom:6px}
+code{font:500 .94em/1.53 ui-monospace,Menlo,monospace;overflow-wrap:anywhere;color:var(--ink)}
+pre{margin:13px 0 12px;white-space:pre-wrap;background:#1d1c3a;border-radius:12px;padding:15px 17px;user-select:all;overflow-wrap:anywhere}
+pre code{font-size:15px;color:#f1f1ff;white-space:pre-wrap}
+aside button,details button{font-size:14px}
+.notice{font-weight:600;font-size:13px;color:var(--main);margin:7px 0}
+.notice:empty{display:none}
+.note{font-size:14px;border-left:3px solid var(--edge);padding-left:13px}
+.details-list{border-top:1px solid var(--rule);margin-top:22px;padding-top:4px}
+details{margin-top:15px}
+summary{cursor:pointer;font-size:15px;font-weight:650;color:var(--main)}
+details p{font-size:15px;max-width:770px}
+details .choice{border-top:1px solid var(--edge);padding:12px 0 0;margin-top:15px}
+details .choice p{font-size:14px}
+details .choice a{display:block;margin:8px 0;font-size:14px}
+aside h3:not(:first-child){margin-top:17px}
+footer{margin:15px 0 0;flex-wrap:wrap;font-size:14px;color:var(--mute)}
+footer button{font-size:15px}
+footer button:first-child{background:transparent;color:var(--main);padding-left:0}
+@media(max-width:860px){
+main{padding-top:15px;width:92%}header{padding:22px}.preview{display:none}header p{max-width:580px}
+article{padding:21px;grid-template-columns:minmax(0,1fr);gap:16px}.tabs{gap:4px}.tabs button{padding:7px;font-size:14px}aside{padding:17px}header .links{gap:8px 18px}
+}
+@media(max-width:610px){
+body{font-size:15px}.top{flex-wrap:wrap;margin-bottom:14px;gap:11px}.brand{font-size:19px}.brand svg{width:31px;height:31px}
+.picker{width:100%}.picker button{flex:1;padding:7px 8px}
+h1{font-size:34px}header{border-radius:19px;padding:19px 17px}
+header p{font-size:14px}header a{font-size:13px}.tabs{grid-template-columns:1fr 1fr;margin:14px 0 9px}
+article{padding:17px 14px;gap:14px;border-radius:16px}h2{font-size:27px}
+aside{padding:15px 13px}pre{padding:12px}pre code{font-size:14px}footer{gap:4px}footer button{font-size:14px;padding:9px 12px}footer span{font-size:12px}}
+@media print{
+body{background:white;font-size:12px}main{padding:0;width:100%}.preview,.tabs,button,footer,.picker,.notice,.details-list{display:none!important}
+header{background:white;color:var(--ink);padding:0 0 14px}header p,header>div:first-child .kicker,header a,h1 em,pre code{color:var(--ink)}
+article[hidden],article{display:block!important;break-inside:avoid;border:0;border-radius:0;border-top:1px solid var(--rule);padding:14px 0}
+aside{padding:8px;background:white}pre{background:white;padding:4px}aside p,pre code{font-size:12px}h2{font-size:22px}h3{font-size:16px}}
 </style>
 </head>
-<body><main>
-<nav><div class="brand"><svg viewBox="0 0 24 24" stroke="#adf3cf" fill="none" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M2 8 12 3 22 8 12 13 Z M2 12 12 17 22 12 M2 16 12 21 22 16"/></svg>Study Hub</div><small>Classmate beta · 1.8.0-beta.1</small></nav>
-<header><div><span class="tag">Your private study plan</span><h1>Plan your entire<br>GI block.</h1><p>Use Google Calendar for classes and exams. Choose Blackboard or upload lecture slides to build a detailed plan through your final.</p><a class="cta" target="_blank" rel="noopener" href="Sample-Plan.html">Explore a sample plan ↗</a></div>
-<div class="paper" aria-hidden="true"><small class="tag">Sample GI block</small><strong>First class to final</strong><div>Google Calendar<span>Dates</span></div><div>Blackboard or uploads<span>Slides</span></div><div>First day<span>45 min</span></div><div>Flashcards<span>Optional</span></div></div></header>
-<div class="tabs" aria-label="Setup steps"><button data-n="0" aria-current="step"><span>1</span>Install</button><button data-n="1"><span>2</span>Preferences</button><button data-n="2"><span>3</span>GI block plan</button><button data-n="3"><span>4</span>iPhone</button></div>
+<body data-app="codex">
+<main>
+<div class="top">
+<div class="brand"><svg aria-hidden="true" width="38" height="38" viewBox="0 0 100 100"><rect width="100" height="100" rx="24" fill="#211C50"/><path fill="#C6BBFF" d="M16 29Q16 25 20 26L37 31Q45 33 47 39V77Q44 73 38 71L19 66Q16 65 16 62Z M53 54L84 31V62Q84 65 81 66L62 71Q56 73 53 77Z"/><path d="M34 43L49 56 79 22" fill="none" stroke="#211C50" stroke-width="18" stroke-linejoin="round"/><path d="M34 43L49 56 79 22" fill="none" stroke="#E7FB99" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/></svg>Study Hub</div>
+<div class="picker" role="group" aria-label="Choose your app">
+<button data-switch="codex" aria-pressed="true">Codex</button>
+<button data-switch="claude" aria-pressed="false">Claude Code</button>
+</div>
+</div>
+<header>
+<div>
+<span class="kicker"><span data-app-name>Codex</span> &nbsp; / &nbsp; First-time setup</span>
+<h1>Plan your <em>GI block.</em></h1>
+<p>Turn your class schedule and slides into a daily plan through your final exam. Add an iPhone widget if you want to check off tasks on the go.</p>
+<div class="links">
+<a id="sample" href="Sample-Plan.html" target="_blank" rel="noopener">Explore a sample plan ↗</a>
+<a id="pdf" href="Study-Hub-for-Codex.pdf" target="_blank" rel="noopener">Setup guide (PDF) ↗</a>
+</div>
+</div>
+<div class="preview" aria-hidden="true">
+<span class="kicker">Example · Week 1</span>
+<strong>Today’s 45 minutes</strong>
+<div>Lecture slides <b>15 min</b></div>
+<div>Video review <b>20 min</b></div>
+<div>Recall practice <b>10 min</b></div>
+</div>
+</header>
+<noscript><p>Open the <a href="Study-Hub-for-Codex.pdf">Codex guide</a> or <a href="Study-Hub-for-Claude.pdf">Claude Code guide</a> to follow along without JavaScript.</p></noscript>
+<nav aria-label="Setup steps" class="tabs" id="steps">
+<button data-n="0" aria-current="step"><span>1</span>Install</button>
+<button data-n="1"><span>2</span>Preferences</button>
+<button data-n="2"><span>3</span>GI block plan</button>
+<button data-n="3"><span>4</span>iPhone</button>
+</nav>
 <article>
-<div><span class="tag">On your computer</span><h2>Start a private project.</h2>
-<label for="way">Choose your setup</label><select id="way"><option>Study Hub · all five tools in one</option><option>Individual tools · choose your own</option></select>
-<p id="pick">Extract <b>Study-Hub.zip</b> from this folder. Keep the tools separate from your coursework.</p>
-<p>Open a new folder in Codex, such as <b>My GI Block</b>. Attach the extracted folder or share its local path. You’ll need Python 3.9+ with time zone support and Node 24+ for setup. For phone sync, check that you can create a private ChatGPT Site in your own account.</p>
-<a id="kit" href="Study-Hub.zip" download>Get Study-Hub.zip</a></div>
-<aside><h3>Ask Codex</h3><p id="install"></p><button data-copy="install">Copy setup request</button><p class="notice" role="status"></p></aside>
+<div>
+<span class="kicker" data-app-name>Codex</span>
+<h2>Start in a private folder.</h2>
+<p>Make a course folder such as <b>My GI Block</b> on your computer. Keep it separate from the tools and GitHub.</p>
+<p data-show="codex">Use Git and Node.js with <code>npx</code> for installation. Confirm Study Hub when prompted. You can decline the separate <code>find-skills</code> offer.</p>
+<p data-show="claude" hidden>Open the folder in Claude Code. When prompted, check that the plugin source is <code>anthonyagba31-sys/Study-Hub</code> before confirming.</p>
+<p>Use Python 3.9 or newer for course tools and Node.js 24 or newer for dashboard setup.</p>
+<p class="note">Already set up? Keep your existing course folder and widget pairing. <a href="#updates" id="returning">Check for updates</a> or move on to Preferences.</p>
+</div>
+<div>
+<aside>
+<span class="kicker">Run once</span>
+<h3 id="destination">Paste in Terminal</h3>
+<pre><code id="install">npx skills add anthonyagba31-sys/Study-Hub --global --agent codex</code></pre>
+<button data-copy="install">Copy command</button><p class="notice" role="status"></p>
+<p data-show="codex">Start a new Codex conversation in your private folder. Select <code>$study-hub</code>.</p>
+<p data-show="claude" hidden>Start a new Claude Code session in the same folder. Type <code>/study-hub</code> or its full name <code>/study-hub:study-hub</code>.</p>
+</aside>
+<details data-show="claude" hidden><summary>If Claude Code does not recognize <code>--marketplace</code></summary>
+<p>Run these separately in Claude Code. If the marketplace is already registered, skip the first command.</p>
+<pre><code id="register">/plugin marketplace add anthonyagba31-sys/Study-Hub</code></pre>
+<button data-copy="register">Copy first command</button><p class="notice" role="status"></p>
+<pre><code id="plugin">/plugin install study-hub@study-hub</code></pre>
+<button data-copy="plugin">Copy second command</button><p class="notice" role="status"></p>
+</details>
+<details data-show="codex">
+<summary>Alternative for one Codex project only</summary>
+<p>Use one ZIP instead of the Terminal command. Skip this option if you already installed Study Hub.</p>
+<div class="choice">
+<b>One Study Hub entry</b><a href="Study-Hub.zip" download>Get Study-Hub.zip ↓</a>
+<p>Extract the ZIP outside your new course folder. Give Codex the path to the extracted folder.</p>
+</div>
+<div class="choice">
+<b>Individual tools</b><a href="Study-Individual.zip" download>Get Study-Individual.zip ↓</a>
+<p>Extract the individual ZIPs you want from the Individual folder. Include Study Planning for a dashboard and widget. Use each tool’s own Settings page.</p>
+</div>
+<p id="local">Install the extracted tools I chose in this project only. Use the included install.py for each. Verify the versions and ask which calendar and lecture sources I want to use. Leave existing plans, scripts and decks alone.</p>
+<button data-copy="local">Copy project request</button><p class="notice" role="status"></p>
+</details>
+</div>
 </article>
-<article hidden><div><span class="tag">Your pace</span><h2>Pick the tools you use.</h2><p>Enter your GI course, time zone and daily budget. Keep <b>Planning</b> on. Choose <b>Local files</b> for uploaded slides or <b>Blackboard</b> for your course folders. Select your video libraries or skip videos. For separate tools, use the Settings pages in Study Planning and Study Videos.</p><p>Export your settings and give <b>choices.json</b> to Codex in the private project. Open your project again if the new tools don’t appear.</p><a id="hubSettings" class="cta" href="Settings.html" target="_blank" rel="noopener">Open Hub settings ↗</a></div>
-<aside><h3>Flashcards are optional</h3><p>Skip cards or choose AnKing, in-house or both. All yields includes untagged cards. Selected tags uses exact matches from your deck. Decide whether to include untagged cards too.</p><p>A daily limit of 10 with 3 new cards already planned leaves 7 across both sources. Blank means unlimited. Zero keeps reviews only. Your Anki settings stay unchanged.</p></aside></article>
-<article hidden><div><span class="tag">First class through final exam</span><h2>Build your full GI plan.</h2>
-<p><b>1. Choose your calendar.</b> In your private Codex project, attach <b>choices.json</b>. Name your GI calendar and term. Allow read access to Google Calendar or share a course schedule if unavailable.</p>
-<p><b>2. Use the source you picked in Settings.</b> For Blackboard, name the course and lecture folder. Sign in with your own account if needed. For Local files, attach your lecture slides or point to a private folder.</p>
-<p><b>3. Paste the plan request.</b> Check all weeks, exam dates, missing slides and daily workload before publishing. You can revise the draft when new slides arrive.</p>
-<p>Only using practice tools? <a href="Sample-Quiz.html" target="_blank" rel="noopener">Try the sample quiz ↗</a></p></div>
-<aside><h3>Ask Codex with Planning enabled</h3><p id="ask">Plan my entire GI block from the first class through the final exam using choices.json. Read only my GI classes, labs and exams in Google Calendar. Use the slide source I selected. For Blackboard, read only my authorized GI lecture folders. For Local files, use only the slides I upload. Ask for any missing course or date details. Show each week and its daily tasks, cite slides, and flag missing materials and days over budget. Include the block overview, lecture objectives linked to tasks and sources, recall prompts, gaps and changes, and a review sprint. Include videos and a flashcard preview only as selected. Check each section before delivery. Make a new local draft for review. Leave my accounts, Anki, existing plans and widgets unchanged.</p><button data-copy="ask">Copy plan request</button><p class="notice" role="status"></p></aside></article>
-<article hidden><div><span class="tag">Private Site · Scriptable v4.30</span><h2>Pair your own iPhone.</h2>
-<p>Open your new private Site. Enter the setup code from <b>PRIVATE-SETUP.txt</b> within 24 hours. Select <b>iPhone widget → Download widget</b>. Save Study_Hub.js under a new name in iCloud Drive → Scriptable.</p>
-<p>Run your script and verify its Site address. Create a pairing code on the Site and paste it in the first field within 10 minutes. Ask Codex for a private transfer of the Site access token to the second field. Never paste it in chat.</p>
-<p>Tap <b>Pair widget</b>. Add a large Scriptable widget on your Home Screen and select the new script.</p></div>
-<aside><h3>Ask Codex</h3><p id="pair">Use Study Planning’s private Site guide. Create and publish a new owner-only ChatGPT Site for my reviewed plan in my account. Verify it’s private and help me pair my v4.30 widget. Leave existing plans, scripts and Anki alone.</p><button data-copy="pair">Copy pairing request</button><p class="notice" role="status"></p><h3>Check both directions</h3><p>Check a task on your phone. Undo it in your Site and refresh the widget. Once paired, the phone can sync while your computer is off.</p></aside></article>
-<footer><span id="counter" aria-live="polite">Step 1 of 4</span><button id="forward">Next · Preferences →</button></footer>
-<p><a href="Update-Demo.html">See what happens when you update →</a></p>
-<details><summary>Where is the full plan?</summary><p>Use <b>Start here</b> for daily tasks and <b>Overview</b> for exams and your review sprint. Open <b>By lecture</b> for objectives and assigned resources. Check a clip in <b>Video library</b> and look for the same check on its study day. Use <b>Recall</b> to practice, <b>Gaps &amp; changes</b> to review updates and <b>Sources</b> to find slide references. <b>Flashcards</b> appears when enabled.</p></details>
-<details><summary>How do I sync my dashboard and iPhone?</summary><p>Sign in to your dashboard and select <b>Refresh</b> or <b>↻ Sync now</b> to check for changes. Your paired iPhone sends and receives checks when Scriptable runs or refreshes. Sample downloads are offline.</p></details>
-<details><summary>How updates work</summary><p>Choose <b>Updates → Check for updates</b> in your connected plan. You can turn daily checks off. Older dashboards need a one-time upgrade. <a href="https://github.com/anthonyagba31-sys/Study-Hub/blob/main/Updates.md" rel="noreferrer noopener" target="_blank">Read the upgrade guide ↗</a></p><p id="update">Update Study Hub in this project using the matching official download. Keep a private backup of the tools, previous build, plan, settings, materials and progress. Run the new installer with --upgrade --dry-run before changing anything. Preserve my plan and task IDs, custom tasks, checks, preferences, pending edits, account, address, database, credentials and widget pairing. Show me what would change and stop if anything is missing. Wait for my approval before installing or publishing. Rebuild from my existing files in a separate folder, using --previous for my hosted plan. Update only my current deployment. Compare the result with the backup, verify sync and tell me what still needs testing on my phone. Leave my other projects and Anki alone.</p><button data-copy="update">Copy update request</button><p class="notice" role="status"></p></details>
-<details><summary>What should I report during the beta?</summary><p>Tell the organizer which step you tried, what you expected and what happened. Include your version and device. Use the sample to reproduce problems. Keep lecture content, progress exports, personal details and account information private.</p></details>
+<article hidden>
+<div>
+<span class="kicker">Your daily routine</span>
+<h2>Set a realistic pace.</h2>
+<p>Ask <span data-app-name>Codex</span> to load your existing preferences first. Or open the settings form and choose <b>Import settings</b> if you have a saved profile.</p>
+<p>Set your course, time zone and daily study time. Keep <b>Planning</b> enabled. Choose your layout and colors, then pick the video libraries you use or skip videos.</p>
+<p>Choose <b>Blackboard</b> for your course folder or <b>Local files</b> to use slides you upload.</p>
+<p data-show="claude" hidden>For iPhone sync with your computer off, choose <b>Planning &amp; widget → iPhone sync → Cloudflare</b>. The browser-only plan saves checks locally.</p>
+<p>Choose <b>Export settings</b> and give <code>choices.json</code> to <span data-app-name>Codex</span> in your private folder. Saving preferences alone does not connect accounts.</p>
+<a id="hubSettings" class="cta" href="Settings.html" target="_blank" rel="noopener">Open Codex settings ↗</a>
+</div>
+<aside>
+<h3>Flashcards are optional</h3>
+<p>Leave cards off, or choose AnKing, in-house or both. Pick all yields to include untagged cards, or select specific yield tags and decide whether to include untagged cards.</p>
+<p>The daily cap covers all selected sources. A limit of 10 with 3 new cards already planned leaves 7 for that day. Blank means unlimited. Zero keeps reviews only.</p>
+<p>Review any suggested matches before you change cards in Anki.</p>
+</aside>
+</article>
+<article hidden>
+<div>
+<span class="kicker">First class through final exam</span>
+<h2>Review every week.</h2>
+<ol>
+<li><b>Name your calendar.</b> Give <span data-app-name>Codex</span> your GI term dates and permission to read the relevant Google Calendar. If unavailable, share the schedule or an exported calendar.</li>
+<li><b>Identify your slides.</b> For Blackboard, specify the course and lecture folder and sign in with your own account. Otherwise, attach permitted slides or provide a private folder.</li>
+<li><b>Request a draft.</b> Check the daily workload, exam dates, references and missing lectures before you publish. Daily checks for new slides need separate setup.</li>
+</ol>
+<div class="links"><a href="Sample-Quiz.html" target="_blank" rel="noopener">Try the sample quiz ↗</a></div>
+</div>
+<aside>
+<h3>Ask <span data-app-name>Codex</span></h3>
+<p id="ask">Plan my entire GI block from the first class through the final exam. Use my saved preferences or attached choices.json. Read only my GI classes, labs and exams from the calendar or schedule I choose. Use only my approved Blackboard folders or uploaded slides. Ask for missing details. Show each week and its daily tasks, link objectives to slide references and flag missing material or days over budget. Add recall practice, a review sprint and only the resources I selected. Preview flashcards without changing Anki. Save a separate local draft for my review. Leave existing plans and widgets unchanged.</p>
+<button data-copy="ask">Copy plan request</button><p class="notice" role="status"></p>
+</aside>
+</article>
+<article hidden>
+<div>
+<span class="kicker">Optional · Scriptable v4.30</span>
+<h2>Pair your own iPhone.</h2>
+<p class="note">Already paired? Keep your script and test sync. Pairing a new phone replaces the previous one.</p>
+<ol>
+<li data-show="codex"><b>Activate your Site.</b> After reviewing the plan, use the hosting request. Verify owner-only access, sign in and enter the code from <code>PRIVATE-SETUP.txt</code> on the Site within 24 hours.</li>
+<li data-show="claude" hidden><b>Open your dashboard.</b> Use the hosting request after reviewing your plan. Check the address, then enter the owner key from <code>OWNER-KEY.txt</code> only on your dashboard. Choose <b>Open my plan</b>. Store the key privately.</li>
+<li><b>Save your script.</b> Install Scriptable on your iPhone. On the hosted plan select <b>iPhone widget → Download widget</b>. Save <code id="scriptName">Study_Hub.js</code> with a fresh name in <b>iCloud Drive → Scriptable</b>. Keep the <code>.js</code> extension.</li>
+<li><b>Verify the address.</b> Run the script on your phone. Check that the address matches your dashboard. Choose <b>Create pairing code</b> on the dashboard. Paste it into the first field in Scriptable within 10 minutes.</li>
+<li data-show="codex"><b>Transfer your Site token.</b> Ask Codex to transfer the service token privately to the second field on your trusted phone. Never put a token in chat, a script or a screenshot. If unavailable, stay with the browser plan.</li>
+<li data-show="claude" hidden><b>Use only the one-time code.</b> Keep the owner key out of Scriptable, screenshots and chats.</li>
+<li><b>Tap Pair widget.</b> Hold the Home Screen, then choose <b>Edit → Add Widget → Scriptable</b>. Add the large widget. Hold it, tap <b>Edit Widget</b> and select your new script. Leave Parameter blank.</li>
+</ol>
+</div>
+<aside>
+<span class="kicker" id="host">ChatGPT Sites</span>
+<h3>Ask <span data-app-name>Codex</span> about hosting</h3>
+<p id="pair"></p>
+<button data-copy="pair">Copy hosting request</button><p class="notice" role="status"></p>
+<p data-show="claude" hidden>Review Cloudflare access and limits before approving deployment. The sign-in page is public. The owner key protects access to your plan. Local progress stays separate.</p>
+<a data-show="claude" hidden href="https://github.com/anthonyagba31-sys/Study-Hub/blob/main/Claude-Cloudflare.md" target="_blank" rel="noopener noreferrer">Cloudflare setup ↗</a>
+<h3>Test sync both ways</h3>
+<p>Check a task on your phone. Confirm it on the hosted dashboard and undo it there. Refresh the widget to see the change. Try a custom task too.</p>
+<p>With this setup, you can turn off your computer after pairing. Your phone needs internet and iOS may delay refreshes.</p>
+</aside>
+</article>
+<footer>
+<button id="previous" hidden>← Back</button>
+<span id="counter" aria-live="polite">Step 1 of 4</span>
+<button id="forward">Next · Preferences →</button>
+</footer>
+<div class="details-list">
+<details id="updates">
+<summary>How do I update an existing plan?</summary>
+<p>Choose <b>Updates → Check for updates</b> on the connected dashboard. You can turn off daily checks. Older dashboards may need a one-time upgrade. Keep the original folder and installation. Updating the tool alone leaves the dashboard and phone unchanged.</p>
+<p data-show="claude" hidden>Manage the installed plugin with <code>/plugin</code> in Claude Code. Keep your existing Cloudflare Worker, database and owner key.</p>
+<p><a href="Update-Demo.html" target="_blank" rel="noopener">Explore the update demo ↗</a> · <a href="https://github.com/anthonyagba31-sys/Study-Hub/blob/main/Updates.md" rel="noreferrer noopener" target="_blank">Read the upgrade guide ↗</a></p>
+<p id="update">Review my current Study Hub installation and dashboard using the same project. Back up my existing tools, build, plan, settings, materials and checks privately. Preserve the plan and task IDs, custom tasks, progress, preferences, pending edits, account, address, database, credentials and widget pairing. Preview changes before proceeding. Stop if anything is missing. Wait for approval before changing tools or publishing. Use a separate build folder, keep the same deployment and test sync both ways. Leave my other projects and Anki alone.</p>
+<button data-copy="update">Copy update request</button><p class="notice" role="status"></p>
+</details>
+<details><summary>Where is the full plan?</summary>
+<p>Use <b>Start here</b> for daily tasks and <b>Overview</b> for exams and your review sprint. Open <b>By lecture</b> for objectives and resources. Check an assigned clip in <b>Video library</b> and find the same check on its study day. Use <b>Recall</b> to practice, <b>Gaps &amp; changes</b> to review updates and <b>Sources</b> to find slide references.</p></details>
+<details><summary>What can I share during the beta?</summary>
+<p>Share the public guide, your app and version, the setup step and what went wrong. Try to reproduce issues using sample data. Keep account details, pairing codes, lecture materials, decks, progress and personal files private.</p></details>
+</div>
 </main>
 <script>
-const $=id=>document.getElementById(id), buttons=[...document.querySelectorAll('[data-n]')], pages=[...document.querySelectorAll('article')];
-let index=0;
+'use strict';
+const $=id=>document.getElementById(id);
+const all=selector=>Array.from(document.querySelectorAll(selector));
+const steps=all('[data-n]'),pages=all('article');
+const routes={
+ codex:{
+  name:'Codex', destination:'Terminal',
+  install:'npx skills add anthonyagba31-sys/Study-Hub --global --agent codex',
+  pdf:'Study-Hub-for-Codex.pdf',sample:'Sample-Plan.html',settings:'Settings.html',
+  host:'ChatGPT Sites',file:'Study_Hub.js',
+  pair:'Use Study Hub’s private Site guide to prepare a new owner-only ChatGPT Site for my reviewed plan in my account. Show me the destination and data first. Wait for approval before publishing. Verify owner-only access and help me activate it and pair my own Scriptable widget. Keep credentials out of chat and leave existing plans, scripts and Anki alone.'
+ },
+ claude:{
+  name:'Claude Code',destination:'Claude Code',
+  install:'/plugin install study-hub --marketplace anthonyagba31-sys/Study-Hub',
+  pdf:'Study-Hub-for-Claude.pdf',sample:'Claude-Sample-Plan.html',settings:'Claude-Settings.html',
+  host:'Cloudflare',file:'Study_Hub_Claude.js',
+  pair:'Use my installed Study Hub plugin and its Cloudflare guide with my reviewed plan.json and choices.json. Show me my Cloudflare account, usage limits, data to upload, and the proposed new Worker and D1 database. Wait for approval before creating resources or deploying. Keep my owner key out of chat and logs. Verify the private plan requires sign-in, then help me pair my own iPhone. Leave existing plans, scripts and Anki alone.'
+ }
+};
+let index=0,selected='codex';
+function show(app){
+ selected=app;
+ const route=routes[app];
+ document.body.dataset.app=app;
+ all('[data-switch]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.switch===app)));
+ all('[data-show]').forEach(element=>element.hidden=element.dataset.show!==app);
+ all('[data-app-name]').forEach(element=>element.textContent=route.name);
+ all('.notice').forEach(element=>element.textContent='');
+ $('destination').textContent='Paste in '+route.destination;
+ $('install').textContent=route.install;
+ $('scriptName').textContent=route.file;
+ $('host').textContent=route.host;
+ $('pair').textContent=route.pair;
+ $('sample').href=route.sample;
+ $('pdf').href=route.pdf;
+ $('hubSettings').href=route.settings;
+ $('hubSettings').textContent='Open '+route.name+' settings ↗';
+}
 function go(i){
  index=i;
- buttons.forEach((b,k)=>{if(k===i)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');pages[k].hidden=k!==i});
+ steps.forEach((button,k)=>{
+  if(k===i)button.setAttribute('aria-current','step');else button.removeAttribute('aria-current');
+  pages[k].hidden=k!==i;
+ });
  $('counter').textContent='Step '+(i+1)+' of 4';
+ $('previous').hidden=i===0;
  $('forward').textContent=['Next · Preferences →','Next · GI block plan →','Next · iPhone →','Back to setup'][i];
- buttons[i].focus({preventScroll:true});
- buttons[i].scrollIntoView({block:'nearest'});
+ steps[i].focus({preventScroll:true});
+ $('steps').scrollIntoView({block:'start'});
 }
-function choose(){
- const one=$('way').selectedIndex===0;
- $('hubSettings').hidden=!one;
- const zip=one?'Study-Hub.zip':'Study-Individual.zip';
- $('kit').href=zip;$('kit').textContent='Get '+zip;
- $('pick').textContent=one?'Extract Study-Hub.zip from this folder. Keep the tools separate from your coursework.':'Extract Study-Individual.zip. Inside Individual, extract each tool you want. Include Planning for the widget. Choose this option in a separate project from the Hub.';
- $('install').textContent='Install '+(one?'the attached study-hub folder':'only the extracted study tools I selected')+' in this project only. Use the included install.py for each. Verify the installed version. If Planning is included, ask which Google Calendar to use for my entire GI block and whether I prefer Blackboard or uploaded lecture slides. Wait for my choices before accessing any account. Leave my other projects, decks and widgets alone.';
-}
-buttons.forEach((b,i)=>b.onclick=()=>go(i));$('forward').onclick=()=>go((index+1)%4);$('way').onchange=choose;choose();
-document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=async()=>{
- const p=$(b.dataset.copy);
- try{await navigator.clipboard.writeText(p.textContent);b.nextElementSibling.textContent='Copied. Paste in your private project.'}
- catch{const r=document.createRange();r.selectNodeContents(p);const s=getSelection();s.removeAllRanges();s.addRange(r);b.nextElementSibling.textContent='Text selected. Use Copy, then paste in your private project.'}
+steps.forEach((button,i)=>button.onclick=()=>go(i));
+$('forward').onclick=()=>go((index+1)%steps.length);
+$('previous').onclick=()=>go(Math.max(0,index-1));
+$('returning').onclick=()=>$('updates').open=true;
+all('[data-switch]').forEach(button=>button.onclick=()=>show(button.dataset.switch));
+all('[data-copy]').forEach(button=>button.onclick=async()=>{
+ const id=button.dataset.copy, element=$(id), message=button.nextElementSibling;
+ const current=selected, route=routes[current];
+ const target=id==='install'?route.destination:route.name;
+ try{
+  await navigator.clipboard.writeText(element.textContent);
+  if(current===selected)message.textContent='Copied. Paste in '+target+'.';
+ }catch{
+  if(current!==selected)return;
+  const range=document.createRange(), selection=getSelection();
+  range.selectNodeContents(element);
+  selection.removeAllRanges();
+  selection.addRange(range);
+  message.textContent='Text selected. Choose Copy, then paste in '+target+'.';
+ }
 });
-</script></body></html>
+show(location.hash==='#claude'?'claude':'codex');
+</script>
+</body>
+</html>

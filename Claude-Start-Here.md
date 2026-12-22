@@ -2,6 +2,10 @@
 
 ## Quick install for Claude Code
 
+[Claude Code setup (PDF)](./Study-Hub-for-Claude.pdf) · [iPhone pairing (PDF)](./Scriptable-Setup-Claude.pdf) · [Cloudflare setup](./Claude-Cloudflare.md)
+
+To practice first, open the [interactive walkthrough](./Study-Hub-Walkthrough.html), choose **Download raw file** and open the saved file in your browser. Select **Claude Code**. Its sample plan and simulated widget work without an account.
+
 **Already have a working course?** Keep using it. Skip installation and see [Updates](./Updates.md). If you use regular Claude chat, go to [Try it in Claude](#try-it-in-claude).
 
 For a first installation, open a private course folder in Claude Code. Paste this line into Claude Code and check that the source is `anthonyagba31-sys/Study-Hub` before confirming.
@@ -33,8 +37,6 @@ Choose **Colors** on the full plan to preview Forest, Midnight, Plum, Rose, Glac
 
 Use your own schedule and slides to plan an entire block. To try it before setup, download [Claude-Sample-Plan.html](./Claude-Sample-Plan.html) with **Download raw file** and open it locally. You can skip Anki, videos, and the iPhone widget.
 
-[Quick start (PDF)](./Study-Hub-for-Claude.pdf) · [Scriptable setup (PDF)](./Scriptable-Setup-Claude.pdf) · [Cloudflare setup](./Claude-Cloudflare.md)
-
 ## Explore the full plan
 
 **Start here** opens the full block dashboard. Pick a date from the week, see what comes next, and choose a daily list or tasks grouped by resource. When available, the plan includes current faculty slides, assigned video segments, review prompts and flashcard suggestions. Use **Back up checks** to save a copy of your completion marks or **Watched log** for your viewing history.
@@ -62,11 +64,11 @@ On the connected dashboard, open **Colors** and select **Apply**. The browser re
 
 > Use Study Hub to run the included fictional demo with demo.py. Give me Plan.html, plan.json and choices.json as downloads. Use only the sample files and leave all accounts alone.
 
-Download **Plan.html** and open it in a browser. The sample spans January 4–15, 2027 and has 14 tasks. On January 4, check *Trace the digestive tract*. The time left should drop from 45 to 30 minutes. January 15 should show an exam even with no tasks.
+Download **Plan.html** and open it in a browser. The sample spans January 4–15, 2027 and has 15 tasks. On January 4, check *Trace the digestive tract*. The time left should drop from 45 to 30 minutes. January 15 should show an exam even with no tasks.
 
 ## Build your own plan
 
-You can tell Claude your preferences in chat, or download [Claude-Settings.html](./Claude-Settings.html) with **Download raw file**, open it locally, and export **choices.json**. Attach the file if you made one. Start with a schedule and lecture slides you’re allowed to share. Keep all personal files outside this repository.
+In Claude Code, ask `/study-hub` to open the included **Settings.html** in your private course project. Keep Planning enabled for a dashboard and widget. In regular Claude chat, you can tell Claude your preferences or download [Claude-Settings.html](./Claude-Settings.html) with **Download raw file**, open it locally, and export **choices.json**. Attach the file if you made one. Start with a schedule and lecture slides you’re allowed to share. Keep all personal files outside this repository.
 
 > Use Study Hub to plan my entire GI block from the first class through the final exam. Ask which schedule or Google Calendar to use and whether I want Blackboard or uploaded slides. Confirm my time zone, daily study time, exam dates and selected video libraries. If I select videos, build one watchlist across libraries within my daily budget. Include labs and exams. Cite the slides for each task and flag missing lectures and days over budget. Include the block overview, lecture objectives linked to tasks and sources, recall prompts, gaps and changes, and a review sprint. Include videos and a flashcard preview only as selected. Check each section before delivery. Give me Plan.html, plan.json and choices.json for review. Leave my existing plans, accounts, cards and widgets unchanged.
 
@@ -82,7 +84,7 @@ For a revision, give Claude your latest plan and settings in your private projec
 
 Open the same private course in Claude Code. If your plan is already paired, keep that connection and skip setup. For a new plan, ask Study Hub to show the hosting choices before connecting anything.
 
-Choose **Planning & widget → iPhone sync** in [Claude Settings](./Claude-Settings.html) before exporting choices.json.
+In the included settings form or [Claude Settings](./Claude-Settings.html), choose **Planning & widget → iPhone sync** before exporting choices.json. For Cloudflare, enter the owner key only on your verified dashboard. Scriptable takes the pairing code alone.
 
 - **Browser plan only** is the default. Use Plan.html on one browser without hosting.
 - **Cloudflare** keeps your v4.30-based widget connected with your computer off. Use your own Cloudflare account and Claude Code for the one-time setup. Follow the [Cloudflare instructions](./Claude-Cloudflare.md), then the [iPhone guide](./Scriptable-Setup-Claude.pdf). Each student gets a separate dashboard, database and pairing code. Review the data and account limits before deployment.

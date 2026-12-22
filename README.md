@@ -3,9 +3,20 @@
 
 ## Quick install
 
-**Already using Study Hub?** Keep your current setup and private course folder. Skip installation and see [Updates](./Updates.md). Your dashboard and paired phone can stay as they are.
+**New to Study Hub?** Choose the app you use. Run just its command below. You can build a private plan first and connect your iPhone later.
 
-**Claude Code** · Paste this into Claude Code and review the GitHub source when prompted.
+| App | Setup guide | Optional iPhone sync |
+| --- | --- | --- |
+| Codex | [Install and plan your block (PDF)](./Study-Hub-for-Codex.pdf) | [ChatGPT Sites + Scriptable (PDF)](./Scriptable-Setup-ChatGPT.pdf) |
+| Claude Code | [Install and plan your block (PDF)](./Study-Hub-for-Claude.pdf) | [Cloudflare + Scriptable (PDF)](./Scriptable-Setup-Claude.pdf) |
+
+**Want to try it first?** Open the [interactive walkthrough](./Study-Hub-Walkthrough.html), choose **Download raw file** and open the saved HTML in your browser. Practice with sample data, including a simulated two-way sync. No sign-in required.
+
+**Already using Study Hub?** Keep your current folder, plan and paired phone. Skip installation and go to [Updates](./Updates.md).
+
+#### Claude Code
+
+Open a private course folder in **Claude Code**. Paste this line there and review the GitHub source when prompted.
 
 ```text
 /plugin install study-hub --marketplace anthonyagba31-sys/Study-Hub
@@ -13,7 +24,9 @@
 
 Open your private course folder in a fresh Claude Code session and type `/study-hub`. See the [Claude Code guide](./Claude-Start-Here.md#quick-install-for-claude-code) for the two-step option. For **Claude chat**, [upload the Claude ZIP](./Claude-Start-Here.md#try-it-in-claude).
 
-**Codex** · Run this in Terminal with Git and Node.js installed.
+#### Codex
+
+On a computer with Git and Node.js installed, run this line in **Terminal**.
 
 ```sh
 npx skills add anthonyagba31-sys/Study-Hub --global --agent codex
@@ -21,13 +34,13 @@ npx skills add anthonyagba31-sys/Study-Hub --global --agent codex
 
 Confirm Study Hub if prompted. You can decline the separate `find-skills` offer. Start a new Codex conversation in your private course folder and select `$study-hub`. For a course-only Codex installation, use the [ZIP instructions](#set-up-your-course).
 
-**Start your block** · Use Python 3.9+ for the course tools and Node.js 24+ for dashboard setup. Keep your work in a private course folder outside the installation. Try asking
+#### Start your block
+
+Use Python 3.9+ for the course tools and Node.js 24+ for dashboard setup. Keep your work in a private course folder outside the installation. Try asking
 
 > Help me plan my entire GI block through the final exam. Ask me which calendar, slide source and study tools I use. Show me a draft before connecting my widget.
 
-Already have a plan? Choose **Updates → Check for updates** on your connected dashboard. If the button is missing, [upgrade your current project once](./Updates.md) to add it.
-
-Plan your entire GI block from the first class through your final exam. Use Google Calendar for classes, labs and exams, then choose Blackboard or uploaded lecture slides for daily assignments. Choose the tools you use, your daily time budget and how you want to review. The examples use fictional data. Both installation options include the same v4.30-based widget when you choose Planning. The sample plan is a standalone browser exercise.
+Use your Google Calendar for classes, labs and exams, or supply a schedule. Choose Blackboard or uploaded lecture slides. Set a daily time budget and choose any video libraries or flashcards you use. Review the draft before hosting. With Planning enabled, both apps support the v4.30-based Scriptable widget. Continue with [Codex planning](#plan-your-entire-gi-block) or [Claude Code planning](./Claude-Start-Here.md#build-your-own-plan).
 
 ### Explore the full plan
 
@@ -50,9 +63,11 @@ Choose **Colors** on the full plan to preview Forest, Midnight, Plum, Rose, Glac
 
 ### Explore the sample or download the ZIP
 
-1. On GitHub choose **Code → Download ZIP**. If a classmate sent you a ZIP, start with that.
+For the full set of offline examples, you can download the repository. Both quick installs above work without this step.
+
+1. On GitHub choose **Code → Download ZIP**.
 2. Extract the whole folder. Double-click **Start-Here.html** in the extracted folder. Keep the files together. GitHub’s file view shows source code.
-3. For your own block, follow **Install → Preferences → GI block plan → iPhone**. To try the optional offline example, choose **Explore a sample plan**. Select January 4, then check off *Trace the digestive tract*. The remaining time should fall from 45 to 30 minutes. Switch between **By resource** and **Daily list**. Checkmarks belong to your browser.
+3. Choose **Codex** or **Claude Code**, then follow **Install → Preferences → GI block plan → iPhone**. To try the optional offline example, choose **Explore a sample plan**. Select January 4, then check off *Trace the digestive tract*. The remaining time should fall from 45 to 30 minutes. Switch between **By resource** and **Daily list**. Checkmarks belong to your browser.
 4. Try **Update-Demo.html** for a simulation of a voluntary update, or **Sample-Quiz.html** for a practice run. No account or installation is needed for these examples.
 
 ### Set up your course
@@ -72,10 +87,12 @@ Open a new folder such as **My GI Block** in Codex, away from this download. Giv
 
 ### Plan your entire GI block
 
-1. Reopen the project if needed. In your extracted Study Hub or Study Planning folder, open **Settings.html**. Import your latest profile first if you have one. Enter your course, time zone and daily budget. Keep Planning enabled. Use Video review to select the libraries you have access to.
+For Claude Code, follow [Build your own plan](./Claude-Start-Here.md#build-your-own-plan). In Codex, use the same private course folder throughout.
+
+1. Ask `$study-hub` to open the included **Settings.html** for your course. If you installed individual tools, open the Study Planning settings. Import your latest profile first if you have one. Enter your course, time zone and daily budget. Keep Planning enabled. Use Video review to select the libraries you have access to.
 2. Choose **Blackboard** to use your own authorized GI course and lecture folders, or **Local files** to upload slides or provide a private folder. Export **choices.json** and attach it in your private Codex project. Keep files and sign-in details off GitHub.
 3. Name the GI calendar and term. Allow Codex to read GI dates in **Google Calendar**. If access is unavailable, share your course schedule or an exported calendar. For Blackboard, specify the course and folder. If you chose Local files, attach your slides.
-4. In **Start-Here.html → GI block plan**, copy the plan request, or use the matching request in Settings. Review all weeks, source references and gaps before publishing. Saving preferences alone does not connect accounts or schedule checks.
+4. Paste the request below in Codex or copy it from Settings. Review all weeks, source references and gaps before publishing. Saving preferences alone does not connect accounts or schedule checks.
 
 > Plan my entire GI block from the first class through the final exam using choices.json. Read only my GI classes, labs and exams in Google Calendar. Use the slide source I selected. For Blackboard, read only my authorized GI lecture folders. For Local files, use only the slides I upload. Ask for any missing course or date details. Show each week and its daily tasks, cite slides, and flag missing materials and days over budget. Include the block overview, lecture objectives linked to tasks and sources, recall prompts, gaps and changes, and a review sprint. Include videos and a flashcard preview only as selected. Check each section before delivery. Make a new local draft for review. Leave my accounts, Anki, existing plans and widgets unchanged.
 
@@ -86,7 +103,9 @@ Open a new folder such as **My GI Block** in Codex, away from this download. Giv
 
 ### Publish your private plan and pair your iPhone
 
-Your own ChatGPT Site keeps your assignments, progress and custom tasks together. You can turn off your computer after pairing. GitHub distributes the kit. Each student creates their Site separately.
+For **Claude Code**, follow [Cloudflare setup](./Claude-Cloudflare.md) and the [Claude iPhone guide](./Scriptable-Setup-Claude.pdf).
+
+For **Codex**, follow the [iPhone guide](./Scriptable-Setup-ChatGPT.pdf) or the steps below. Your own ChatGPT Site keeps your assignments, progress and custom tasks together. You can turn off your computer after pairing. GitHub distributes the kit. Each student creates their Site separately.
 
 > Use the Planning module’s private Site guide to create and publish a new owner-only ChatGPT Site for my reviewed study plan under my account. Verify it’s private, then help me activate it and pair my own v4.30 Scriptable widget. Leave existing plans, scripts and Anki alone.
 
@@ -102,13 +121,13 @@ Your local preview remains separate. If your account lacks Sites, the Planning g
 
 A date with an exam and no study tasks shows **Exam day**. The countdown moves to the next exam when the current one ends. Adding a task brings back the usual task count. Existing plans keep their current display until you rebuild them with the updated Planning tools.
 
-The connected plan checks for new releases daily while open. You can switch this off under **Updates** in this browser. Review the release notes, download the matching ZIP and copy the upgrade request into your existing project whenever you’re ready. Checking leaves your installation, plan and phone untouched. The [upgrade guide](./Updates.md) covers backups, the installer preview, updating the same dashboard and verifying widget sync. Offline plans use the manual guide.
+The connected plan checks for new releases daily while open. You can switch this off under **Updates** in this browser. Choose **Updates → Check for updates** to review the release notes. Follow the steps for your original installation method in the same course folder. Checking leaves your installation, plan and phone untouched. The [upgrade guide](./Updates.md) covers backups, the installer preview, updating the same dashboard and verifying widget sync. Offline plans use the manual guide.
 
 Send the organizer the beta version, device, step, expected result and actual result. Use the example files if possible. Please leave out screenshots of private information, personal decks and lecture material.
 
 ### For maintainers
 
-Keep a single discoverable `SKILL.md` at the repository root. The launcher reads the matching ZIP from the same download and checks its inventory and edition against `updates.json`. Publish any future version changes to the feed and corresponding bundles together. Test both global installs with disposable home directories and run `python3 -IBS test_study_hub.py` from a clean checkout.
+Keep a single discoverable `SKILL.md` at the repository root. The launcher reads the matching ZIP from the same download and checks its inventory and edition against `updates.json`. Publish any future version changes to the feed and corresponding bundles together. Test the Codex skill and Claude Code marketplace plugin with disposable home directories and run `python3 -IBS test_study_hub.py` from a clean checkout.
 
 Study-Kit-Source.zip contains the editable modules, installer, tests and fictional fixtures. See its README for the rebuild commands. Use disposable projects for testing. Keep class materials and personal progress in separate folders.
 
