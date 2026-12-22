@@ -1,11 +1,15 @@
 # Study Hub
-**Classmate beta · 1.4.0-beta.1**
+**Classmate beta · 1.4.0-beta.2**
 
 Plan your entire GI block from the first class through your final exam. Use Google Calendar for classes, labs and exams, then choose Blackboard or uploaded lecture slides for daily assignments. Choose the tools you use, your daily time budget and how you want to review. The examples use fictional data. Both installation options include the same v4.30-based widget when you choose Planning. The sample plan is a standalone browser exercise.
 
 ### Video libraries and desktop widget
 
 Pick any combination of **Boards & Beyond (B&B), Bootcamp, Sketchy, Pathoma** and **Other** in Settings. Other accepts one custom name, such as Osmosis. Leave every library unchecked to skip videos. [See how to update an existing plan and sync a desktop widget](./Desktop-and-video-setup.md).
+
+**Choose your colors.** Ink & Iris is the desktop logo. Forest remains the default theme. In the settings form, open **Planning & widget → Dashboard & widget colors** to choose Forest, Midnight, Plum, Rose, Glacier, Linen or Custom for your new plan and widget. Export your choices before building.
+
+In a connected plan, open **Colors** in either desktop view and select **Apply**. Both views remember the choice in that browser. On iPhone, tap the widget background and open **Settings → Widget colors**. Phone colors stay on the phone. If your controls are missing, [update your existing setup](./Desktop-and-video-setup.md#upgrade-an-existing-setup).
 
 ### Get started
 

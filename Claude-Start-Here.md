@@ -10,6 +10,10 @@ Use your own schedule and slides to plan an entire block. To try it before setup
 
 Pick any combination of **Boards & Beyond (B&B), Bootcamp, Sketchy, Pathoma** and **Other** in Settings. Other accepts one custom name, such as Osmosis. Leave every library unchecked to skip videos. [See how to update an existing plan and sync a desktop widget](./Desktop-and-video-setup.md).
 
+**Choose your colors.** Ink & Iris is the desktop logo. Forest remains the default theme. In the settings form, open **Planning & widget → Dashboard & widget colors** to choose Forest, Midnight, Plum, Rose, Glacier, Linen or Custom for your new plan and widget. Export your choices before building.
+
+In a connected plan, open **Colors** in either desktop view and select **Apply**. Both views remember the choice in that browser. On iPhone, tap the widget background and open **Settings → Widget colors**. Phone colors stay on the phone. If your controls are missing, [update your existing setup](./Desktop-and-video-setup.md#upgrade-an-existing-setup).
+
 ## Try it in Claude
 
 1. Open **Study-Hub-Claude.zip** above and choose **Download raw file** on GitHub. Keep this ZIP intact. If you downloaded the entire repository, unzip that outer file first and find the Claude ZIP inside.

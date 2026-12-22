@@ -23,6 +23,16 @@ These choices organize your plan. You still need your own access to each service
 
 The window uses your existing browser session. No separate desktop pairing or Mac installation is needed. The hosted plan can still sync with your phone when the computer is off. A computer-hosted plan needs its server running. Downloaded **Plan.html** and sample files keep separate progress.
 
+## Choose dashboard and widget colors
+
+Ink & Iris applies only to the desktop logo. In the settings form, open **Planning & widget → Dashboard & widget colors**. Choose Forest (default), Midnight, Plum, Rose, Glacier, Linen or **Custom**. For custom colors, pick a background and accent or enter six-digit hex codes. Export **choices.json** and use it to build your plan. These are the starting colors for a new plan and widget. Older Ocean settings open as Midnight.
+
+- **Desktop** — Select **Colors** in the connected full plan or compact widget. Preview a preset or adjust **Base** and **Accent** under **Custom colors**, then select **Apply**. Both views share the saved choice for this plan in the same browser. **Reset** restores the plan’s starting colors.
+- **iPhone** — Tap the widget background, then open **Settings → Widget colors**. Choose a preset or use **Custom colors**. The Scriptable dashboard and Home Screen widget share that choice on the phone. Your progress syncs independently of your colors.
+- **Offline** — Open **Colors** in **Plan.html** or the offline Scriptable checklist. Each remembers its own choice in that browser or on that device.
+
+Already testing an older build? Update the dashboard and script below to get the new choices. Downloading the ZIP alone leaves existing installations unchanged.
+
 ## Upgrade an existing setup
 
 - Download the updated ZIP for your edition. Save a private backup of your current setup and progress before updating. Keep the course folder and original plan files separate from the download.

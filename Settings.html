@@ -44,6 +44,11 @@ textarea{font-size:16px;font-weight:450;margin-top:6px;resize:vertical;display:b
 #blockRequest summary{color:#1d684b;font-weight:600;cursor:pointer;margin-top:12px}
 #copyRequest{background:#e0f2e6;border-color:#afcfbf;color:var(--forest);margin-top:12px}
 #copyStatus:empty{display:none}
+#customColors .line{gap:8px}#customColors input[type=color]{width:54px;flex:none;padding:3px;cursor:pointer}
+#themePreview{border-radius:14px;padding:14px 16px;margin-top:14px}
+#themePreview .head{font-weight:650}#themePreview small{font-size:13px}
+#themePreview .track{margin-top:10px;background:color-mix(in srgb,currentColor 20%,transparent);height:5px;border-radius:5px}
+#themePreview .track:before{content:"";display:block;background:var(--accent);width:50%;height:100%;border-radius:5px}
 [hidden]{display:none!important}
 @media(max-width:850px){main{grid-template-columns:1fr;gap:16px;max-width:700px;padding-top:18px}aside{position:relative;top:auto;padding:20px 23px}h1{margin:15px 0 6px;font-size:35px}.summary{margin:12px 0;padding:10px 0}.summary strong{font-size:16px}.side-actions{display:flex;gap:10px}.side-actions button.save{margin:0}}
 @media(max-width:550px){main{padding:12px}.grid,.grid.triple{grid-template-columns:1fr;gap:11px}.foot{flex-wrap:wrap}.foot .save{width:100%}section,aside{padding:16px}.side-actions{display:grid;grid-template-columns:1fr 1fr}.side-actions button{padding:8px 5px;font-size:14px}.line{gap:9px}.segments{grid-template-columns:1fr 1fr}.toggle{font-size:12px}.toggle span{display:none}h2{font-size:18px}}
@@ -91,8 +96,16 @@ textarea{font-size:16px;font-weight:450;margin-top:6px;resize:vertical;display:b
 <template id="planning">
 <div class="grid">
 <label>Dashboard style<select id="layout"><option value="resources">By resource</option><option value="daily">Daily list</option></select></label>
-<label>Widget palette<select id="theme"><option value="forest">Forest</option><option value="plum">Plum</option><option value="ocean">Ocean</option></select></label>
+<label>Dashboard &amp; widget colors<select id="theme"><option value="forest">Forest</option><option value="midnight">Midnight</option><option value="plum">Plum</option><option value="rose">Rose</option><option value="glacier">Glacier</option><option value="linen">Linen</option><option value="custom">Custom</option></select></label>
 </div>
+<div class="grid" id="customColors" hidden>
+<div><label for="baseColor">Background</label><div class="line"><input type="color" id="baseColor"><input id="baseHex" aria-label="Background hex code" required pattern="#?[0-9a-fA-F]{6}" title="Six hex digits, such as #18483b" spellcheck="false"></div></div>
+<div><label for="accentColor">Accent</label><div class="line"><input type="color" id="accentColor"><input id="accentHex" aria-label="Accent hex code" required pattern="#?[0-9a-fA-F]{6}" title="Six hex digits, such as #a5f2cd" spellcheck="false"></div></div>
+</div>
+<div id="themePreview" role="img" aria-label="Sample plan color preview">
+<div class="head">Today’s plan <small>Preview · 2 of 4</small></div><div class="track"></div>
+</div>
+<p id="colorHint" hidden>For readability, the dashboard and widget may adjust the accent. Your color choices stay saved.</p>
 </template>
 <template id="videos">
 <fieldset id="providers">
@@ -156,7 +169,7 @@ textarea{font-size:16px;font-weight:450;margin-top:6px;resize:vertical;display:b
 const SCOPE=["planning","videos","flashcards","practice","resources"];
 const $=id=>document.getElementById(id);
 const spec={
- planning:['Planning & widget','M3 5h18v16H3ZM7 3v4M17 3v4M3 10h18M7 14h3M14 14h3M7 17h3',['layout','theme','resourceSource']],
+ planning:['Planning & widget','M3 5h18v16H3ZM7 3v4M17 3v4M3 10h18M7 14h3M14 14h3M7 17h3',['layout','theme','customColors','resourceSource']],
  videos:['Video review','M3 5h18v14H3ZM10 9l5 3-5 3Z',['provider','providers','otherLabel','videos','speed']],
  flashcards:['Flashcards','M6 8h15v12H6ZM3 16V4h14M10 12h7M10 16h4',['cards','newCards','yield','yieldMode','yieldTags','includeUntagged']],
  practice:['Practice','M5 3h14v18H5ZM9 8h6M9 12h6M9 16h2',[]],
@@ -211,7 +224,51 @@ function videoFields(d){
  if(['bnb', 'b&b', 'boards&beyond', 'boardsandbeyond', 'boardsbeyond', 'bootcamp', 'medschoolbootcamp', 'sketchy', 'sketchymedical', 'sketchymed', 'pathoma', 'other'].includes(name.toLowerCase().replace(/[\s._-]+/g,'')))throw Error('Select the built-in library instead of repeating its name.');
  return {providers:list,otherLabel:list.includes('other')?name.trim():''};
 }
+const palettes={
+ forest:['18483b','a5f2cd'],midnight:['172d51','a4d8ff'],plum:['462955','edc4ff'],
+ rose:['652e42','ffced9'],glacier:['e2f2fa','155885'],linen:['f6efdb','864322']
+};
+const colorKeys=['base','accent'];
+const isHex=v=>typeof v==='string'&&/^#?[0-9a-f]{6}$/i.test(v);
+const cleanHex=v=>v.replace('#','').toLowerCase();
+let customPair=null;
+function setPickers(pair){
+ for(const k of colorKeys)$(k+'Color').value=$(k+'Hex').value='#'+pair[k];
+}
+if(SCOPE.includes('planning')){
+ for(const k of colorKeys){
+  const picker=$(k+'Color'),hex=$(k+'Hex');
+  picker.oninput=()=>{hex.value=picker.value};
+  hex.oninput=()=>{if(isHex(hex.value))picker.value='#'+cleanHex(hex.value)};
+ }
+}
+function refreshColors(enabled){
+ const theme=$('theme').value,custom=theme==='custom';
+ $('customColors').hidden=!custom;
+ for(const el of $('customColors').querySelectorAll('input'))el.disabled=!enabled||!custom;
+ let base,accent;
+ if(custom){
+  base=cleanHex($('baseColor').value);accent=cleanHex($('accentColor').value);
+  customPair={base,accent};
+ }else{
+  [base,accent]=palettes[theme];
+  setPickers(customPair||{base,accent});
+ }
+ // Keep labels readable even for very similar custom colors.
+ function luminance(hex){
+  const [r,g,b]=hex.match(/../g).map(v=>parseInt(v,16)/255).map(n=>n<=.04045?n/12.92:((n+.055)/1.055)**2.4);
+  return .2126*r+.7152*g+.0722*b;
+ }
+ const bg=luminance(base),fg=luminance(accent);
+ const lowContrast=(Math.max(bg,fg)+.05)/(Math.min(bg,fg)+.05)<4.55;
+ const preview=$('themePreview').style;
+ preview.backgroundColor='#'+base;
+ preview.color=bg>.179?'black':'white';
+ preview.setProperty('--accent',lowContrast?'currentColor':'#'+accent);
+ $('colorHint').hidden=!lowContrast;
+}
 function getValue(f){
+ if(f==='customColors')return customPair;
  if(f==='providers'){
   const checked=[...$('providers').querySelectorAll('input:checked')].map(o=>o.value);
   chosen=[...new Set([...chosen.filter(k=>checked.includes(k)),...checked])];
@@ -242,6 +299,7 @@ function showSources(use){
  const course=!raw||raw==='My block'?'GI block':(/\bblock$/i.test(raw)?raw:raw+' block');
  const source=blackboard?'Read slides only from the Blackboard course and lecture folders I identify.':'Use only my uploaded lecture slides or the private folder I identify. Do not access Blackboard.';
  $('requestText').textContent='Plan my entire '+course+' from the first class through the final exam using choices.json. Read only relevant classes, labs and exams in my Google Calendar. '+source+' Ask for missing details. Show each week and its daily tasks, cite slides, and flag missing materials and days over budget. Make a new local draft for review. Leave accounts, Anki, existing plans and widgets unchanged.';
+ if(plan)$('requestText').textContent+=' Use my dashboard and widget colors from choices.json.';
  const ids=use.includes('videos')?getValue('providers'):[];
  const names=ids.map(k=>k==='other'?(getValue('otherLabel')||'the library I name'):libraries[k]);
  $('requestText').textContent+=ids.length?' For videos, use only '+names.join(', ')+'. Confirm my access first. Check each player is muted before review. Label each lesson by provider and fit complementary assignments into one study budget.':' Skip videos and video account access.';
@@ -266,6 +324,7 @@ function refresh(){
  const area=$('area-'+k);area.hidden=!use.includes(k);
  for(const el of area.querySelectorAll('input,select,textarea'))el.disabled=area.hidden;
  }
+ if(SCOPE.includes('planning'))refreshColors(use.includes('planning'));
  if(SCOPE.includes('videos')){
  const hidden=!active.includes('videos');
  const custom=getValue('providers').includes('other');
@@ -292,7 +351,12 @@ function refresh(){
  $('feedback').textContent='';
 }
 function validate(d){
- if(!d||typeof d!=='object'||Object.keys(d).some(k=>!Object.hasOwn(defaults,k)))throw Error('Choose a Study Kit settings file.');
+ if(!d||typeof d!=='object'||Object.keys(d).some(k=>k!=='customColors'&&!Object.hasOwn(defaults,k)))throw Error('Choose a Study Kit settings file.');
+ if('theme' in d&&(typeof d.theme!=='string'||(d.theme!=='custom'&&!Object.hasOwn(palettes,d.theme))))throw Error('Choose dashboard and widget colors.');
+ if(d.theme==='custom'||'customColors' in d){
+  const pair=d.customColors;
+  if(!pair||typeof pair!=='object'||Object.keys(pair).length!==2||!colorKeys.every(k=>isHex(pair[k])))throw Error('Custom colors need a base and accent, each with six hex digits.');
+ }
  videoFields(d);
  if(!Array.isArray(d.modules)||d.modules.some(k=>typeof k!=='string'||!Object.hasOwn(spec,k))||new Set(d.modules).size!==d.modules.length)throw Error('Check the included tools.');
  if(('yieldTags' in d||'includeUntagged' in d)&&!('yieldMode' in d))throw Error('Choose a yield filter mode.');
@@ -314,13 +378,18 @@ function validate(d){
  }
 }
 function apply(d){
+ if(d?.theme==='ocean')d={...d,theme:'midnight'};
  validate(d);
+ if(SCOPE.includes('planning')&&('theme' in d||'customColors' in d)){
+  customPair=d.customColors?{base:cleanHex(d.customColors.base),accent:cleanHex(d.customColors.accent)}:null;
+  if(customPair)setPickers(customPair);
+ }
  d={...filters,...d};
  Object.assign(d,videoFields(d));
  for(const k of SCOPE)$('on-'+k).checked=d.modules.includes(k);
  for(const f of fields){
  if(!Object.hasOwn(d,f))continue;
- if(f==='provider')continue;
+ if(f==='provider'||f==='customColors')continue;
  if(f==='providers'){
   chosen=d.providers;
   for(const box of $('providers').querySelectorAll('input[type=checkbox]'))box.checked=chosen.includes(box.value);
@@ -345,6 +414,7 @@ $('settings').onsubmit=ev=>{
  ev.preventDefault();
  try{
  const d=Object.fromEntries(fields.map(f=>[f,getValue(f)]));d.modules=selected();
+ if(!d.customColors)delete d.customColors;
  if(d.yieldMode==='only'&&!d.yieldTags.length&&!d.includeUntagged&&(d.cards==='off'||!d.modules.includes('flashcards'))){
   for(const key in filters)delete d[key];
  }
