@@ -1,5 +1,5 @@
 # Study Hub
-**Classmate beta · 1.6.1-beta.1**
+**Classmate beta · 1.7.0-beta.1**
 
 [Using Claude? Start here.](./Claude-Start-Here.md)
 
@@ -87,3 +87,5 @@ Send the organizer the beta version, device, step, expected result and actual re
 ### For maintainers
 
 Study-Kit-Source.zip contains the editable modules, installer, tests and fictional fixtures. See its README for the rebuild commands. Use disposable projects for testing. Keep class materials and personal progress in separate folders.
+
+This release adds private file links, slide and page references, section filters, review details, exam end times and recovery for interrupted edits. See [desktop setup and upgrades](./Desktop-and-video-setup.md).

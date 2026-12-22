@@ -119,6 +119,18 @@ nav,nav>.flex{flex-wrap:wrap}
  .block-guide .guide-exam{display:grid;grid-template-columns:1fr auto}
  .block-guide .guide-exam button{grid-column:2;grid-row:1 / 3;margin:0}
 }
+.block-guide .guide-pages{display:flex;flex-wrap:wrap;gap:.42rem}
+.block-guide .guide-pages .guide-link{background:var(--g-bg);border:1px solid var(--line);padding:.38rem .6rem;font-size:.88rem;margin:0;border-radius:.5rem;text-decoration:none}
+.block-guide .guide-pages .guide-link:hover{text-decoration:underline}
+.block-guide .guide-role{display:block;margin:.5rem 0 .2rem;color:var(--g-dim)}
+.block-guide .guide-entry[data-target]{scroll-margin-top:1rem}
+.block-guide .guide-catalog{overflow:auto;margin:1.5rem 0}
+.block-guide .guide-catalog table{width:100%;border-collapse:collapse;font-size:.93rem;font-variant-numeric:tabular-nums}
+.block-guide .guide-catalog caption{text-align:left;font-size:1.12rem;font-weight:600;margin-bottom:.65rem}
+.block-guide .guide-catalog :is(th,td){background:var(--g-surface);color:var(--g-text);border-bottom:1px solid var(--line);text-align:right;padding:.55rem clamp(.35rem,1vw,.8rem)}
+.block-guide .guide-catalog [scope=row]{text-align:left;font-weight:500}
+.block-guide .guide-catalog thead th{color:var(--g-accent);background:var(--c-soft)}
+.block-guide .guide-catalog thead th:first-child{text-align:left}
 
 .block-guide .guide-weeks{display:flex;gap:.4rem;flex-wrap:wrap;margin:1rem 0}
 .block-guide .guide-weeks .guide-jump{padding:.5rem .8rem;min-height:36px;border-radius:999px;border:1px solid var(--line);margin:0}
@@ -355,7 +367,8 @@ nav,nav>.flex{flex-wrap:wrap}
 const plan = {"id":"demo-foundations","course":"GI foundations","timezone":"America/Chicago","minutes":60,"theme":"forest","colors":{"base":"18483b","accent":"a5f2cd"},"layout":"resources","days":[{"date":"2027-01-04","start":1799042400000,"end":1799128800000,"weekday":0,"ordinal":739985,"day":4,"month":1,"year":2027,"focus":"Identify the organs in the abdominal diagram and explain how they connect.","tasks":[{"id":"map-read","title":"Trace the digestive tract","group":"Lecture slides","minutes":15,"source":"Sample lecture 1 \u00b7 slides 3\u20138","url":null},{"id":"map-fig","title":"Label the abdominal diagram","group":"Lecture slides","minutes":12,"source":"Sample lecture 1 \u00b7 figure on slide 9","url":null},{"id":"map-recall","title":"Redraw the route from memory","group":"Review \u0026 practice","minutes":10,"source":"Sample lecture 1 \u00b7 objective 1","url":null},{"id":"map-compare","title":"Check labels against the key","group":"Review \u0026 practice","minutes":8,"source":"Sample lecture 1 \u00b7 slide 10","url":null}]},{"date":"2027-01-05","start":1799128800000,"end":1799215200000,"weekday":1,"ordinal":739986,"day":5,"month":1,"year":2027,"focus":"Find the landmarks that distinguish neighboring regions.","tasks":[{"id":"landmarks","title":"Compare anatomical landmarks","group":"Lecture slides","minutes":24,"source":"Sample lecture 2 \u00b7 slides 2\u201312","url":null},{"id":"landmarks-test","title":"Cover the labels and name each region","group":"Recall","minutes":12,"source":"Sample lecture 2 \u00b7 slide 7","url":null}]},{"date":"2027-01-06","start":1799215200000,"end":1799301600000,"weekday":2,"ordinal":739987,"day":6,"month":1,"year":2027,"focus":"Describe how the gut wall changes across regions.","tasks":[{"id":"histology","title":"Compare the three sample fields","group":"Microscopy","minutes":25,"source":"Sample lab 1 \u00b7 figures A\u2013C","url":null},{"id":"lab-clip","title":"Reading an unlabeled field","group":"Lab Studio videos","minutes":10,"source":"Sample lab 1 \u00b7 figures A\u2013C","url":null,"provider":"other","providerLabel":"Lab Studio"},{"id":"histology-review","title":"Explain each distinguishing feature","group":"Review \u0026 practice","minutes":10,"source":"Sample lab 1 \u00b7 objective 2","url":null}]},{"date":"2027-01-07","start":1799301600000,"end":1799388000000,"weekday":3,"ordinal":739988,"day":7,"month":1,"year":2027,"focus":"Practice using the relationships in the diagram.","tasks":[{"id":"supply","title":"Sketch the blood supply","group":"Lecture slides","minutes":30,"source":"Sample lecture 3 \u00b7 slides 8\u201315","url":null}]},{"date":"2027-01-08","start":1799388000000,"end":1799474400000,"weekday":4,"ordinal":739989,"day":8,"month":1,"year":2027,"focus":"Use your own notes to identify weak spots.","tasks":[{"id":"weekly","title":"Revisit the diagrams you missed","group":"Review \u0026 practice","minutes":25,"source":"Sample lectures 1\u20133 \u00b7 practice set","url":null}]},{"date":"2027-01-09","start":1799474400000,"end":1799560800000,"weekday":5,"ordinal":739990,"day":9,"month":1,"year":2027,"focus":"Review the week\u2019s most challenging diagram.","tasks":[{"id":"selftest","title":"Explain the diagram out loud","group":"Recall","minutes":15,"source":"Sample lab 1 \u00b7 figure C","url":null}]},{"date":"2027-01-10","start":1799560800000,"end":1799647200000,"weekday":6,"ordinal":739991,"day":10,"month":1,"year":2027,"focus":"Rest day. No new assignments.","tasks":[]}],"exams":[{"date":"2027-01-15","start":1799992800000,"end":1800079200000,"weekday":4,"ordinal":739996,"day":15,"month":1,"year":2027,"title":"Foundations quiz"}],"displayChoices":{"forest":["18483b","a5f2cd"],"midnight":["172d51","a4d8ff"],"plum":["462955","edc4ff"],"rose":["652e42","ffced9"],"glacier":["e2f2fa","155885"],"linen":["f6efdb","864322"]}};
 plan.details = {"lectures":[{"id":"route","date":"2027-01-04","title":"Mapping the digestive tract","week":"Week 1","time":"9\u201310 AM","notes":"Use a blank page first. Trace the route in a single line, then add the labels from slide 9 in a second color.","coverage":"Slides 3\u20138 introduce the route. Use the figure on slide 9 before opening the key on slide 10.","objectives":["Put each structure in sequence.","Explain the connection between two neighboring regions."],"taskIds":["weekly"],"sources":[{"id":"map","pages":"Slides 3\u201310"}],"recall":["Where did your first drawing differ from the key?"],"label":"L1","tracks":["Anatomy"],"current":"map","flag":false,"calendarOnly":false},{"id":"regions","date":"2027-01-05","title":"Abdominal landmarks","week":"Week 1","time":"10\u201311 AM","notes":"Cover the two labels nearest the center of the diagram. Name the visible landmark that distinguishes the two regions.","coverage":"The revised figure on slide 7 replaces the earlier diagram. Slide 12 introduces a second view.","objectives":["Use two landmarks to orient a new diagram."],"taskIds":["landmarks","landmarks-test","weekly"],"videoIds":["lab-orient"],"sources":[{"id":"landmark-deck","pages":"Slides 2\u201312"}],"recall":["Which landmark still works if the diagram is rotated?"],"label":"L2","tracks":["Anatomy"],"current":"landmark-deck","flag":false,"calendarOnly":false},{"id":"fields","date":"2027-01-06","title":"Sample microscope lab","week":"Week 1","time":"11 AM\u2013noon","notes":"Sketch fields A and B side by side. Write one difference before checking the clip. Use field C as a fresh test.","coverage":"The assigned excerpts model a comparison and a second attempt. The lab guide supplies the field labels.","objectives":["Identify the regions in fields A\u2013C.","Name one distinguishing feature per field."],"taskIds":["histology","lab-clip","histology-review","selftest"],"videoIds":["lab-clip"],"sources":[{"id":"lab-guide","pages":"Figures A\u2013C"}],"recall":["Which visual clue led you to identify field C?"],"label":"Lab 1","tracks":["Microscopy"],"current":"lab-guide","flag":true,"calendarOnly":false},{"id":"vessels","date":"2027-01-07","title":"Blood supply on the regional map","week":"Week 1","time":"9\u201310 AM","notes":"Trace one branch at a time. Cover the labels and repeat on the map from Monday.","coverage":"The worked diagram is on slides 8\u201315. The answer key for the extra diagram is still missing.","objectives":["Trace a vessel from the main branch to a labeled region."],"taskIds":["supply","weekly"],"sources":[{"id":"supply-deck","pages":"Slides 8\u201315"},{"id":"map","pages":"Slide 9"}],"gaps":["Use the worked example until the extra answer key is available."],"recall":["Can you draw the route to the highlighted region without the labels?"],"label":"L3","tracks":["Anatomy"],"current":"supply-deck","flag":false,"calendarOnly":false}],"videos":[{"id":"lab-clip","title":"Reading an unlabeled field","provider":"Lab Studio","subject":"GI foundations","section":"Microscopy","minutes":18,"notes":"Fictional demonstration. The two excerpts take 10 minutes together. Pause before the final reveal to name field C.","sections":"02:00\u201308:00 \u00b7 Compare A and B / 11:00\u201315:00 \u00b7 Check C","sources":[{"id":"lab-guide","pages":"Figures A\u2013C"}],"noteTitle":"Lab 1 \u00b7 Unlabeled fields","preview":"Pause before the reveal and name one distinguishing feature."},{"id":"lab-orient","title":"Orienting a rotated diagram","provider":"Lab Studio","subject":"GI foundations","section":"Landmarks","minutes":6,"notes":"Optional fictional demonstration. Review this only if the second view is still difficult.","sections":"00:00\u201306:00 \u00b7 Find two fixed points before reading the labels","sources":[{"id":"landmark-deck","pages":"Slides 7 and 12"}]}],"sources":[{"id":"course-calendar","title":"Foundations calendar","kind":"Schedule","locator":"January 4\u201315","notes":"Sample teaching schedule in Central time.","updated":"2027-01-03"},{"id":"map","title":"Sample lecture 1 \u00b7 Route map","kind":"Faculty slides","locator":"Slides 3\u201310","notes":"Diagram and answer key.","updated":"2027-01-02"},{"id":"landmark-deck","title":"Sample lecture 2 \u00b7 Landmarks","kind":"Faculty slides","locator":"Slides 2\u201312, revision 2","notes":"The revised figure is on slide 7.","updated":"2027-01-03"},{"id":"lab-guide","title":"Sample lab 1 \u00b7 Field guide","kind":"Lab guide","locator":"Figures A\u2013C","notes":"Use the sample fields to test recognition.","updated":"2027-01-02"},{"id":"supply-deck","title":"Sample lecture 3 \u00b7 Blood supply","kind":"Faculty slides","locator":"Slides 8\u201315","notes":"The separate practice key is pending.","updated":"2027-01-03"}],"recall":[{"taskId":"landmarks-test","title":"Orient the diagram","prompt":"Hide slide 7\u2019s labels. Name each region, then explain which landmark distinguishes it from its neighbor.","lectureId":"regions","sourceIds":["landmark-deck"]},{"taskId":"selftest","title":"Identify the unknown field","prompt":"Cover the legend of figure C. Name the region and give one reason for ruling out field B.","lectureId":"fields","sourceIds":["lab-guide"]}],"sprint":[{"date":"2027-01-08","title":"Fix the first missed label","tasks":["Choose one missed label from this week. Explain your correction using the original slide."]},{"date":"2027-01-09","title":"One blind redraw","tasks":["Draw the field from memory. Check the guide once, then set it aside."]}],"gaps":[{"title":"Extra practice key missing","detail":"Slide 15 points to an extra diagram. Ask for the key before scoring it.","lectureIds":["vessels"],"sourceIds":["supply-deck"]}],"changes":[{"title":"Revised landmark figure","detail":"Use slide 7 in revision 2. Its labels now match the exercise on slide 12.","lectureIds":["regions"],"sourceIds":["landmark-deck"]}],"conflicts":[{"title":"Confirm the microscope lab room","detail":"The sample calendar says Room 2. The guide says Room 4. The 11 AM start agrees.","lectureIds":["fields"],"sourceIds":["lab-guide","course-calendar"]}],"presentation":{"title":"GI foundations","eyebrow":"Sample course / Unit 1","updated":"2027-01-03","start":"2027-01-04","announcementTitle":"Revised landmark diagram","announcement":"Use slide 7 in the second edition. Confirm the microscope lab room before Wednesday.","videoNote":"Use the two assigned excerpts before checking field C. The landmarks refresher is optional.","routeInfo":"10 min at 1\u00d7 \u00b7 6 min 40 sec at 1.5\u00d7","watchRoute":[{"videoId":"lab-clip","lectureId":"fields","time":"02:00\u201308:00","length":"6 min","why":"Compare the distinguishing features of fields A and B."},{"videoId":"lab-clip","lectureId":"fields","time":"11:00\u201315:00","length":"4 min","why":"Identify field C before the label appears."}]}};
 plan.sessions = [{"date":"2027-01-04","title":"Mapping the digestive tract","start":"09:00","end":"10:00","time":"9 AM\u201310 AM","kind":"class","label":"Class"},{"date":"2027-01-05","title":"Abdominal landmarks","start":"10:00","end":"11:00","time":"10 AM\u201311 AM","kind":"class","label":"Class"},{"date":"2027-01-06","title":"Sample microscope lab","start":"11:00","end":"12:00","time":"11 AM\u201312 PM","kind":"class","label":"Lab"},{"date":"2027-01-07","title":"Blood supply on the regional map","start":"09:00","end":"10:00","time":"9 AM\u201310 AM","kind":"class","label":"Class"}];
-{ const meta = new Map([["map-read","slides",""],["map-fig","slides",""],["map-recall","practice",""],["map-compare","practice",""],["landmarks","slides",""],["landmarks-test","mastery",""],["histology","slides",""],["lab-clip","watch","02:00\u201308:00 \u00b7 Compare A and B / 11:00\u201315:00 \u00b7 Check C"],["histology-review","practice",""],["supply","slides",""],["weekly","practice",""],["selftest","mastery",""]].map(([id,kind,sections])=>[id,{kind,sections}]));
+plan.milestones = [{"date":"2027-01-15","title":"Foundations quiz","start":"08:00","end":"09:00","time":"8 AM\u20139 AM","kind":"exam","label":"Exam"}];
+{ const meta = new Map([["map-read","slides","","",null],["map-fig","slides","","",null],["map-recall","practice","","",null],["map-compare","practice","","",null],["landmarks","slides","","",null],["landmarks-test","mastery","","",null],["histology","slides","","",null],["lab-clip","watch","02:00\u201308:00 \u00b7 Compare A and B / 11:00\u201315:00 \u00b7 Check C","",null],["histology-review","practice","","",null],["supply","slides","","",null],["weekly","practice","","",null],["selftest","mastery","","",null]].map(([id,kind,sections,url,materialUrl])=>[id,{kind,sections,url,materialUrl}]));
   for (const row of plan.days) for (const task of row.tasks) Object.assign(task,meta.get(task.id)); }
 
 const monthNames = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ");
@@ -621,6 +634,24 @@ put("footer",plan.timezone+" · Saved in this browser when available. No automat
 plan.days.forEach((d,i)=>make("option",$("jump"),weekdays[d.weekday].slice(0,3)+", "+dateLabel(d)+", "+d.year).value=i);
 // Shared by the paired dashboard and the portable HTML copy. The owner of
 // progress supplies read/write callbacks. There is no second set of checks.
+// Hosted resources use HTTPS. Portable copies can also use a path inside the plan's materials folder.
+function studyMaterialURL(raw) {
+  if(typeof raw!=='string')return '';
+  if(raw.startsWith('materials/')){
+    const path=raw.split('#')[0];
+    try{
+      if(path.split('/').slice(1).every(s=>s&&!/^(?:\.{1,2})$|[\\/\x00-\x1f?#]/.test(decodeURIComponent(s)))&&
+         (!raw.includes('#')||/^#page=[1-9]\d*$/.test(raw.slice(path.length))))return raw;
+    }catch{}
+    return '';
+  }
+  try{
+    const url=new URL(raw);
+    if(url.protocol==='https:'&&!url.username&&!url.password)return url.href;
+  }catch{}
+  return '';
+}
+
 function mountBlockGuide(host, opts) {
   const {details:d, days, sessions, exams, read, change, jump} = opts;
   const node=(tag,cls,text)=>{
@@ -661,7 +692,24 @@ function mountBlockGuide(host, opts) {
   });
   const route=d.presentation?.watchRoute||[];
   const watched=id=>tasks.has(id)?read(id):opts.readOptional?.(id);
-  const mode=v=>v.mode||(v.sections?'Section':'Full');
+  const mode=v=>!tasks.has(v.id)?'Reference':v.mode||(v.sections?'Section':'Full');
+  const forLecture=(l,id)=>{
+    if(!tasks.has(id))return false;
+    if(l.primaryVideoIds)return l.primaryVideoIds.includes(id);
+    const refs=videos.get(id)?.assignedLectureIds;
+    return refs?refs.includes(l.id):true;
+  };
+  const faculty=v=>(v.lectureIds?v.lectureIds.map(id=>lectureIndex.get(id)).filter(Boolean):
+    lectures.filter(l=>l.videoIds?.includes(v.id))).map(l=>l.professor||l.notes?.split('\n')[0]).filter(Boolean);
+  const uniqueSession=(l,s)=>l.date===s.date&&(l.title===s.title||
+    (l.calendarOptions?.length&&l.label&&l.label===s.label&&s.title.startsWith(l.title+' · ')));
+  // A scheduled group may have multiple calendar choices but only one study assignment.
+  function daySessions(date){
+    const listed=lectures.filter(l=>l.date===date);
+    return listed.concat(sessions.filter(s=>s.date===date&&s.kind!=='exam'&&!listed.some(l=>uniqueSession(l,s))));
+  }
+  const scheduleLinks=l=>l.calendarOptions?.length?l.calendarOptions:
+    l.calendarUrl?[{title:'Calendar',url:l.calendarUrl}]:[];
   let visibleVideos=[];
   const pane=node('section','guide-body'), links=node('div','guide-nav'), intro=node('div','guide-lead');
   const panel=node('div','guide-results'), count=node('small'), title=node('h2'), description=node('p');
@@ -671,7 +719,8 @@ function mountBlockGuide(host, opts) {
   const tabs=[['day','Start here'],['block','Overview'],['lecture','By lecture'],['video','Video library'],['recall','Recall']];
   if(d.cards)tabs.push(['cards','Flashcards']);
   tabs.push(['gaps','Gaps & changes'],['sources','Sources']);
-  let view='day', disabled=false, locked=false;
+  let view='day', disabled=false, locked=false, target='';
+  const showAll=button('Show all',()=>open(view),'guide-jump');showAll.hidden=true;
   const tabNodes=new Map();
   host.className='block-guide';
   links.setAttribute('role','group');links.setAttribute('aria-label','Study plan sections');
@@ -681,7 +730,7 @@ function mountBlockGuide(host, opts) {
   }
   const head=node('div');head.append(title,description);intro.append(head,count);
   count.setAttribute('role','status');title.tabIndex=-1;search.type='search';
-  filters.append(search,choice,facet,status);pane.append(intro,weekBar,filters,timing,panel);pane.hidden=true;
+  filters.append(search,choice,facet,status,showAll);pane.append(intro,weekBar,filters,timing,panel);pane.hidden=true;
   host.append(links,pane);
   const pages={
     block:['Block overview','Review exam dates, study days and your final review.'],
@@ -697,9 +746,9 @@ function mountBlockGuide(host, opts) {
     control.setAttribute('aria-label',label);
     items.forEach((text,i)=>control.add(new Option(text,i?text:'')));
   }
-  function open(key,query=''){
+  function open(key,query='',id=''){
     if(!tabNodes.has(key)||(locked&&key!=='day'))return;
-    view=key;
+    view=key;target=id;showAll.hidden=!target;
     host.dataset.view=key;
     for(const [id,b] of tabNodes)b.setAttribute('aria-pressed',String(id===key));
     pane.hidden=key==='day';
@@ -722,14 +771,23 @@ function mountBlockGuide(host, opts) {
     options(status,'Watch status',key==='video'?['All','Full','Section','Unfinished','Done']:[]);
     weekBar.replaceChildren();weekBar.hidden=key!=='lecture'||!weeks.length;
     if(!weekBar.hidden)for(const week of ['',...weeks]){
-      const b=button(week||'All weeks',()=>{choice.value=week;draw()},'guide-jump');
+      const b=button(week||'All weeks',()=>{choice.value=week;resetTarget()},'guide-jump');
       b.dataset.week=week;weekBar.append(b);
     }
     timing.hidden=key!=='video';
     filters.hidden=key==='block';
     draw();
+    if(target){
+      const item=panel.querySelector('[data-target]');
+      if(item){item.open=true;item.firstChild.focus?.({preventScroll:true});item.scrollIntoView({block:'start'});return}
+    }
     if(host.getBoundingClientRect().top<0)host.scrollIntoView({block:'start'});
   }
+  function openItem(key,item){open(key,'',item.id)}
+  function markItem(body,id){
+    if(id&&id===target)body.parentNode.dataset.target=id;
+  }
+  function resetTarget(){target='';showAll.hidden=true;draw()}
   function showCurrent(){
     if(locked)return;
     open('lecture');facet.value='Current slides';draw();
@@ -740,11 +798,10 @@ function mountBlockGuide(host, opts) {
     return words.every(s=>corpus.includes(s));
   };
   function external(label,url){
-    let parsed;
-    try{parsed=new URL(url);}catch{return node('span','',label)}
-    if(parsed.protocol!=='https:'||parsed.username||parsed.password)return node('span','',label);
+    const safe=studyMaterialURL(url);
+    if(!safe)return node('span','',label);
     const a=node('a','guide-link',label+' ↗');
-    a.href=parsed.href;a.target='_blank';a.rel='noopener noreferrer';return a;
+    a.href=safe;a.target='_blank';a.rel='noopener noreferrer';return a;
   }
   function line(parent,caption,body) {
     if(!body)return;
@@ -764,6 +821,42 @@ function mountBlockGuide(host, opts) {
     summary.append(name);el.append(summary,body);parent.append(el);
     return body;
   }
+  const atPage=(url,page)=>url&&page?url.split('#')[0]+'#page='+page:url;
+  function objectives(body,l){
+    const refs=l.pageLinks||[];
+    const destination=r=>external(r.label,atPage(sources.get(r.id)?.url,r.page));
+    if(refs.some(r=>r.index==null)){
+      const pages=node('div','guide-pages');
+      for(const r of refs)if(r.index==null)pages.append(destination(r));
+      body.append(node('h4','','Faculty slides'),pages);
+    }
+    if(!l.objectives?.length)return;
+    const list=node('ul');
+    l.objectives.forEach((text,i)=>{
+      const row=node('li','',text);
+      for(const r of refs)if(r.index===i)row.append(node('br'),destination(r));
+      list.append(row);
+    });
+    body.append(node('h4','','Objectives'),list);
+  }
+  function lectureClips(body,l){
+    if(!l.clips?.length)return;
+    for(const extra of [false,true]){
+      const steps=l.clips.filter(c=>c.optional===extra);
+      if(!steps.length)continue;
+      const row=entry(body,extra?'Optional sections':'Assigned sections',extra?l.optionalTime:l.clipTime,true);
+      const list=node('ol','guide-route');
+      for(const c of steps){
+        const movie=videos.get(c.videoId),item=node('li');
+        item.append(node('strong','',movie.title),node('small','',c.time+' · '+c.length));
+        line(item,'',c.why);
+        if(movie.url)item.append(external('Open in '+platform(movie),movie.url));
+        item.append(external('Slide '+c.page,atPage(sources.get(l.current)?.url,c.page)));
+        list.append(item);
+      }
+      row.append(list);
+    }
+  }
   function resourceLinks(body,refs){
     if(!refs?.length)return;
     const links=node('div','guide-resources');
@@ -771,7 +864,7 @@ function mountBlockGuide(host, opts) {
       const src=sources.get(ref.id||ref);
       if(!src)continue;
       const label=[src.title,ref.pages||src.locator].filter(Boolean).join(' · ');
-      links.append(src.url?external(label,src.url):node('span','',label));
+      links.append(src.url?external(label,atPage(src.url,ref.page)):node('span','',label));
     }
     if(links.childElementCount)body.append(node('h4','','Source references'),links);
   }
@@ -813,7 +906,7 @@ function mountBlockGuide(host, opts) {
       item.append(node('strong','',v.title),node('small','',[step.time,step.length,l?.label||l?.title].filter(Boolean).join(' · ')));
       line(item,'',step.why);
       if(v.url)item.append(external('Open in '+platform(v),v.url));
-      item.append(button('Viewing guide',()=>open('video',v.title),'guide-jump'));
+      item.append(button('Viewing guide',()=>openItem('video',v),'guide-jump'));
       list.append(item);
     }
     body.append(list);
@@ -851,11 +944,17 @@ function mountBlockGuide(host, opts) {
     if(d.cards&&d.handoff)group.append(handoffButton());
     panel.append(group);
   }
-  function video(parent,v,nested=false){
-    const t=tasks.get(v.id);
-    const sub=[platform(v),t?fmt(t.date):'Optional',mode(v),t?.minutes!=null?t.minutes+' min assigned':v.minutes!=null?v.minutes+' min':'',v.subject,v.section].filter(Boolean);
+  function video(parent,v,nested=false,reference=false){
+    const t=reference?null:tasks.get(v.id);
+    const sub=[platform(v),reference?'Optional for this lecture':t?fmt(t.date):'Optional',
+      t?mode(v):'',t?.minutes!=null?t.minutes+' min assigned':v.minutes!=null?v.minutes+' min':'',v.subject,v.section].filter(Boolean);
     const body=entry(parent,v.title,sub.join(' · '),nested);
-    if(t)checkbox(body,t.id,'Watched · '+t.title);
+    if(!nested)markItem(body,v.id);
+    if(reference&&tasks.has(v.id)){
+      line(body,'','Assigned in another lecture. Use the video library to mark that assignment complete.');
+      body.append(button('View assignment',()=>openItem('video',v),'guide-jump'));
+    }
+    else if(t)checkbox(body,t.id,'Watched · '+t.title);
     else if(opts.readOptional&&opts.changeOptional){
       const label=node('label','guide-check'),box=node('input');
       box.type='checkbox';box.dataset.optional=v.id;
@@ -872,7 +971,12 @@ function mountBlockGuide(host, opts) {
     const related=lectures.filter(l=>l.videoIds?.includes(v.id));
     if(!nested&&related.length){
       body.append(node('h4','','Related lectures'));
-      related.forEach(l=>body.append(button(l.title,()=>open('lecture',l.title),'guide-jump')));
+      for(const primary of [true,false]){
+        const group=related.filter(l=>forLecture(l,v.id)===primary);
+        if(!group.length)continue;
+        body.append(node('small','guide-role',primary?'Assigned':'Optional reference'));
+        group.forEach(l=>body.append(button(l.title,()=>openItem('lecture',l),'guide-jump')));
+      }
     }
     resourceLinks(body,v.sources);if(t)dayLink(body,t.date);
   }
@@ -901,6 +1005,29 @@ function mountBlockGuide(host, opts) {
     },'guide-jump');
     body.append(request,copy);resourceLinks(body,l.sources);
   }
+  function finalReview(){
+    if(!d.sprint?.length)return;
+    const body=entry(panel,'Final review',d.sprint.length+' days');
+    for(const s of d.sprint){bullets(body,fmt(s.date)+' · '+s.title,s.tasks);dayLink(body,s.date)}
+  }
+  function catalog(){
+    const data=d.presentation?.catalog;
+    if(!data?.length)return;
+    const container=node('div','guide-catalog'),table=node('table');
+    table.append(node('caption','','Video coverage by subject'));
+    const header=node('tr');
+    for(const label of ['Subject','All','Plan','Extra']){
+      const cell=node('th','',label);cell.scope='col';header.append(cell);
+    }
+    const head=node('thead');head.append(header);table.append(head);
+    const rows=node('tbody');
+    for(const r of data){
+      const row=node('tr'),label=node('th','',r.subject);label.scope='row';row.append(label);
+      for(const n of [r.total,r.core,r.lookup])row.append(node('td','',n));
+      rows.append(row);
+    }
+    table.append(rows);container.append(table);panel.append(container);
+  }
   function draw(){
     panel.replaceChildren();let result=0;
     const filter=choice.value;
@@ -918,16 +1045,17 @@ function mountBlockGuide(host, opts) {
         card.append(node('strong','',e.title),node('small','',[fmt(e.date),e.time].filter(Boolean).join(' · ')));
         dayLink(card,e.date,'View day');panel.append(card);
       }
-      if(d.sprint?.length){
-        const body=entry(panel,'Final review',d.sprint.length+' days');
-        for(const s of d.sprint){bullets(body,fmt(s.date)+' · '+s.title,s.tasks);dayLink(body,s.date)}
-      }
+      finalReview();
       panel.append(node('h3','','Study days'));
       for(const day of days){
         const row=entry(panel,fmt(day.date),day.focus||'');
         completion(row.parentNode.firstChild,day.tasks.map(x=>x.id),'done');
         day.tasks.forEach(t=>checkbox(row,t.id,t.title));
-        for(const s of sessions.filter(x=>x.date===day.date&&x.kind!=='exam'))line(row,'',[s.time,s.title].filter(Boolean).join(' · '));
+        for(const s of daySessions(day.date).filter(x=>x.kind!=='exam')){
+          if(lectureIndex.has(s.id))row.append(button([s.time,s.title].filter(Boolean).join(' · '),()=>openItem('lecture',s),'guide-jump'));
+          else line(row,'',[s.time,s.title].filter(Boolean).join(' · '));
+          for(const e of scheduleLinks(s))row.append(external(e.title,e.url));
+        }
         dayLink(row,day.date);
       }
       result=days.length;
@@ -942,42 +1070,48 @@ function mountBlockGuide(host, opts) {
         }
       }
       for(const l of lectures){
-        if(filter&&filter!==l.week)continue;
+        if(target&&target!==l.id||filter&&filter!==l.week)continue;
         const track=facet.value;
         if(track&&!(track==='Current slides'?l.current:track==='Calendar conflicts'?flagged(l):
             track==='Calendar only'?l.calendarOnly:l.tracks?.includes(track)))continue;
-        if(!matches(l.title,l.date,fmt(l.date),l.week,l.time,l.notes,l.coverage,l.objectives,l.gaps,l.recall,l.label,l.tracks,
+        if(!matches(l.title,l.professor,l.date,fmt(l.date),l.week,l.time,l.notes,l.coverage,l.objectives,l.gaps,l.recall,l.label,l.tracks,
          l.videoIds?.map(id=>videos.get(id)?.title),l.sources?.map(r=>sources.get(r.id)?.title)))continue;
         const body=entry(panel,l.title,[l.week,fmt(l.date),l.time,l.label,l.current?'Current slides':'',
           flagged(l)?'Confirm date':'',l.calendarOnly?'Calendar only':''].filter(Boolean).join(' · '));
-        result++;
+        markItem(body,l.id);result++;
         if(view==='cards'){studyCard(body,l);continue}
-        if(l.calendarUrl)body.append(external('Open calendar',l.calendarUrl));
+        for(const event of scheduleLinks(l))body.append(external(event.title,event.url));
         if(l.tracks?.length)line(body,'',l.tracks.join(' · '));
-        line(body,'',l.notes);bullets(body,'Objectives',l.objectives);line(body,'Coverage',l.coverage);
+        line(body,'',l.notes);lectureClips(body,l);objectives(body,l);line(body,'Coverage',l.coverage);
         resourceLinks(body,l.sources);
-        if(l.videoIds?.length)body.append(node('h4','','Videos'));
-        for(const id of l.videoIds||[])if(videos.has(id))video(body,videos.get(id),true);
+        for(const primary of [true,false]){
+          const group=(l.videoIds||[]).filter(id=>videos.has(id)&&forLecture(l,id)===primary);
+          if(!group.length)continue;
+          body.append(node('h4','',primary?'Assigned videos':'Optional for this lecture'));
+          for(const id of group)video(body,videos.get(id),true,!primary);
+        }
         const shown=new Set(l.videoIds||[]);
         for(const id of l.taskIds||[])if(!shown.has(id)&&tasks.has(id))checkbox(body,id,tasks.get(id).title);
         bullets(body,'Recall',l.recall);bullets(body,'Check coverage',l.gaps);
         for(const item of issues.filter(x=>x.lectureIds?.includes(l.id)))line(body,item.type+' · '+item.title,item.detail);
         dayLink(body,l.date);
-        if(d.cards)body.append(button('Flashcard preview',()=>open('cards',l.title),'guide-jump'));
+        if(d.cards)body.append(button('Flashcard preview',()=>openItem('cards',l),'guide-jump'));
       }
     } else if(view==='video'){
       for(const v of videos.values()){
         const t=tasks.get(v.id);
+        if(target&&target!==v.id)continue;
         if(filter&&!(filter==='Optional'?!t:filter==='Assigned'?!!t:platform(v)===filter))continue;
         if(facet.value&&facet.value!==v.subject)continue;
         const state=status.value;
         if(state&&!(state==='Done'?watched(v.id):state==='Unfinished'?t&&!watched(v.id):mode(v)===state))continue;
-        if(!matches(v.title,platform(v),v.subject,v.section,v.notes,v.sections,v.preview,v.noteTitle,v.source,t?.date,
+        if(!matches(v.title,faculty(v),platform(v),v.subject,v.section,v.notes,v.sections,v.preview,v.noteTitle,v.source,t?.date,
          v.sources?.map(r=>sources.get(r.id)?.title),
          lectures.filter(l=>l.videoIds?.includes(v.id)).map(l=>l.title)))continue;
         visibleVideos.push(v);video(panel,v);result++;
       }
     } else if(view==='recall'){
+      if(!filter&&!search.value)finalReview();
       for(const r of prompts){
         const t=tasks.get(r.taskId),l=lectureIndex.get(r.lectureId);
         if(!matches(r.title,r.prompt,l?.title,t?.date))continue;
@@ -993,18 +1127,20 @@ function mountBlockGuide(host, opts) {
         const related=issue.lectureIds?.map(id=>lectureIndex.get(id)?.title).filter(Boolean)||[];
         if(filter&&filter!==issue.type||!matches(issue.title,issue.detail,related))continue;
         const body=entry(panel,issue.title,issue.type);line(body,'',issue.detail);
-        for(const text of related)body.append(button(text,()=>open('lecture',text),'guide-jump'));
+        for(const id of issue.lectureIds||[]){
+          const l=lectureIndex.get(id);if(l)body.append(button(l.title,()=>openItem('lecture',l),'guide-jump'));
+        }
         resourceLinks(body,issue.sourceIds);result++;
       }
     } else if(view==='sources'){
-      if(!filter&&!search.value)downloads();
+      if(!filter&&!search.value&&!target){downloads();catalog()}
       for(const s of sources.values()){
-        if(filter&&filter!==s.kind||!matches(s.title,s.kind,s.locator,s.notes,s.updated,s.id))continue;
+        if(target&&target!==s.id||filter&&filter!==s.kind||!matches(s.title,s.kind,s.locator,s.notes,s.updated,s.id,s.filename))continue;
         const body=entry(panel,s.title,[s.kind,s.locator,s.updated].filter(Boolean).join(' · '));
-        line(body,'',s.notes);
+        markItem(body,s.id);line(body,'',s.notes);line(body,'Suggested file name',s.filename);
         if(s.url)body.append(external('Open source',s.url));
         for(const l of lectures.filter(l=>l.sources?.some(r=>r.id===s.id)))
-          body.append(button(l.title,()=>open('lecture',l.title),'guide-jump'));
+          body.append(button(l.title,()=>openItem('lecture',l),'guide-jump'));
         result++;
       }
     }
@@ -1042,8 +1178,8 @@ function mountBlockGuide(host, opts) {
       el.textContent=ids.filter(read).length+' / '+ids.length+' '+el.dataset.unit;
     }
   }
-  search.oninput=choice.onchange=facet.onchange=status.onchange=draw;
-  return {refresh, open, showCurrent, lock(busy,editing){
+  search.oninput=choice.onchange=facet.onchange=status.onchange=resetTarget;
+  return {refresh, open, openItem, showCurrent, daySessions, scheduleLinks, lectures, lock(busy,editing){
     disabled=busy;locked=editing;
     for(const [id,b] of tabNodes)b.disabled=editing&&id!=='day';
     syncChecks();
@@ -1057,7 +1193,7 @@ function mountClassic(host,o,guide) {
   const byDay=new Map(days.map(x=>[x.date,x])), first=days[0].date, last=days[days.length-1].date;
   const all=days.flatMap(day=>day.tasks.map(t=>({...t,date:day.date})));
   const assigned=all.filter(t=>t.kind==='watch'), ids=new Set(all.map(t=>t.id));
-  const lectures=d.lectures?.length?d.lectures:sessions;
+  const lectures=guide.lectures;
   const videos=new Map((d.videos||[]).map(v=>[v.id,v]));
   const optional=[...videos.values()].filter(v=>!ids.has(v.id));
   const sources=new Map((d.sources||[]).map(s=>[s.id,s]));
@@ -1073,7 +1209,7 @@ function mountClassic(host,o,guide) {
   const box=(cls,...kids)=>{const n=el('div',cls);n.append(...kids);return n};
   const tag=(text,cls='')=>el('span','tag '+cls,text);
   const btn=(label,fn,cls='',hint='')=>{const b=el('button',cls,label);b.type='button';b.onclick=fn;if(hint)b.setAttribute('aria-label',hint);return b};
-  const link=(label,url)=>{if(!/^https:\/\//i.test(url||''))return el('span','',label);const a=el('a','',label);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a};
+  const link=(label,url)=>{url=studyMaterialURL(url);if(!url)return el('span','',label);const a=el('a','',label);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a};
   const fold=(label,...children)=>{const n=el('details','mini');n.append(el('summary','',label),...children);return n};
   const cd=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:o.timezone||'UTC'}).format(new Date());
   const msg=el('small','classic-msg');msg.setAttribute('role','status');
@@ -1134,7 +1270,7 @@ function mountClassic(host,o,guide) {
     const direct=videos.get(id)?.assignedLectureIds;
     return lectures.filter(l=>direct?.length?direct.includes(l.id):l.videoIds?.includes(id)||l.taskIds?.includes(id));
   };
-  const lessonLink=(l,text)=>btn(text||l.title,()=>guide.open('lecture',l.title),'minor');
+  const lessonLink=(l,text)=>l.id?btn(text||l.title,()=>guide.openItem('lecture',l),'minor'):el('strong','',text||l.title);
   function boxFor(t){
     const c=el('input');c.type='checkbox';c.checked=!!read(t.id);c.dataset.classicCheck=t.id;
     c.setAttribute('aria-label','Complete '+t.title);c.disabled=busy;
@@ -1162,13 +1298,14 @@ function mountClassic(host,o,guide) {
     const links=box('row linked');
     if(v.url||t.url)links.append(link('Open video',v.url||t.url));
     const cp=btn('Copy title',()=>copy(t.title,cp),'minor');links.append(cp);
-    for(const ref of v.sources||[]){
+    if(t.materialUrl)links.append(link('Lesson PDF',t.materialUrl));
+    else for(const ref of v.sources||[]){
       const src=sources.get(ref.id);
       if(src?.url&&(/pdf/i.test(src.kind)||/\.pdf(?:#|$)/i.test(src.url))){
-        links.append(link(ref.pages||src.locator||src.title,src.url));break;
+        links.append(link(ref.pages||src.locator||src.title,ref.page?src.url.split('#')[0]+'#page='+ref.page:src.url));break;
       }
     }
-    links.append(btn('View details',()=>guide.open('video',t.title),'minor'));
+    links.append(btn('View details',()=>guide.openItem('video',t),'minor'));
     detail.append(links);
     if(v.noteTitle)detail.append(el('small','','Suggested file name · '+v.noteTitle));
     const refs=box('row refs',el('small','','For'));
@@ -1180,7 +1317,9 @@ function mountClassic(host,o,guide) {
     const row=box('check'+(read(t.id)?' done':'')),c=boxFor(t);
     const label=el('label');label.append(c,el('span','',dot(t.title,t.minutes?mins(t.minutes):'')));row.append(label);
     const deck=t.kind==='slides'?sources.get(related(t.id).find(l=>l.current)?.current):null;
-    if(t.url||deck?.url)row.append(link(deck?'Open slides':'Open resource',t.url||deck.url));
+    const main=t.url||deck?.url;
+    if(main)row.append(link(t.kind==='slides'?'Open slides':'Open resource',main));
+    if(t.materialUrl&&main!==t.materialUrl)row.append(link('Related PDF',t.materialUrl));
     if(t.source&&t.source!==t.title)row.append(fold('Study notes',el('p','blurb',t.source)));
     if(t.custom&&o.remove)row.append(btn('Delete',()=>o.remove(t),'minor'));
     return row;
@@ -1223,7 +1362,7 @@ function mountClassic(host,o,guide) {
     if(current.length){
       for(const l of relevant.length?relevant:current){
         const s=sources.get(l.current);
-        deck.append(box('thin',el('small','',dot(fmt(l.date),l.label)),lessonLink(l),box('row',s.url?link('Open slides',s.url):btn('View reference',()=>guide.open('sources',s.title),'minor'),el('small','',dot(s.locator,l.clipTime?l.clipTime+' of clips':'')))));
+        deck.append(box('thin',el('small','',dot(fmt(l.date),l.label)),lessonLink(l),box('row',s.url?link('Open slides',s.url):btn('View reference',()=>guide.openItem('sources',s),'minor'),el('small','',dot(s.locator,l.clipTime?l.clipTime+' of clips':'')))));
       }
       deck.append(btn('Review all faculty slides',()=>guide.showCurrent()));
     }else{
@@ -1236,16 +1375,18 @@ function mountClassic(host,o,guide) {
   }
   function calendarEntry(l){
     const row=box('thin',el('small','',dot(l.time,l.label)),lessonLink(l));
-    if(l.calendarUrl)row.append(link('Calendar',l.calendarUrl));
+    for(const e of guide.scheduleLinks(l))row.append(link(e.title,e.url));
     return row;
   }
   function planSide(day,rows){
     studyFlash(day,rows);deckShelf();
-    const nextClass=lectures.find(l=>l.date>date&&!['break','exam'].includes(l.kind));
+    const isClass=l=>!['break','exam','holiday'].includes(l.kind)&&
+      !exams.some(e=>e.date===l.date&&e.title===l.title);
+    const nextClass=lectures.filter(l=>l.date>date&&isClass(l)).sort((a,b)=>a.date.localeCompare(b.date))[0];
     const nextDay=box('classic-next card soft',el('div','eyebrow','Next class day'));
     if(nextClass){
       nextDay.append(el('h3','',fmt(nextClass.date,{weekday:'short',month:'short',day:'numeric'})));
-      for(const l of lectures.filter(x=>x.date===nextClass.date))nextDay.append(calendarEntry(l));
+      for(const l of lectures.filter(x=>x.date===nextClass.date&&isClass(x)))nextDay.append(calendarEntry(l));
     }else nextDay.append(el('p','','No later classes listed.'));
     right.append(nextDay);
     const milestones=box('card',el('div','eyebrow','Calendar milestones'));
@@ -1277,7 +1418,7 @@ function mountClassic(host,o,guide) {
     const day=byDay.get(date),rows=day.tasks,early=date<start;
     const custom=liveCustom().filter(t=>t.date===date&&!t.deleted).map(t=>({...t,custom:true}));
     const allRows=rows.concat(custom),remaining=allRows.filter(t=>!read(t.id));
-    const agenda=lectures.filter(l=>l.date===date);
+    const agenda=guide.daySessions(date);
     const examDay=exams.some(e=>e.date===date)||agenda.some(s=>s.kind==='exam');
     const focus=String(day.focus||'').replace(examDay||agenda.length?/^\s*rest day\b[\s.:;!·—–-]*/i:/^$/,'');
     const videoItems=rows.filter(t=>t.kind==='watch'),others=rows.filter(t=>t.kind!=='watch');
@@ -1300,7 +1441,7 @@ function mountClassic(host,o,guide) {
     }
     today.className=date===cd()?'active':'';
     layoutBtn.textContent=layout==='daily'?'By resource':'Daily list';
-    const label=allRows.length?(allRows.length-remaining.length)+' of '+allRows.length+' done':examDay?'Exam day':agenda.length?'Class day':'Rest day';
+    const label=allRows.length?(allRows.length-remaining.length)+' of '+allRows.length+' done':examDay?'Exam day':agenda.some(e=>!['break','holiday'].includes(e.kind))?'Class day':agenda.length?'Break':'Rest day';
     summary.textContent=dot(label,remaining.length?mins(total(remaining))+(remaining.some(t=>t.minutes==null)?' + untimed':' left'):'');
     left.replaceChildren();right.replaceChildren();
     if(custom.length)left.append(box('card',el('h3','','Custom tasks'),...custom.map(regular)));
@@ -1333,7 +1474,6 @@ function mountClassic(host,o,guide) {
     for(const e of exams.filter(e=>e.date===date&&!agenda.some(l=>l.title===e.title)))on.append(box('thin',el('strong','',dot(e.title,e.time))));
     for(const e of extra)on.append(box('thin',link(dot(e.title,e.time),e.calendarUrl)));
     for(const l of agenda)on.append(calendarEntry(l));
-    for(const l of sessions.filter(s=>s.date===date&&!agenda.some(a=>a.title===s.title)))on.append(calendarEntry(l));
     if(!agenda.length&&!sessions.length)for(const text of day.events||[])on.append(el('p','',text));
     left.append(on);
     for(const note of day.notes||[])if(note.title!=='Study focus'&&note.body)left.append(box('card',el('h3','',note.title),el('p','',note.body)));
@@ -1410,7 +1550,7 @@ function changeExtra(id,value){
   saveMeta(optionalKey,optionalChecks);guide.refresh();classic?.render(plan.days[pos].date);
 }
 const offDays=plan.days.map(day=>({...day,tasks:day.tasks.map(t=>({...t,kind:t.kind||(t.provider?'watch':/anki/i.test(t.title)?'anki':'practice')}))}));
-const full={details:plan.details,days:offDays,sessions:plan.sessions||[],exams:plan.exams||[],
+const full={details:plan.details,days:offDays,sessions:plan.sessions||[],exams:plan.milestones||plan.exams||[],
   plan:plan.id,course:plan.course,budget:plan.minutes,layout:plan.layout,timezone:plan.timezone,offline:true,
   read:id=>taskIds.has(id)?(done.has(id)&&(checkedDates[id]||true)):optionalChecks[id],readOptional:id=>!!optionalChecks[id],
   jump:date=>go(plan.days.findIndex(day=>day.date===date)),changeOptional:changeExtra,
@@ -1451,6 +1591,28 @@ function update(){
    btn.querySelector("i").className=entry.count&&entry.count===entry.n?"":"empty";
  });
 }
+let shownExam;
+function showExam(day){
+ const today=isToday(day);
+ let exam;
+ if(plan.milestones){
+   const now=new Date().toLocaleTimeString('en-GB',{timeZone:plan.timezone||'UTC',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+   const upcoming=plan.milestones.find(m=>m.date>day.date ||
+     (m.date===day.date && (!today || !m.end || m.end>now)));
+   if(upcoming){
+     const days=(Date.parse(upcoming.date)-Date.parse(day.date))/86400000;
+     const label=days===0?(today?'Today':'Exam day'):days===1?(today?'Tomorrow':'1 day'):days+' days';
+     const date=new Date(upcoming.date+'T12:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'UTC'});
+     exam={title:upcoming.title,date,label};
+   }
+ }else exam=nextExam(day);
+ $("examBox").hidden=!exam;
+ if(exam){put("exam",exam.title);put("when",exam.date);put("distance",exam.label)}
+ const id=JSON.stringify(exam);
+ const changed=id!==shownExam;
+ shownExam=id;
+ return changed;
+}
 function go(i){
  pos=Math.min(last,Math.max(0,i));
  const day=plan.days[pos],s=summary(day);
@@ -1466,8 +1628,7 @@ function go(i){
    make("span",button,weekdays[d.weekday].slice(0,3));make("b",button,d.day);make("i",button);
    button.onclick=()=>go(j);
  }
- const exam=nextExam(day);$("examBox").hidden=!exam;
- if(exam){put("exam",exam.title);put("when",exam.date);put("distance",exam.label)}
+ showExam(day);
  put("focus",s.focus);put("budget",s.total+" / "+plan.minutes+" min");
  $("paceBar").style.width=Math.min(100,s.total/plan.minutes*100)+"%";
  $("paceBar").classList.toggle("over",s.total>plan.minutes);
@@ -1523,4 +1684,20 @@ $("restore").onclick=()=>{
  }
 };
 go(pos);
+if(typeof window!=="undefined" && window.setInterval){
+ let current=currentDay();
+ const updateExam=()=>{
+   if(document.hidden)return;
+   const today=currentDay();
+   if(current!==today){
+     current=today;
+     go(today);
+   }else if(showExam(plan.days[pos])){
+     classic?.render(plan.days[pos].date);
+   }
+ };
+ window.setInterval(updateExam,10000);
+ document.addEventListener("visibilitychange",updateExam);
+ window.addEventListener("focus",updateExam);
+}
 </script></body></html>

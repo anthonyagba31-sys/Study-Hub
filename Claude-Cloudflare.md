@@ -93,3 +93,9 @@ Review the revised data and verify the **same** account, Worker, address and D1 
 ## Use the plan from your desktop
 
 Sign in and select **Desktop widget**. This opens a compact browser window on the selected day, or switches the current tab if popups are blocked. **Full plan** expands it. **Sync now** checks for new progress. You do not need another phone code. Checkmarks share the same account as your dashboard. The iPhone picks up changes when Scriptable runs or refreshes. Keep the downloaded offline Plan.html separate.
+
+## Private files
+
+By default, use source labels and verified links. To include approved files, place only the learner’s own authorized copies in a private folder named materials. A source with URL `materials/lectures/unit-1.pdf` refers to `lectures/unit-1.pdf` inside that folder. Link the task’s `attachmentId` to the source ID. Pass `--materials /path/to/materials` to the builder at every build, including updates. Keep portable paths in your editable plan. The builder packages referenced PDF, CSV, JSON and Markdown files only. Keep these files out of the shared kit. Never reuse another student’s private site links or include passwords, tokens, classmates’ data or deck contents.
+
+Use the same private site and database, the existing plan ID, the previous build via `--previous` and stable assignment IDs. Verify the signed-in links, check that signed-out access is blocked and compare progress and paired status before and after updating. Keep a private rollback copy.

@@ -39,3 +39,13 @@ Already testing an older build? Update the dashboard and script below to get the
 - Ask your assistant to update the tools and preview the new plan. Preserve the same deployment, account, database, plan ID and IDs for unchanged lessons. Check for changed IDs when adding a second library. A different lesson needs its own ID.
 - After reviewing the draft, update your existing deployment with its original update procedure. Choose **iPhone widget → Download widget** on that dashboard. Back up the matching Scriptable script and update just that script, keeping its name and widget assignment. Confirm your plan address and pair again only if prompted.
 - Test the connection before retiring your backup. A GitHub update never installs itself on your devices. Keep passwords, pairing codes and private materials out of GitHub and chat.
+
+## Return to the compact view on a Mac
+
+Bookmark your own signed-in plan address ending in **/#desktop** to reopen the compact layout. Use **Desktop widget** from the full plan for a separate window. You can close iPhone Mirroring. The desktop view connects directly to your plan. It runs in your browser and has no entry in macOS Edit Widgets.
+
+## Keep your progress when updating
+
+Keep the same private site and database. Ask your assistant to rebuild with your previous build, existing plan ID, assignment IDs and choices. Use only approved private files and retain the materials folder for updates. For links to companion files on iPhone, back up the paired beta script and replace it under the same name with **iPhone widget → Download widget**. Run it once and refresh. Keep your current pairing. The planning module includes instructions in **references/phone-links.md** for the optional Safari helper that starts supported B&B clips.
+
+If a change is pending, reconnect in the same browser and account, then choose **Sync now**. Wait for **Synced** before clearing site data or switching profiles. If local saving is unavailable, leave the window open until the sync completes.

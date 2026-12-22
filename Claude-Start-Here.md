@@ -68,3 +68,5 @@ Choose **Planning & widget → iPhone sync** in [Claude Settings](./Claude-Setti
 - **My computer** uses a server you keep awake and reachable through your own private HTTPS address. See modules/planning/GUIDE.md in the ZIP.
 
 Use the hosted dashboard for synced checks. Each option starts with its own progress. Back up existing checks first. Keep your owner key, codes, generated files and plan private. Share only the original download.
+
+See [desktop setup and upgrades](./Desktop-and-video-setup.md) to update a paired plan, use your phone links and recover interrupted edits.
