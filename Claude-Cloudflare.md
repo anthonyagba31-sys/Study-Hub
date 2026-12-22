@@ -76,7 +76,8 @@ Open the matching `https://NAME.SUBDOMAIN.workers.dev` address. The signed-out v
 
 - **Study Hub upgrade** — Let queued edits sync. After upgrading the Claude tool, use the backup and revision steps below with your current `plan.json` in place of `new-plan.json`. Keep the owner key, browser session and paired script. Compare progress, custom tasks, preferences and paired status before and after deployment.
 - **Missing checks** — Verify the address, connectivity and account limits. Open the widget background and select **Settings → Plan sync → Sync now**. Let queued changes finish before disconnecting. The downloaded Plan.html stays separate.
-- **Lost phone** — Choose **iPhone widget → Disconnect widget**. Pairing a new phone replaces the previous one. Pair again after 90 days.
+- **Lost phone** — Choose **iPhone widget → Disconnect widget**. Pairing a new phone replaces the previous one. Pairing has no time limit, even after inactivity. The ten-minute code is only for setup. Signing back into the dashboard is separate.
+- **Upgrading from an older release** — Update the same Worker with its original database. Open the updated dashboard or sync once while your current pairing is active. If it already expired, create a fresh code. You can keep your existing Scriptable script.
 - **New lectures** — Keep private backups of plan.json, choices.json and the entire cloud-v1 directory. Back up your D1 data privately before changes. Keep the original plan ID and the IDs of unchanged tasks. Save the revision as new-plan.json. In the private project folder, run the following steps using the latest deployment folder for `--previous` and a new folder for `--out`.
 
 ```sh

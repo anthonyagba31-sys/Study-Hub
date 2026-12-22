@@ -2,12 +2,21 @@
 
 ## Which installation do you have?
 
-- **Existing students** can keep their current setup. The shorter first-install commands add no new dashboard features. Do not rerun an install command in order to update a paired plan.
+- **Existing students** can keep their current setup. Do not rerun an install command in order to update a paired plan.
 - **Claude Code marketplace** · Use `/plugin` in Claude Code to manage the installed Study Hub plugin. Review updates there. Keep the same course folder and skip the ZIP installer. A plugin update leaves your deployed plan and widget alone. For an approved dashboard revision, ask `/study-hub` to use the existing settings, previous build and [same deployment](#update-a-connected-plan).
 - **Codex global npx installation** means the tool lives outside your course. Before a future tool update, ask your app to identify its installed source and version, back up the tool and review the proposed changes. Keep using the same private course folder. If installed from the GitHub repository, update the global skill from that same source only after approval. Avoid a second project installation. The project installer commands below apply only to project-installed ZIPs.
 - **Project ZIP installation** uses the installer and preview below. **Claude chat and offline plans** use the [offline steps](#using-planhtml-offline).
 
 Changing tools alone leaves the deployed dashboard and phone script at their existing versions. Follow the separate dashboard steps only for an approved plan update.
+
+## Keep your phone paired
+
+Starting in 1.8.0-beta.2, a paired iPhone stays connected even if you take a long break. The one-time pairing code still expires after ten minutes. Browser sign-in and any separate hosting credentials follow their own rules.
+
+- **Already connected?** Follow [Update a connected plan](#update-a-connected-plan) for the same Site or Cloudflare Worker and database. Updating the tool alone leaves your current dashboard unchanged. For a computer-hosted plan, restart the upgraded server with the same data folder.
+- **After publishing**, open the upgraded dashboard or sync once while the old pairing is active. Check **iPhone widget** for the paired status. No new script or setup code is needed for an active phone.
+- **Previously expired or disconnected?** Pair again from your dashboard. Old credentials stay inactive. Your saved progress stays on the same plan.
+- **Lost or replaced your phone?** Use **iPhone widget → Disconnect widget**. Pairing a replacement also revokes the previous phone. On ChatGPT Sites, rotate the Site credential as well if a device is lost.
 
 ## Check your dashboard
 
@@ -27,7 +36,7 @@ Use the download in **Updates** or choose your existing setup below. On GitHub, 
 | Codex with separate tools | [Study-Individual.zip](./Study-Individual.zip) · Use **Study-Planning.zip** for your dashboard. Update only the tools you already use. |
 | Claude chat or an existing Claude Code project ZIP | [Study-Hub-Claude.zip](./Study-Hub-Claude.zip) |
 
-**No iPhone update is needed for 1.8.0-beta.1.** Keep your existing Scriptable script and pairing. Update the phone script only if a future release specifically requires it.
+**No iPhone update is needed for 1.8.0-beta.2.** Keep your existing Scriptable script and pairing. Update the phone script only if a future release specifically requires it.
 
 ## Update a connected plan
 
