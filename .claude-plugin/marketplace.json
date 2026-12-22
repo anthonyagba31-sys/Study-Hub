@@ -1,0 +1,24 @@
+{
+  "name": "study-hub",
+  "metadata": {
+    "description": "Study Hub tools for planning a private medical school block in Claude Code."
+  },
+  "owner": {
+    "name": "anthonyagba31-sys"
+  },
+  "plugins": [
+    {
+      "name": "study-hub",
+      "source": "./",
+      "strict": false,
+      "version": "1.8.0-beta.1-claude.1",
+      "description": "Build or review a private medical school study plan from your schedule and lectures, with optional flashcards and iPhone widget sync.",
+      "author": {
+        "name": "anthonyagba31-sys"
+      },
+      "skills": [
+        "./"
+      ]
+    }
+  ]
+}
