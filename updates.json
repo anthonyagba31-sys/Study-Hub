@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "product": "study-hub",
+  "editions": {
+    "chatgpt": {
+      "version": "1.8.0-beta.1",
+      "notes": [
+        "Check for updates in your connected plan or let it check once a day.",
+        "Preview a Codex tool upgrade and back up your existing tools before installing.",
+        "Keep using the same plan and paired iPhone widget."
+      ],
+      "widgetUpdate": false
+    },
+    "claude": {
+      "version": "1.8.0-beta.1-claude.1",
+      "notes": [
+        "Check for updates from your Cloudflare or computer-hosted plan.",
+        "Preview a Claude Code upgrade and back up your existing tools before installing.",
+        "Keep using the same plan and paired iPhone widget."
+      ],
+      "widgetUpdate": false
+    }
+  }
+}

@@ -1,7 +1,9 @@
 # Study Hub
-**Classmate beta · 1.7.0-beta.2**
+**Classmate beta · 1.8.0-beta.1**
 
 [Using Claude? Start here.](./Claude-Start-Here.md)
+
+Already have a plan? Choose **Updates → Check for updates** on your connected dashboard. If the button is missing, [upgrade your current project once](./Updates.md) to add it.
 
 Plan your entire GI block from the first class through your final exam. Use Google Calendar for classes, labs and exams, then choose Blackboard or uploaded lecture slides for daily assignments. Choose the tools you use, your daily time budget and how you want to review. The examples use fictional data. Both installation options include the same v4.30-based widget when you choose Planning. The sample plan is a standalone browser exercise.
 
@@ -76,11 +78,7 @@ Your local preview remains separate. If your account lacks Sites, the Planning g
 
 A date with an exam and no study tasks shows **Exam day**. The countdown moves to the next exam when the current one ends. Adding a task brings back the usual task count. Existing plans keep their current display until you rebuild them with the updated Planning tools.
 
-Installing a new release is optional. Keep a backup of the old tool outside the project. Move the old tool folder out of skill discovery and install the new copy into the same project. The installer refuses to overwrite an existing tool. Keep your preferences and coursework. A rebuild is a separate choice. Preserve the plan ID and unchanged task IDs, give replacement tasks new IDs and use the same private Site and database for revisions. If you chose self-hosting, stop the server and back up the progress folder before switching builds. Legacy offline checklists have separate progress and do not migrate automatically. An updated tool doesn't silently rewrite an installed widget.
-
-To upgrade an existing connected plan, use this request in the same project after installing the update.
-
-> Add the full detailed views to my current block using my reviewed materials. Keep the same plan ID, unchanged task IDs, saved checks, custom tasks and widget pairing. Show me the changes and gaps before publishing. After I confirm, update the same private Site and database and verify my existing progress.
+The connected plan checks for new releases daily while open. You can switch this off under **Updates** in this browser. Review the release notes, download the matching ZIP and copy the upgrade request into your existing project whenever you’re ready. Checking leaves your installation, plan and phone untouched. The [upgrade guide](./Updates.md) covers backups, the installer preview, updating the same dashboard and verifying widget sync. Offline plans use the manual guide.
 
 Send the organizer the beta version, device, step, expected result and actual result. Use the example files if possible. Please leave out screenshots of private information, personal decks and lecture material.
 
@@ -88,4 +86,4 @@ Send the organizer the beta version, device, step, expected result and actual re
 
 Study-Kit-Source.zip contains the editable modules, installer, tests and fictional fixtures. See its README for the rebuild commands. Use disposable projects for testing. Keep class materials and personal progress in separate folders.
 
-This release adds private file links, slide and page references, section filters, review details, exam end times and recovery for interrupted edits. See [dashboard setup and upgrades](./Desktop-and-video-setup.md).
+See [dashboard setup](./Desktop-and-video-setup.md) for phone links, video libraries, colors and recovering interrupted edits.

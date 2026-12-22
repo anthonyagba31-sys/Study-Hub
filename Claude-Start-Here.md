@@ -2,6 +2,8 @@
 
 **[Download Study-Hub-Claude.zip](./Study-Hub-Claude.zip)** · [Optional settings form](./Claude-Settings.html) · [ChatGPT instructions](./README.md)
 
+Already have a connected plan? Choose **Updates → Check for updates** to see release notes, download the Claude ZIP and copy the upgrade request into your existing Claude Code project. Daily checks run while the dashboard is open. Turn them off in **Updates** in this browser. Checking leaves your plan, tools and phone untouched. If you’re missing **Updates** or using **Plan.html** in Claude chat, [follow the manual steps](./Updates.md).
+
 Choose **Colors** on the full plan to preview Forest, Midnight, Plum, Rose, Glacier, Linen, or a custom base and accent. **Apply** saves the choice for this plan in this browser. **Cancel** keeps the previous colors. Set iPhone colors separately in Scriptable.
 
 Use your own schedule and slides to plan an entire block. To try it before setup, download [Claude-Sample-Plan.html](./Claude-Sample-Plan.html) with **Download raw file** and open it locally. You can skip Anki, videos, and the iPhone widget.
@@ -59,7 +61,7 @@ For a local project, extract **Study-Hub-Claude.zip** outside a new, private cou
 python3 -I install.py --project "/path/to/my-new-course"
 ```
 
-Open the course folder in [Claude Code](https://code.claude.com/docs/en/skills) and type `/study-hub`. The installer adds only `.claude/skills/study-hub` and refuses to replace an existing copy.
+Open the course folder in [Claude Code](https://code.claude.com/docs/en/skills) and type `/study-hub`. This first-install command adds only `.claude/skills/study-hub` and refuses to replace an existing copy. Use the [upgrade instructions](./Updates.md) for an existing project.
 
 Choose **Planning & widget → iPhone sync** in [Claude Settings](./Claude-Settings.html) before exporting choices.json.
 

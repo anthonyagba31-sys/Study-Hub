@@ -2,6 +2,8 @@
 
 Use your own Cloudflare account for **one student, one plan and one paired iPhone**. A Worker serves the dashboard and D1 saves progress. After setup, your phone and the hosted dashboard can sync over the internet even when Claude Code is closed and your computer is off. The downloaded Plan.html and the computer-hosted version keep their own checks. Existing progress does not transfer automatically.
 
+Already paired? Choose **Updates → Check for updates**. If the button is missing, follow the [upgrade guide](https://github.com/anthonyagba31-sys/Study-Hub/blob/main/Updates.md) and [update your existing Worker](#updates-and-recovery) once. Skip first-time setup and pairing.
+
 ## Start in Claude Code
 
 1. Save Study-Hub-Claude.zip, your reviewed plan.json and choices.json in a **new private folder outside Git**. In Settings, choose **Planning & widget → iPhone sync → Cloudflare**. This records your preference only. If you have already used Plan.html, choose **Transfer progress** to save a backup.
@@ -74,6 +76,7 @@ Open the matching `https://NAME.SUBDOMAIN.workers.dev` address. The signed-out v
 
 ## Updates and recovery
 
+- **Study Hub upgrade** — Let queued edits sync. After upgrading the Claude tool, use the backup and revision steps below with your current `plan.json` in place of `new-plan.json`. Keep the owner key, browser session and paired script. Compare progress, custom tasks, preferences and paired status before and after deployment.
 - **Missing checks** — Verify the address, connectivity and account limits. Open the widget background and select **Settings → Plan sync → Sync now**. Let queued changes finish before disconnecting. The downloaded Plan.html stays separate.
 - **Lost phone** — Choose **iPhone widget → Disconnect widget**. Pairing a new phone replaces the previous one. Pair again after 90 days.
 - **New lectures** — Keep private backups of plan.json, choices.json and the entire cloud-v1 directory. Back up your D1 data privately before changes. Keep the original plan ID and the IDs of unchanged tasks. Save the revision as new-plan.json. In the private project folder, run the following steps using the latest deployment folder for `--previous` and a new folder for `--out`.

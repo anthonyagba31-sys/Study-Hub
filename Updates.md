@@ -1,0 +1,53 @@
+# Update Study Hub without starting over
+
+On your connected plan, choose **Updates → Check for updates**. Compare your dashboard version with the latest release, read what changed and decide whether to upgrade. You can keep studying on your current version.
+
+**Don’t see Updates?** Older dashboards need one upgrade in the original project and a fresh deployment to the same address. Start below. Downloading a ZIP alone leaves the live dashboard unchanged.
+
+Daily checks are on by default while the dashboard is open. Turn them off under **Updates** in this browser to check manually. Your server reads a public release file from GitHub without sending your plan, progress, settings or pairing credentials. Checking never installs software, republishes a dashboard or fetches new lectures.
+
+## Get the right download
+
+Use the download in **Updates** or choose your existing setup below. On GitHub, choose **Download raw file** for the ZIP.
+
+| Current setup | Official download |
+| --- | --- |
+| ChatGPT with one Study Hub entry in Codex | [Study-Hub.zip](./Study-Hub.zip) |
+| Codex with separate tools | [Study-Individual.zip](./Study-Individual.zip) · Use **Study-Planning.zip** for your dashboard. Update only the tools you already use. |
+| Claude or Claude Code | [Study-Hub-Claude.zip](./Study-Hub-Claude.zip) |
+
+**No iPhone update is needed for 1.8.0-beta.1.** Keep your existing Scriptable script and pairing. Update the phone script only if a future release specifically requires it.
+
+## Update a connected plan
+
+1. Let pending changes finish syncing on the dashboard and phone. If anything is still pending, keep that browser and script intact and resolve sync first. Use **Back up checks** and save the file privately.
+2. Extract your ZIP outside your private course folder. Open your **existing** project in Codex or Claude Code. Point it to the extracted folder and paste the request from **Updates** or use the one below.
+3. Review the preview. If everything matches, approve the upgrade and the update to your existing deployment. Reopen the same address in the same browser. Check a completed task, a custom task, your colors and layout, and your paired phone. [Test sync both ways](./Desktop-and-video-setup.md#sync-the-dashboard-with-your-iphone) with a temporary task.
+
+> Update Study Hub in this project using the matching official download. Keep a private backup of the tools, previous build, plan, settings, materials and progress. Preview the upgrade first. Preserve my plan and task IDs, custom tasks, checks, preferences, pending edits, account, address, database, credentials and widget pairing. Show me what would change and stop if anything is missing. Wait for my approval before installing or publishing. Rebuild from my existing files in a separate folder. Update only my current deployment. Compare the result with the backup, verify sync and tell me what still needs testing on my phone. Leave my other projects and Anki alone.
+
+### For Codex or Claude Code
+
+Run the **new** installer from the matching extracted tool folder. Substitute the existing project path. Preview first.
+
+```sh
+python3 -I install.py --project "/path/to/existing-course" --upgrade --dry-run
+```
+
+After review and approval, use the same folder and path.
+
+```sh
+python3 -I install.py --project "/path/to/existing-course" --upgrade
+```
+
+The installer backs up the old tool under `.study-hub-backups` in your private project. If it flags a mismatch or extra files, stop and review the differences. Keep the old installation intact. Use the installed Planning guide for the separate dashboard step.
+
+- **ChatGPT Site** — Follow the revision steps in `references/private-site.md` with the previous build. Keep the same owner-only Site and database.
+- **Claude on Cloudflare** — Follow [Updates and recovery](./Claude-Cloudflare.md#updates-and-recovery) with the current plan and previous build. Keep the same Worker, database and key.
+- **Computer-hosted** — Stop the server before backing up the progress folder. Start the new build with that same folder and address.
+
+Keep your previous build and backups until verification passes. If a check fails, pause further changes and compare with the previous build. Avoid restoring stale progress over newer work. Keep credentials, course files and backups out of chat and GitHub.
+
+## Using Plan.html offline
+
+The offline page links to this guide for manual updates. In Claude chat, keep the ZIP intact and use the [Claude upload steps](./Claude-Start-Here.md#try-it-in-claude). For a local installation, use the installer steps above. Save your current page, editable plan and settings. Use **Transfer progress** to export checks before rebuilding. Request a separate page with the same IDs, then verify your checks and import the backup if needed. Keep the original page until you’ve confirmed the result.

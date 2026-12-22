@@ -31,17 +31,12 @@ Ink & Iris applies only to the dashboard logo. In the settings form, open **Plan
 - **iPhone** — Tap the widget background, then open **Settings → Widget colors**. Choose a preset or use **Custom colors**. The Scriptable dashboard and Home Screen widget share that choice on the phone. Your progress syncs independently of your colors.
 - **Offline** — Open **Colors** in **Plan.html** or the offline Scriptable checklist. Each remembers its own choice in that browser or on that device.
 
-Already testing an older build? Update the dashboard and script below to get the new choices. Downloading the ZIP alone leaves existing installations unchanged.
-
 ## Upgrade an existing setup
 
-- Download the updated ZIP for your edition. Save a private backup of your current setup and progress before updating. Keep the course folder and original plan files separate from the download.
-- Ask your assistant to update the tools and preview the new plan. Preserve the same deployment, account, database, plan ID and IDs for unchanged lessons. Check for changed IDs when adding a second library. A different lesson needs its own ID.
-- After reviewing the draft, update your existing deployment with its original update procedure. Choose **iPhone widget → Download widget** on that dashboard. Back up the matching Scriptable script and update just that script, keeping its name and widget assignment. Confirm your plan address and pair again only if prompted.
-- Test the connection before retiring your backup. A GitHub update never installs itself on your devices. Keep passwords, pairing codes and private materials out of GitHub and chat.
+Choose **Updates → Check for updates** on the connected dashboard. The [upgrade guide](./Updates.md) includes a request you can paste into your existing project and one-time steps for older dashboards. Keep your current Scriptable widget and pairing for this release. If you also add a video library, preserve the IDs of unchanged assignments and give each new lesson its own ID.
 
 ## Keep your progress when updating
 
-Keep the same private site and database. Ask your assistant to rebuild with your previous build, existing plan ID, assignment IDs and choices. Use only approved private files and retain the materials folder for updates. For links to companion files on iPhone, back up the paired beta script and replace it under the same name with **iPhone widget → Download widget**. Run it once and refresh. Keep your current pairing. The planning module includes instructions in **references/phone-links.md** for the optional Safari helper that starts supported B&B clips.
+Keep your previous build, choices and approved materials folder. Rebuild with the same private site, database, plan ID and assignment IDs. If a future release specifically calls for a phone update, back up the paired script and use **iPhone widget → Download widget** on that dashboard. Replace only that script under the same name and verify sync. The planning module includes instructions in **references/phone-links.md** for the optional Safari helper that starts supported B&B clips.
 
 If a change is pending, reconnect in the same browser and account, then choose **Refresh** or **↻ Sync now**. Wait for **Synced** before clearing site data or switching profiles. If local saving is unavailable, leave the window open until the sync completes.
