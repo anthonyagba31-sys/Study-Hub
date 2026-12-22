@@ -1,5 +1,15 @@
 # Update Study Hub without starting over
 
+## Which installation do you have?
+
+- **Existing students** can keep their current setup. The shorter first-install commands add no new dashboard features. Do not rerun an install command in order to update a paired plan.
+- **Global npx installation** means the tool lives outside your course. Before a future tool update, ask your app to identify its installed source and version, back up the tool and review the proposed changes. Keep using the same private course folder. If installed from the GitHub repository, update the global skill from that same source only after approval. Avoid a second project installation. The project installer commands below apply only to project-installed ZIPs.
+- **Project ZIP installation** uses the installer and preview below. **Claude chat and offline plans** use the [offline steps](#using-planhtml-offline).
+
+Changing tools alone leaves the deployed dashboard and phone script at their existing versions. Follow the separate dashboard steps only for an approved plan update.
+
+## Check your dashboard
+
 On your connected plan, choose **Updates → Check for updates**. Compare your dashboard version with the latest release, read what changed and decide whether to upgrade. You can keep studying on your current version.
 
 **Don’t see Updates?** Older dashboards need one upgrade in the original project and a fresh deployment to the same address. Start below. Downloading a ZIP alone leaves the live dashboard unchanged.

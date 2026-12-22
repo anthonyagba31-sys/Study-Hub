@@ -1,0 +1,35 @@
+---
+name: study-hub
+description: Plan or update a private medical school study block from calendars, Blackboard or uploaded slides. Use for Study Hub setup, lecture review, video assignments, optional flashcards, quizzes, the full dashboard and Scriptable widget sync in Codex or Claude Code.
+---
+
+# Study Hub
+
+Use this global skill in the student's chosen private course folder. The course folder is separate from the installation. For questions about setup, answer from the README or Claude guide. For work on a course, first resolve the edition below.
+
+## Open the right edition
+
+1. Use the host running this skill. In Codex use `codex`. In Claude Code use `claude-code`. The install directory can be shared or linked, so do not guess the host from the path. If the host or the student's intended course folder is unclear, ask before proceeding.
+2. Run the helper next to this file with Python 3.9 or newer. Substitute the absolute paths and the host above. Keep the working directory in the private course folder.
+
+   In Codex, run
+
+   ```sh
+   python3 -IBS "/path/to/installed/study-hub/study_hub.py" --agent codex --project "/path/to/course"
+   ```
+
+   In Claude Code, use this command instead.
+
+   ```sh
+   python3 -IBS "/path/to/installed/study-hub/study_hub.py" --agent claude-code --project "/path/to/course"
+   ```
+
+   The helper uses an existing matching project installation when available. Otherwise it prepares the matching bundled tools in a private cache. No network or student file changes are needed. If it reports a conflict, stop and explain it. Never delete, replace or combine installations to resolve a conflict automatically.
+3. Read **SKILL.md** inside the returned **root** and follow that edition's instructions. Resolve its guides, settings form, examples and scripts from that root. Installation is complete. Skip the first-install commands in SETUP.md and never install another copy into the project as part of opening this skill.
+4. Use the returned **project** for course work, never the cache or the global skill directory. Load existing preferences first with `python3 -IBS "<root>/configure.py" show --project "<project>"`. Reuse confirmed choices and save only requested changes. Never save defaults over a returning student's settings.
+
+## First use and continuity
+
+For a new block, offer the full schedule from the first class through the final exam. Ask which calendar or schedule to use and whether slides come from Blackboard or uploaded files. Honor the student's time budget, video providers and optional flashcard choices. Check access before promising any connection.
+
+For an existing plan, retain its plan and task IDs, progress, custom tasks, preferences, hosting address, database and widget pairing. Setup alone never authorizes a rebuild, deployment, new pairing, sign-in or card change. For updates, distinguish the installed skill from a deployed dashboard. Read [Updates.md](Updates.md) before proposing a revision. Use the same edition and previous build for any approved connected upgrade.

@@ -1,5 +1,17 @@
 # Study Hub for Claude
 
+## Quick install for Claude Code
+
+For a new installation, run this in Terminal with Git, Node.js and npx installed. The included tools use Python 3.9 or newer. Use Node.js 24 or newer for dashboard setup.
+
+```sh
+npx skills add anthonyagba31-sys/Study-Hub --global --agent claude-code
+```
+
+Confirm Study Hub if prompted. The separate `find-skills` offer is optional. Open your private course folder in a new Claude Code session. Type `/study-hub` and ask to plan your full block. Skip the ZIP installer. For a synced iPhone widget, ask about [Cloudflare](./Claude-Cloudflare.md) after reviewing your plan.
+
+Keep an existing setup as it is. See [Updates](./Updates.md) for revisions. Using regular Claude chat? Follow the [ZIP upload instructions](#try-it-in-claude) below.
+
 **[Download Study-Hub-Claude.zip](./Study-Hub-Claude.zip)** · [Optional settings form](./Claude-Settings.html) · [ChatGPT instructions](./README.md)
 
 Already have a connected plan? Choose **Updates → Check for updates** to see release notes, download the Claude ZIP and copy the upgrade request into your existing Claude Code project. Daily checks run while the dashboard is open. Turn them off in **Updates** in this browser. Checking leaves your plan, tools and phone untouched. If you’re missing **Updates** or using **Plan.html** in Claude chat, [follow the manual steps](./Updates.md).

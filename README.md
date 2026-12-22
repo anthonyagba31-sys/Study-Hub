@@ -1,7 +1,31 @@
 # Study Hub
 **Classmate beta · 1.8.0-beta.1**
 
-[Using Claude? Start here.](./Claude-Start-Here.md)
+## Quick install
+
+**First time using Study Hub?** Open Terminal on your computer and run the command for your app. You need Git, Node.js with npx and Python 3.9 or newer. Use Node.js 24 or newer for dashboard setup. No separate ZIP download is needed.
+
+**Codex**
+
+```sh
+npx skills add anthonyagba31-sys/Study-Hub --global --agent codex
+```
+
+**Claude Code**
+
+```sh
+npx skills add anthonyagba31-sys/Study-Hub --global --agent claude-code
+```
+
+Confirm Study Hub if prompted. You can decline the separate optional `find-skills` offer. Open a private course folder in your app and start a fresh conversation. In Codex, select `$study-hub`. In Claude Code, type `/study-hub`. Then ask
+
+> Help me plan my entire GI block through the final exam. Ask me which calendar, slide source and study tools I use. Show me a draft before connecting my widget.
+
+The command makes the skill available across projects. Each course keeps its own settings and work. Use the same private course folder each time. Keep personal files out of the installed skill folder.
+
+**Already set up?** Keep your existing installation. These commands are for first installs. See [updates](./Updates.md) before changing any existing installation. No dashboard rebuild or widget pairing is needed for this packaging change.
+
+Using the **Claude chat** app? [Upload the Claude ZIP instead](./Claude-Start-Here.md#try-it-in-claude). For a course-only installation, use [the ZIP instructions below](#set-up-your-course).
 
 Already have a plan? Choose **Updates → Check for updates** on your connected dashboard. If the button is missing, [upgrade your current project once](./Updates.md) to add it.
 
@@ -26,7 +50,7 @@ Pick any combination of **Boards & Beyond (B&B), Bootcamp, Sketchy, Pathoma** an
 
 Choose **Colors** on the full plan to preview Forest, Midnight, Plum, Rose, Glacier, Linen, or a custom base and accent. **Apply** saves the choice for this plan in this browser. **Cancel** keeps the previous colors. On iPhone, tap the widget background and open **Settings → Widget colors**. Phone colors stay on the phone. If your controls are missing, [update your existing setup](./Desktop-and-video-setup.md#upgrade-an-existing-setup).
 
-### Get started
+### Explore the sample or download the ZIP
 
 1. On GitHub choose **Code → Download ZIP**. If a classmate sent you a ZIP, start with that.
 2. Extract the whole folder. Double-click **Start-Here.html** in the extracted folder. Keep the files together. GitHub’s file view shows source code.
@@ -34,6 +58,8 @@ Choose **Colors** on the full plan to preview Forest, Midnight, Plum, Rose, Glac
 4. Try **Update-Demo.html** for a simulation of a voluntary update, or **Sample-Quiz.html** for a practice run. No account or installation is needed for these examples.
 
 ### Set up your course
+
+If you used the global command, skip the ZIP installer. Ask Study Hub to open your preferences in your private course project. For a project-only installation, follow the steps below.
 
 You need Codex on a computer, Python 3.9 or newer with time zone support, and your own Blackboard access or lecture files. Setup uses Node 24 or newer. To sync your iPhone with your own private plan, you’ll need Scriptable, [ChatGPT Sites access](https://help.openai.com/en/articles/20001339-creating-and-using-chatgpt-sites) and a private way to transfer a Site credential to your iPhone. Each learner uses a separate private folder. No GitHub repository of your own is required.
 
@@ -83,6 +109,8 @@ The connected plan checks for new releases daily while open. You can switch this
 Send the organizer the beta version, device, step, expected result and actual result. Use the example files if possible. Please leave out screenshots of private information, personal decks and lecture material.
 
 ### For maintainers
+
+Keep a single discoverable `SKILL.md` at the repository root. The launcher reads the matching ZIP from the same download and checks its inventory and edition against `updates.json`. Publish any future version changes to the feed and corresponding bundles together. Test both global installs with disposable home directories and run `python3 -IBS test_study_hub.py` from a clean checkout.
 
 Study-Kit-Source.zip contains the editable modules, installer, tests and fictional fixtures. See its README for the rebuild commands. Use disposable projects for testing. Keep class materials and personal progress in separate folders.
 
