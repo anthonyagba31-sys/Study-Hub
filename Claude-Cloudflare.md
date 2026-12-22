@@ -6,22 +6,20 @@ Already paired? Choose **Updates → Check for updates**. If the button is missi
 
 ## Start in Claude Code
 
-1. Save Study-Hub-Claude.zip, your reviewed plan.json and choices.json in a **new private folder outside Git**. In Settings, choose **Planning & widget → iPhone sync → Cloudflare**. This records your preference only. If you have already used Plan.html, choose **Transfer progress** to save a backup.
+1. Use the [Claude Code plugin](./Claude-Start-Here.md#quick-install-for-claude-code) or your existing installation. Keep your reviewed plan.json and choices.json in your **private course folder outside Git**. In Settings, choose **Planning & widget → iPhone sync → Cloudflare**. This records your preference only. If you have already used Plan.html, choose **Transfer progress** to save a backup.
 2. Open the folder in [Claude Code](https://code.claude.com/docs/en/overview). You need Python 3.9+, Node.js 24+, npm, Wrangler 4, and your own [Cloudflare account](https://dash.cloudflare.com/). Use a personal account where only you have access. Set up your account’s [workers.dev subdomain](https://developers.cloudflare.com/workers/configuration/routing/workers-dev/). Leave existing subdomains unchanged.
 3. Give Claude Code this request.
 
-> Help me install the Claude ZIP in this project and follow modules/planning/references/cloudflare.md. Use my reviewed plan.json and choices.json. Show me the Cloudflare account, expected limits, new resources and data that will leave my computer. Wait for my approval before creating resources and deploying. Never read my key into chat or log it. Leave existing plans, widgets and Anki alone. After setup, give me the dashboard address and walk me through pairing.
+> Use my installed Study Hub tools and follow modules/planning/references/cloudflare.md. Skip installation. Use my reviewed plan.json and choices.json. Show me the Cloudflare account, expected limits, new resources and data that will leave my computer. Wait for my approval before creating resources and deploying. Never read my key into chat or log it. Leave existing plans, widgets and Anki alone. After setup, give me the dashboard address and walk me through pairing.
 
 Use the next section if you want to check what Claude Code does. You can skip to **Pair your iPhone** once it has deployed the plan.
 
 ## Setup commands for Claude Code
 
-Use a fresh folder for each course. Run these examples in a Mac or Linux shell from the private folder. Stop on any error. If already installed, skip extraction and installation. Never overwrite an existing skill, Worker, database or script.
+Run these examples from the private course folder on Mac or Linux. Ask `/study-hub` for the absolute path to `modules/planning` in the current tools. Set `P` to that path. Stop on any error. Never overwrite an existing skill, Worker, database or script.
 
 ```sh
-unzip Study-Hub-Claude.zip
-python3 -IB study-hub/install.py --project .
-P="$PWD/.claude/skills/study-hub/modules/planning"
+P="/absolute/path/to/modules/planning"
 python3 --version
 node --version
 npm --version
@@ -82,7 +80,7 @@ Open the matching `https://NAME.SUBDOMAIN.workers.dev` address. The signed-out v
 - **New lectures** — Keep private backups of plan.json, choices.json and the entire cloud-v1 directory. Back up your D1 data privately before changes. Keep the original plan ID and the IDs of unchanged tasks. Save the revision as new-plan.json. In the private project folder, run the following steps using the latest deployment folder for `--previous` and a new folder for `--out`.
 
 ```sh
-P="$PWD/.claude/skills/study-hub/modules/planning"
+P="/absolute/path/to/modules/planning"  # Confirm the current path with /study-hub first
 python3 -IB "$P/scripts/cloudflare.py" --input new-plan.json --settings choices.json \
   --previous cloud-v1 --out cloud-v2
 (cd cloud-v2/worker && npx wrangler@4 deploy --dry-run)

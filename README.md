@@ -3,29 +3,27 @@
 
 ## Quick install
 
-**First time using Study Hub?** Open Terminal on your computer and run the command for your app. You need Git, Node.js with npx and Python 3.9 or newer. Use Node.js 24 or newer for dashboard setup. No separate ZIP download is needed.
+**Already using Study Hub?** Keep your current setup and private course folder. Skip installation and see [Updates](./Updates.md). Your dashboard and paired phone can stay as they are.
 
-**Codex**
+**Claude Code** · Paste this into Claude Code and review the GitHub source when prompted.
+
+```text
+/plugin install study-hub --marketplace anthonyagba31-sys/Study-Hub
+```
+
+Open your private course folder in a fresh Claude Code session and type `/study-hub`. See the [Claude Code guide](./Claude-Start-Here.md#quick-install-for-claude-code) for the two-step option. For **Claude chat**, [upload the Claude ZIP](./Claude-Start-Here.md#try-it-in-claude).
+
+**Codex** · Run this in Terminal with Git and Node.js installed.
 
 ```sh
 npx skills add anthonyagba31-sys/Study-Hub --global --agent codex
 ```
 
-**Claude Code**
+Confirm Study Hub if prompted. You can decline the separate `find-skills` offer. Start a new Codex conversation in your private course folder and select `$study-hub`. For a course-only Codex installation, use the [ZIP instructions](#set-up-your-course).
 
-```sh
-npx skills add anthonyagba31-sys/Study-Hub --global --agent claude-code
-```
-
-Confirm Study Hub if prompted. You can decline the separate optional `find-skills` offer. Open a private course folder in your app and start a fresh conversation. In Codex, select `$study-hub`. In Claude Code, type `/study-hub`. Then ask
+**Start your block** · Use Python 3.9+ for the course tools and Node.js 24+ for dashboard setup. Keep your work in a private course folder outside the installation. Try asking
 
 > Help me plan my entire GI block through the final exam. Ask me which calendar, slide source and study tools I use. Show me a draft before connecting my widget.
-
-The command makes the skill available across projects. Each course keeps its own settings and work. Use the same private course folder each time. Keep personal files out of the installed skill folder.
-
-**Already set up?** Keep your existing installation. These commands are for first installs. See [updates](./Updates.md) before changing any existing installation. No dashboard rebuild or widget pairing is needed for this packaging change.
-
-Using the **Claude chat** app? [Upload the Claude ZIP instead](./Claude-Start-Here.md#try-it-in-claude). For a course-only installation, use [the ZIP instructions below](#set-up-your-course).
 
 Already have a plan? Choose **Updates → Check for updates** on your connected dashboard. If the button is missing, [upgrade your current project once](./Updates.md) to add it.
 
@@ -59,7 +57,7 @@ Choose **Colors** on the full plan to preview Forest, Midnight, Plum, Rose, Glac
 
 ### Set up your course
 
-If you used the global command, skip the ZIP installer. Ask Study Hub to open your preferences in your private course project. For a project-only installation, follow the steps below.
+If you installed the Codex skill or Claude Code plugin, skip the ZIP installer. Ask Study Hub to open your preferences in your private course project. The remaining steps are for a project-only Codex installation.
 
 You need Codex on a computer, Python 3.9 or newer with time zone support, and your own Blackboard access or lecture files. Setup uses Node 24 or newer. To sync your iPhone with your own private plan, you’ll need Scriptable, [ChatGPT Sites access](https://help.openai.com/en/articles/20001339-creating-and-using-chatgpt-sites) and a private way to transfer a Site credential to your iPhone. Each learner uses a separate private folder. No GitHub repository of your own is required.
 

@@ -5,7 +5,7 @@ description: Plan or update a private medical school study block from calendars,
 
 # Study Hub
 
-Use this global skill in the student's chosen private course folder. The course folder is separate from the installation. For questions about setup, answer from the README or Claude guide. For work on a course, first resolve the edition below.
+Use this Claude Code plugin or Codex skill in the student's chosen private course folder. The course folder is separate from the installation. For setup, use the marketplace in Claude Code, the Terminal command in Codex, or the upload in regular Claude chat. Follow the matching guide in this folder. Never add a second installation to a working course. For work on a course, first resolve the edition below.
 
 ## Open the right edition
 
@@ -18,10 +18,10 @@ Use this global skill in the student's chosen private course folder. The course 
    python3 -IBS "/path/to/installed/study-hub/study_hub.py" --agent codex --project "/path/to/course"
    ```
 
-   In Claude Code, use this command instead.
+   In Claude Code, use the plugin root containing this file. Resolve the full path from this file if the plugin root variable is unavailable.
 
    ```sh
-   python3 -IBS "/path/to/installed/study-hub/study_hub.py" --agent claude-code --project "/path/to/course"
+   python3 -IBS "${CLAUDE_PLUGIN_ROOT}/study_hub.py" --agent claude-code --project "/path/to/course"
    ```
 
    The helper uses an existing matching project installation when available. Otherwise it prepares the matching bundled tools in a private cache. No network or student file changes are needed. If it reports a conflict, stop and explain it. Never delete, replace or combine installations to resolve a conflict automatically.

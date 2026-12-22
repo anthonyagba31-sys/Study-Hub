@@ -2,19 +2,32 @@
 
 ## Quick install for Claude Code
 
-For a new installation, run this in Terminal with Git, Node.js and npx installed. The included tools use Python 3.9 or newer. Use Node.js 24 or newer for dashboard setup.
+**Already have a working course?** Keep using it. Skip installation and see [Updates](./Updates.md). If you use regular Claude chat, go to [Try it in Claude](#try-it-in-claude).
 
-```sh
-npx skills add anthonyagba31-sys/Study-Hub --global --agent claude-code
+For a first installation, open a private course folder in Claude Code. Paste this line into Claude Code and check that the source is `anthonyagba31-sys/Study-Hub` before confirming.
+
+```text
+/plugin install study-hub --marketplace anthonyagba31-sys/Study-Hub
 ```
 
-Confirm Study Hub if prompted. The separate `find-skills` offer is optional. Open your private course folder in a new Claude Code session. Type `/study-hub` and ask to plan your full block. Skip the ZIP installer. For a synced iPhone widget, ask about [Cloudflare](./Claude-Cloudflare.md) after reviewing your plan.
+If your version does not recognize `--marketplace`, use these two commands instead, one at a time. If the marketplace is already registered, use only the second line.
 
-Keep an existing setup as it is. See [Updates](./Updates.md) for revisions. Using regular Claude chat? Follow the [ZIP upload instructions](#try-it-in-claude) below.
+```text
+/plugin marketplace add anthonyagba31-sys/Study-Hub
+/plugin install study-hub@study-hub
+```
+
+Start a new Claude Code session in the same folder. Type `/study-hub` or use the full name `/study-hub:study-hub`. Try this request.
+
+> Help me plan my whole GI block through the final exam. Ask which calendar and lecture sources I want to use. Show me a draft before connecting anything.
+
+The plugin includes the tools. Skip the ZIP installer. Use Python 3.9+ for the course tools and Node.js 24+ for dashboard setup. Save course files in the private folder, outside the plugin. See [Build your own plan](#build-your-own-plan) and [iPhone sync](#optional-iphone-sync) when ready.
+
+## Claude chat downloads
 
 **[Download Study-Hub-Claude.zip](./Study-Hub-Claude.zip)** · [Optional settings form](./Claude-Settings.html) · [ChatGPT instructions](./README.md)
 
-Already have a connected plan? Choose **Updates → Check for updates** to see release notes, download the Claude ZIP and copy the upgrade request into your existing Claude Code project. Daily checks run while the dashboard is open. Turn them off in **Updates** in this browser. Checking leaves your plan, tools and phone untouched. If you’re missing **Updates** or using **Plan.html** in Claude chat, [follow the manual steps](./Updates.md).
+Already have a connected plan? Choose **Updates → Check for updates** to see release notes. Follow [the instructions for your installation](./Updates.md) before changing anything. Daily checks run while the dashboard is open. Turn them off in **Updates** in this browser. Checking leaves your plan, tools and phone untouched. If you’re missing **Updates** or using **Plan.html** in Claude chat, [follow the manual steps](./Updates.md).
 
 Choose **Colors** on the full plan to preview Forest, Midnight, Plum, Rose, Glacier, Linen, or a custom base and accent. **Apply** saves the choice for this plan in this browser. **Cancel** keeps the previous colors. Set iPhone colors separately in Scriptable.
 
@@ -65,21 +78,15 @@ For a revision, give Claude your latest plan and settings in your private projec
 
 > Add the full detailed views to my current block using my reviewed materials. Keep the same plan ID, unchanged task IDs, saved checks and custom tasks. Show me changes and gaps before replacing anything. If I already sync my widget, keep the existing connection and pairing. For Cloudflare, update the same Worker and database only after I confirm. Verify my saved progress afterward.
 
-## Optional Claude Code setup and iPhone sync
+## Optional iPhone sync
 
-For a local project, extract **Study-Hub-Claude.zip** outside a new, private course folder. From the extracted `study-hub` directory, run the installer with Python 3.9 or later. Substitute the path to that course folder.
-
-```sh
-python3 -I install.py --project "/path/to/my-new-course"
-```
-
-Open the course folder in [Claude Code](https://code.claude.com/docs/en/skills) and type `/study-hub`. This first-install command adds only `.claude/skills/study-hub` and refuses to replace an existing copy. Use the [upgrade instructions](./Updates.md) for an existing project.
+Open the same private course in Claude Code. If your plan is already paired, keep that connection and skip setup. For a new plan, ask Study Hub to show the hosting choices before connecting anything.
 
 Choose **Planning & widget → iPhone sync** in [Claude Settings](./Claude-Settings.html) before exporting choices.json.
 
 - **Browser plan only** is the default. Use Plan.html on one browser without hosting.
 - **Cloudflare** keeps your v4.30-based widget connected with your computer off. Use your own Cloudflare account and Claude Code for the one-time setup. Follow the [Cloudflare instructions](./Claude-Cloudflare.md), then the [iPhone guide](./Scriptable-Setup-Claude.pdf). Each student gets a separate dashboard, database and pairing code. Review the data and account limits before deployment.
-- **My computer** uses a server you keep awake and reachable through your own private HTTPS address. See modules/planning/GUIDE.md in the ZIP.
+- **My computer** uses a server you keep awake and reachable through your own private HTTPS address. Ask Study Hub to open `modules/planning/GUIDE.md` in your installed tools.
 
 Use the hosted dashboard for synced checks. Each option starts with its own progress. Back up existing checks first. Keep your owner key, codes, generated files and plan private. Share only the original download.
 

@@ -180,6 +180,29 @@ def test(release, scratch):
         resolve(host,new_course(host+' changed cache'))
     print('PASS changed tool caches fail closed without writes')
 
+def check_marketplace():
+    """The marketplace must expose only the existing skill and its bundled release."""
+    catalog = json.loads((BASE/'.claude-plugin/marketplace.json').read_text())
+    assert catalog['name'] == 'study-hub'
+    plugin, = catalog['plugins']
+    assert plugin['name'] == 'study-hub' and plugin['source'] == './'
+    assert plugin['skills'] == ['./'] and plugin['strict'] is False
+    assert not (set(plugin) - {'name','source','skills','strict','version','author','description'})
+    assert 'name: study-hub' in (BASE/'SKILL.md').read_text().split('---', 2)[1].splitlines()
+    with ZipFile(BASE/'Study-Hub-Claude.zip') as kit:
+        assert plugin['version'] == json.loads(kit.read('study-hub/bundle.json'))['version']
+    readme = (BASE/'README.md').read_text()
+    guide = (BASE/'Claude-Start-Here.md').read_text()
+    repo = 'anthonyagba31-sys/Study-Hub'
+    for text in (readme, guide):
+        assert f'/plugin install study-hub --marketplace {repo}' in text
+        assert '--agent claude-code' not in text
+    assert f'npx skills add {repo} --global --agent codex' in readme
+    assert f'/plugin marketplace add {repo}' in guide
+    assert '/plugin install study-hub@study-hub' in guide
+    print('PASS one Claude Code plugin, matching release, separate Codex and Claude setup')
+
 if __name__=='__main__':
+    check_marketplace()
     with tempfile.TemporaryDirectory(prefix='study-hub-tests-') as d:
         test(BASE,Path(d).resolve())
