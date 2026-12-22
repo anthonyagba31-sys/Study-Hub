@@ -84,7 +84,7 @@ For a revision, give Claude your latest plan and settings in your private projec
 
 Open the same private course in Claude Code. If your plan is already paired, keep that connection and skip setup. For a new plan, ask Study Hub to show the hosting choices before connecting anything.
 
-In the included settings form or [Claude Settings](./Claude-Settings.html), choose **Planning & widget → iPhone sync** before exporting choices.json. For Cloudflare, enter the owner key only on your verified dashboard. Scriptable takes the pairing code alone.
+In the included settings form or [Claude Settings](./Claude-Settings.html), choose **Planning & widget → iPhone sync** before exporting choices.json. For Cloudflare, enter the owner key only on your verified dashboard. Scriptable takes the pairing code alone. After pairing, there is no time limit. Disconnect a lost phone from your dashboard or pair a replacement. [Update an older connected dashboard](./Updates.md#keep-your-phone-paired) to keep an active pairing.
 
 - **Browser plan only** is the default. Use Plan.html on one browser without hosting.
 - **Cloudflare** keeps your v4.30-based widget connected with your computer off. Use your own Cloudflare account and Claude Code for the one-time setup. Follow the [Cloudflare instructions](./Claude-Cloudflare.md), then the [iPhone guide](./Scriptable-Setup-Claude.pdf). Each student gets a separate dashboard, database and pairing code. Review the data and account limits before deployment.

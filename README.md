@@ -1,5 +1,5 @@
 # Study Hub
-**Classmate beta · 1.8.0-beta.1**
+**Classmate beta · 1.8.0-beta.2**
 
 ## Quick install
 
@@ -12,7 +12,7 @@
 
 **Want to try it first?** Open the [interactive walkthrough](./Study-Hub-Walkthrough.html), choose **Download raw file** and open the saved HTML in your browser. Practice with sample data, including a simulated two-way sync. No sign-in required.
 
-**Already using Study Hub?** Keep your current folder, plan and paired phone. Skip installation and go to [Updates](./Updates.md).
+**Already using Study Hub?** Keep your current folder, plan and paired phone. [Update the existing dashboard](./Updates.md#keep-your-phone-paired) to remove the old pairing deadline.
 
 #### Claude Code
 
@@ -113,7 +113,7 @@ For **Codex**, follow the [iPhone guide](./Scriptable-Setup-ChatGPT.pdf) or the 
 2. Choose **iPhone widget → Download widget**. Save **Study_Hub.js** in iCloud Drive → Scriptable under a new name. Run it on your iPhone. Confirm it shows your private Site address.
 3. Choose **Create pairing code** on your Site. Paste the code into the first field in Scriptable within ten minutes. Ask Codex for a private handoff of this Site’s service token to the second field. This is a sensitive credential for the whole Site. Never put it in chat, a script, a screenshot or this repository. Use only your own trusted devices. If a private transfer is unavailable, stop at the browser plan.
 4. Add a large Scriptable Home Screen widget. Choose **Edit Widget** and select your script. Tap its background to see the dashboard. Try **By resource** or **Daily list** and set your colors.
-5. Check a task on the phone. Undo it in your open Site and refresh the widget. Test a custom task too. The phone syncs on actions and refreshes. Pairing replaces a previous phone and lasts 90 days. **Disconnect widget** revokes progress access. For a lost device, also rotate that Site’s credential.
+5. Check a task on the phone. Undo it in your open Site and refresh the widget. Test a custom task too. The phone syncs on actions and refreshes. A successfully paired phone stays connected without a time limit, even when idle. Pairing a new phone replaces the previous one. **Disconnect widget** revokes progress access. For a lost device, also rotate that Site’s credential.
 
 Your local preview remains separate. If your account lacks Sites, the Planning guide offers a separate self-hosted option. Only that option needs a running server on your own computer. Daily checks for new lecture files require separate setup.
 

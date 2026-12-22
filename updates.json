@@ -3,20 +3,20 @@
   "product": "study-hub",
   "editions": {
     "chatgpt": {
-      "version": "1.8.0-beta.1",
+      "version": "1.8.0-beta.2",
       "notes": [
-        "Check for updates in your connected plan or let it check once a day.",
-        "Preview a Codex tool upgrade and back up your existing tools before installing.",
-        "Keep using the same plan and paired iPhone widget."
+        "Keep your phone paired without a time limit, even during long breaks.",
+        "Update your existing dashboard and open it or sync once while still paired. Keep your current script and database.",
+        "Disconnect a lost phone from the dashboard. Pairing a replacement also disconnects the old phone."
       ],
       "widgetUpdate": false
     },
     "claude": {
-      "version": "1.8.0-beta.1-claude.1",
+      "version": "1.8.0-beta.2-claude.1",
       "notes": [
-        "Check for updates from your Cloudflare or computer-hosted plan.",
-        "Preview a Claude Code upgrade and back up your existing tools before installing.",
-        "Keep using the same plan and paired iPhone widget."
+        "Keep your phone paired without a time limit, even during long breaks.",
+        "Update your existing dashboard and open it or sync once while still paired. Keep your current script and database.",
+        "Disconnect a lost phone from the dashboard. Pairing a replacement also disconnects the old phone."
       ],
       "widgetUpdate": false
     }
