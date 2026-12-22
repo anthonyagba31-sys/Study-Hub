@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Settings · Study Hub · Claude</title>
+<style>
+:root{--forest:#123d32;--muted:#526b61;--rule:#dce4da;--paper:#fffef9;--mint:#a9efce}
+*{box-sizing:border-box}body{background:#f5f4ea;color:var(--forest);margin:0;font:15px/1.48 system-ui,-apple-system,sans-serif;overflow-wrap:anywhere}
+main{max-width:1060px;margin:auto;padding:36px 20px;display:grid;grid-template-columns:310px 1fr;gap:28px;align-items:start}
+aside{position:sticky;top:22px;border-radius:25px;background:linear-gradient(158deg,#154e3e,#0d3129);color:var(--paper);padding:26px;overflow:hidden;isolation:isolate}
+aside:before{content:"";position:absolute;z-index:-1;background:repeating-radial-gradient(ellipse at center,transparent 0 12px,#9cedbc36 13px,transparent 14px);width:360px;height:480px;top:-294px;right:-175px;transform:rotate(35deg)}
+.brand,.head,.line,.flow,.foot{display:flex;gap:12px;align-items:center}.head{justify-content:space-between}.brand{font-weight:700;font-size:17px;letter-spacing:-.6px;color:var(--mint)}
+svg{display:block;flex:none;width:25px;height:25px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}
+h1{font:500 44px/1.03 Georgia,serif;letter-spacing:-1.3px;margin:38px 0 14px}p{color:var(--muted);margin:10px 0 0;font-size:14px}aside p{color:#c6ded3}.summary{margin:22px 0;border-block:1px solid #bdd6bc47;padding:15px 0}.summary strong{font-size:18px}.summary p{margin:5px 0 0;color:var(--mint)}
+button,input,select,textarea{font:inherit;color:inherit;min-height:43px;border:1px solid #baccc0;border-radius:11px;background:white;padding:9px 12px;width:100%;min-width:0}
+button{cursor:pointer;font-weight:650;background:transparent;border-color:#78a897;color:var(--paper);transition:.15s}button.save{background:var(--mint);border-color:var(--mint);color:var(--forest);margin-bottom:10px}button:hover{box-shadow:inset 0 0 0 2px #51b885}
+input:focus-visible,select:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid #e39137;outline-offset:2px}
+section{border-radius:20px;background:var(--paper);padding:20px 23px;border:1px solid var(--rule);margin-bottom:14px}
+h2{margin:0;font-size:19px;line-height:1.2;letter-spacing:-.6px}.kicker{font-size:11px;font-weight:800;color:#49685c;letter-spacing:1.5px;text-transform:uppercase;margin:20px 0 10px 4px}.badge{border-radius:12px;padding:9px;background:#dcf3e6;display:flex;align-items:center;justify-content:center}.badge svg{height:21px;width:21px}section[data-key=practice] .badge{background:#ffe8bd}section[data-key=flashcards] .badge{background:#eae3f4}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}.grid.triple{grid-template-columns:repeat(3,minmax(0,1fr))}
+label,legend{font-size:13px;font-weight:650;display:block;min-width:0}input,select{margin-top:5px;font-size:16px;font-weight:450}select{padding-right:3px}
+.toggle{display:flex;align-items:center;gap:7px;font-size:13px;cursor:pointer}
+.toggle input{appearance:none;min-height:0;width:44px;height:26px;margin:0;border-radius:50px;background:#d9e3dc;border:none;position:relative;padding:0;cursor:pointer;flex:none}
+.toggle input:before{content:"";height:20px;width:20px;border-radius:50%;background:white;position:absolute;left:3px;top:3px;box-shadow:0 1px 3px #102a2230;transition:.15s}.toggle input:checked{background:#217351}.toggle input:checked:before{left:21px}
+.flow{gap:4px;flex-wrap:wrap;list-style:none;margin:13px 0 0;padding:0;color:#38564a;font-size:13px}.flow li{display:flex;align-items:center;gap:4px}.flow li+li:before{content:"→";color:#63977c}
+fieldset{border:0;margin:12px 0 0;padding:0;min-width:0}legend{padding:0 0 7px}.segments{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.segments label{position:relative;cursor:pointer}.segments input{position:absolute;opacity:0;width:100%;margin:0;cursor:pointer}.segments span{display:block;text-align:center;padding:10px 2px;border:1px solid var(--rule);background:white;border-radius:10px}.segments input:checked+span{background:#d9f4e4;border-color:#248254}.segments input:focus-visible+span{outline:3px solid #c28120}
+.foot{justify-content:space-between;margin-top:16px}.foot .save{background:var(--forest);color:white;width:auto;min-width:154px;margin:0}.foot p{font-size:13px;margin:0}#feedback{font-size:14px;color:#ffdfa5;margin-top:12px}#feedback:empty{display:none}
+#cardPrefs{margin-top:16px}#cardPrefs p{font-size:13px;margin-top:6px}
+#tagFilters{margin:12px 0;padding:13px 14px;border-radius:13px;background:#edf5ee}
+textarea{font-size:16px;font-weight:450;margin-top:6px;resize:vertical;display:block}
+.tagRow{display:flex;align-items:center;gap:9px;cursor:pointer;min-height:36px;padding:4px 0}
+.tagRow input{accent-color:#217351;margin:0;width:19px;height:19px;min-height:0;flex:none}
+#tagChoices:not(:empty){margin-top:6px;border-bottom:1px solid #c8dccd}
+#tagShortcuts{font-size:13px;background:#fffef9;padding:10px 12px;margin-bottom:12px;border-radius:11px;border:1px solid #c8dccd}
+#tagShortcuts summary{font-weight:650;cursor:pointer}
+#tagShortcuts summary:focus-visible{outline:3px solid #e39137;outline-offset:3px}
+#cardPrefs #paceSummary{font-weight:650;color:var(--forest);border-top:1px solid var(--rule);padding-top:10px;margin-top:13px}
+#blockRequest summary{color:#1d684b;font-weight:600;cursor:pointer;margin-top:12px}
+#copyRequest{background:#e0f2e6;border-color:#afcfbf;color:var(--forest);margin-top:12px}
+#copyStatus:empty{display:none}
+[hidden]{display:none!important}
+@media(max-width:850px){main{grid-template-columns:1fr;gap:16px;max-width:700px;padding-top:18px}aside{position:relative;top:auto;padding:20px 23px}h1{margin:15px 0 6px;font-size:35px}.summary{margin:12px 0;padding:10px 0}.summary strong{font-size:16px}.side-actions{display:flex;gap:10px}.side-actions button.save{margin:0}}
+@media(max-width:550px){main{padding:12px}.grid,.grid.triple{grid-template-columns:1fr;gap:11px}.foot{flex-wrap:wrap}.foot .save{width:100%}section,aside{padding:16px}.side-actions{display:grid;grid-template-columns:1fr 1fr}.side-actions button{padding:8px 5px;font-size:14px}.line{gap:9px}.segments{grid-template-columns:1fr 1fr}.toggle{font-size:12px}.toggle span{display:none}h2{font-size:18px}}
+</style>
+</head>
+<body>
+<main>
+<aside>
+<div class="brand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h8l2 2 2-2h8v14h-8l-2 2-2-2H2ZM12 7v14"/></svg>Study Hub · Claude</div>
+<h1>Your Claude study setup</h1>
+<p>Choose your pace and tools for this course. Return here to make changes.</p>
+<div class="summary"><strong id="title"></strong><p id="summary"></p></div>
+<div class="side-actions"><button class="save" form="settings" type="submit">Export settings ↓</button><button id="load" type="button">Import settings</button></div>
+<input type="file" id="file" accept=".json,application/json" hidden>
+<p>Import an existing profile to keep its choices. Attach the exported file in your private Claude chat or project.</p>
+<div id="feedback" role="status"></div>
+</aside>
+<form id="settings">
+<section>
+<h2>Course details</h2>
+<div class="grid">
+<label>Course or block<input id="course" maxlength="100" required></label>
+<label>Time zone<input id="timezone" list="zones" required autocomplete="off"><datalist id="zones"></datalist></label>
+<label>Minutes per day<input id="minutes" type="number" min="1" max="1440" required></label>
+<label>Exam focus<select id="exam"><option value="both">Both</option><option>NBME</option><option value="in-house">In-house</option></select></label>
+</div>
+</section>
+<section id="sources" hidden>
+<h2 id="sourceTitle">Plan the entire block</h2>
+<p id="dates"><strong>Google Calendar</strong> · Tell Claude which calendar and term to read for classes, labs and exams. If you can’t connect it, provide your schedule.</p>
+<label style="margin-top:14px">Course materials<select id="resourceSource"><option value="files">Local files · upload lecture slides</option><option value="blackboard">Blackboard</option></select></label>
+<p id="slideHelp" aria-live="polite"></p>
+<div id="blockRequest">
+<p>Export settings, attach <strong>choices.json</strong> in a private Claude chat or project, then paste this request.</p>
+<details><summary>Preview the full block request</summary><p id="requestText"></p></details>
+<button type="button" id="copyRequest">Copy full block request</button>
+<p role="status" id="copyStatus"></p>
+</div>
+</section>
+<div class="kicker">Tools in this package</div>
+<div id="tools"></div>
+<div class="foot"><p>Offline only. No accounts connected or changes applied.</p><button class="save" type="submit">Export settings ↓</button></div>
+</form>
+</main>
+<template id="planning">
+<div class="grid">
+<label>Dashboard style<select id="layout"><option value="resources">By resource</option><option value="daily">Daily list</option></select></label>
+<label>Widget palette<select id="theme"><option value="forest">Forest</option><option value="plum">Plum</option><option value="ocean">Ocean</option></select></label>
+</div>
+</template>
+<template id="videos">
+<div class="grid triple">
+<label>Video library<select id="provider"><option value="none">Skip videos</option><option value="bnb">Boards &amp; Beyond</option><option value="bootcamp">Bootcamp</option><option value="other">Other library</option></select></label>
+<label>Assignment<select id="videos"><option value="clips">Clips</option><option value="full">Full videos</option></select></label>
+<label>Playback speed (×)<input id="speed" type="number" min="0.5" max="3" step="any" required></label>
+</div>
+<ol class="flow" aria-label="Live video review"><li>Read slides</li><li>Check access</li><li>Verify mute for each lesson</li><li>Watch quietly</li><li>Pause and read transcript</li><li>Assign</li></ol>
+</template>
+<template id="flashcards">
+<fieldset><legend>Choose your card sources</legend><div class="segments">
+<label><input type="radio" name="cards" value="off"><span>Skip cards</span></label>
+<label><input type="radio" name="cards" value="anking"><span>AnKing</span></label>
+<label><input type="radio" name="cards" value="in-house"><span>In-house</span></label>
+<label><input type="radio" name="cards" value="both"><span>Both</span></label>
+</div></fieldset>
+<div id="cardPrefs">
+<label>Which new cards should qualify?<select id="yieldMode"><option value="all">All yield levels, including untagged</option><option value="only">Only selected yield tags</option></select></label>
+<div id="tagFilters" hidden>
+<details id="tagShortcuts">
+<summary>Show AnKing Step 1 v12 tags</summary>
+<p>Check a shortcut to add the full tag below. A card qualifies only when the exact tag is found in your deck. Temporary high yield is a separate choice.</p>
+<div id="v12Choices" role="group" aria-label="AnKing Step 1 v12 yield tags"></div>
+</details>
+<label>Yield tags from your deck<textarea id="yieldTags" rows="3" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="Paste one exact tag per line" aria-describedby="tagHint"></textarea></label>
+<p id="tagHint">Paste the full tag names, then check the ones you want. Any checked tag qualifies. Capitalization and the full path must match. If none match, the filter stays in place.</p>
+<div id="tagChoices" role="group" aria-label="Selected yield tags"></div>
+<label class="tagRow"><input type="checkbox" id="includeUntagged">Include cards confirmed to have no yield tag</label>
+</div>
+<div class="grid">
+<label>Daily limit for new cards<input type="number" id="newCards" min="0" max="9999" placeholder="Unlimited"></label>
+<label>Order of eligible cards<select id="yield"><option value="balanced">Balanced</option><option value="all">Lecture order</option><option value="high">High yield first</option></select></label>
+</div>
+<p>Leave blank for unlimited new cards or enter 0 for reviews only. One limit covers all lectures and chosen sources each day. Existing reviews are separate.</p>
+<p>“High yield first” changes the order. Use “Only selected yield tags” to exclude other tags. You’ll still see gaps in lecture coverage.</p>
+<p id="paceSummary" aria-live="polite"></p>
+</div>
+</template>
+<template id="practice">
+<p>Build source-based quizzes, timed exams and one-question drills. Review missed topics at your own pace.</p>
+</template>
+<template id="resources">
+<div class="grid">
+
+<label>Notability<select id="notability"><option value="false">Skip</option><option value="true">Preview filing list</option></select></label>
+</div>
+<p>Review additions and replacements before filing. Keep annotated originals.</p>
+</template>
+<script>
+const SCOPE=["planning", "videos", "flashcards", "practice", "resources"];
+const $=id=>document.getElementById(id);
+const spec={
+ planning:['Planning & widget','M3 5h18v16H3ZM7 3v4M17 3v4M3 10h18M7 14h3M14 14h3M7 17h3',['layout','theme','resourceSource']],
+ videos:['Video review','M3 5h18v14H3ZM10 9l5 3-5 3Z',['provider','videos','speed']],
+ flashcards:['Flashcards','M6 8h15v12H6ZM3 16V4h14M10 12h7M10 16h4',['cards','newCards','yield','yieldMode','yieldTags','includeUntagged']],
+ practice:['Practice','M5 3h14v18H5ZM9 8h6M9 12h6M9 16h2',[]],
+ resources:['Resources','M2 6h8l2 2h10v12H2ZM2 11h20',['resourceSource','notability']]
+};
+const filters={yieldMode:'all',yieldTags:[],includeUntagged:false};
+const defaults={course:'My block',timezone:'America/Chicago',minutes:60,exam:'both',layout:'resources',theme:'forest',provider:'none',videos:'clips',speed:1,cards:'off',newCards:null,yield:'balanced',...filters,resourceSource:'files',notability:false,modules:SCOPE};
+const fields=[...new Set(['course','timezone','minutes','exam',...SCOPE.flatMap(k=>spec[k][2])])];
+for(const k of SCOPE){
+ const [name,path]=spec[k],section=document.createElement('section');
+ section.dataset.key=k;
+ section.innerHTML='<div class="head"><div class="line"><span class="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+path+'"/></svg></span><h2>'+name+'</h2></div><label class="toggle"><span>Include</span><input type="checkbox" id="on-'+k+'" aria-label="Include '+name+'"></label></div><div id="area-'+k+'"></div>';
+ section.lastElementChild.append($(k).content.cloneNode(true));$('tools').append(section);
+}
+for(const t of document.querySelectorAll('template'))t.remove();
+for(const name of (Intl.supportedValuesOf?Intl.supportedValuesOf('timeZone'):['America/Chicago','America/New_York','America/Los_Angeles','UTC']))$('zones').append(new Option(name,name));
+function renderTags(preserve){
+ const unchecked=new Set(preserve?[...$('tagChoices').querySelectorAll('input:not(:checked)')].map(o=>o.value):[]);
+ const names=new Set($('yieldTags').value.split(/\r?\n/).map(t=>t.trim()).filter(Boolean));
+ $('tagChoices').replaceChildren();
+ for(const name of names){
+  const label=document.createElement('label'),box=document.createElement('input');
+  label.className='tagRow';box.type='checkbox';box.value=name;box.checked=!unchecked.has(name);
+  label.append(box,document.createTextNode(name));$('tagChoices').append(label);
+ }
+}
+if(SCOPE.includes('flashcards')){
+ $('yieldTags').addEventListener('input',()=>renderTags(true));
+ const prefix='#AK_Step1_v12::#Low/HighYield::';
+ for(const leaf of ['1-HighYield','2-RelativelyHighYield','3-HighYield-temporary','4-LowerYield','5-LowYield']){
+  const label=document.createElement('label'),box=document.createElement('input');
+  label.className='tagRow';box.type='checkbox';box.value=prefix+leaf;
+  label.append(box,document.createTextNode(leaf));$('v12Choices').append(label);
+  box.addEventListener('input',()=>{
+   const existing=[...$('tagChoices').querySelectorAll('input')].find(o=>o.value===box.value);
+   if(existing)existing.checked=box.checked;
+   else if(box.checked){
+    const area=$('yieldTags');
+    area.value+=(area.value&&!area.value.endsWith('\n')?'\n':'')+box.value;
+    renderTags(true);
+   }
+  });
+ }
+}
+function getValue(f){
+ if(f==='cards')return document.querySelector('[name=cards]:checked').value;
+ if(f==='yieldTags')return [...$('tagChoices').querySelectorAll('input:checked')].map(o=>o.value);
+ if(f==='includeUntagged')return $(f).checked;
+ const v=$(f).value;
+ if(f==='newCards'&&!v)return null;
+ if(f==='notability')return v==='true';
+ return $(f).type==='number'?Number(v):v;
+}
+const selected=()=>SCOPE.filter(k=>$('on-'+k).checked);
+function showSources(use){
+ const plan=use.includes('planning'), materials=use.includes('resources');
+ $('sources').hidden=!plan&&!materials;
+ $('sourceTitle').textContent=plan?'Plan the entire block':'Lecture slides';
+ $('dates').hidden=$('blockRequest').hidden=!plan;
+ $('copyStatus').textContent='';
+ const blackboard=getValue('resourceSource')==='blackboard';
+ $('slideHelp').textContent=blackboard
+   ?'Tell Claude your Blackboard course and lecture folder. If Claude cannot access that folder, upload your slides instead.'
+   :'Upload your lecture slides in Claude or give it a private folder to read.';
+ const raw=$('course').value.trim();
+ const course=!raw||raw==='My block'?'block':(/\bblock$/i.test(raw)?raw:raw+' block');
+ const source=blackboard?'Read slides only from the Blackboard course and lecture folders I identify.':'Use only my uploaded lecture slides or the private folder I identify. Do not access Blackboard.';
+ $('requestText').textContent='Use Study Hub to plan my entire '+course+' from the first class through the final exam using choices.json. Read only relevant classes, labs and exams from my selected Google Calendar with my permission, or use the schedule I supply. '+source+' Ask for missing details. Show each week and its daily tasks, cite slides, and flag missing materials and days over budget. Return Plan.html, the editable plan and my settings for private review. Leave accounts, Anki, existing plans and widgets unchanged.';
+}
+$('copyRequest').onclick=async()=>{
+ const message=$('requestText');
+ try{
+  await navigator.clipboard.writeText(message.textContent);
+  $('copyStatus').textContent='Copied. Paste with your exported choices.json in Claude.';
+ }catch{
+  message.closest('details').open=true;
+  const r=document.createRange();r.selectNodeContents(message);
+  const selection=getSelection();selection.removeAllRanges();selection.addRange(r);
+  $('copyStatus').textContent='Request selected. Copy and paste it into Claude.';
+ }
+};
+function refresh(){
+ const use=selected();
+ showSources(use);
+ const active=use.filter(k=>(k!=='videos'||getValue('provider')!=='none')&&(k!=='flashcards'||getValue('cards')!=='off'));
+ for(const k of SCOPE){
+ const area=$('area-'+k);area.hidden=!use.includes(k);
+ for(const el of area.querySelectorAll('input,select,textarea'))el.disabled=area.hidden;
+ }
+ if(SCOPE.includes('videos')){
+ const hidden=!active.includes('videos');
+ $('area-videos').querySelector('.flow').hidden=hidden;
+ $('videos').disabled=hidden;$('speed').disabled=hidden;
+ }
+ if(SCOPE.includes('flashcards')){
+ const hidden=!active.includes('flashcards'),strict=getValue('yieldMode')==='only';
+ $('cardPrefs').hidden=hidden;$('tagFilters').hidden=!strict;
+ for(const el of $('cardPrefs').querySelectorAll('input,select,textarea'))el.disabled=hidden||(!strict&&$('tagFilters').contains(el));
+ const tags=getValue('yieldTags'),count=tags.length,untagged=getValue('includeUntagged'),limit=getValue('newCards');
+ $('tagShortcuts').hidden=getValue('cards')==='in-house';
+ for(const box of $('v12Choices').querySelectorAll('input'))box.checked=tags.includes(box.value);
+ const summary=!strict?'All yield levels':count?count+' selected tag'+(count===1?'':'s')+(untagged?' + untagged':''):untagged?'Untagged only':'Choose a tag or include untagged cards';
+ const cap=limit===null?'Unlimited new cards':limit===0?'Reviews only':limit+' new per day';
+ $('paceSummary').textContent=summary+' · '+cap+' · Preview only';
+ }
+ $('title').textContent=$('course').value.trim()||'Your course';
+ $('summary').textContent=($('minutes').value||'—')+' min/day · '+active.length+' of '+SCOPE.length+' active';
+ $('feedback').textContent='';
+}
+function validate(d){
+ if(!d||typeof d!=='object'||Object.keys(d).some(k=>!Object.hasOwn(defaults,k)))throw Error('Choose a Study Hub · Claude settings file.');
+ if(!Array.isArray(d.modules)||d.modules.some(k=>typeof k!=='string'||!Object.hasOwn(spec,k))||new Set(d.modules).size!==d.modules.length)throw Error('Check the included tools.');
+ if(('yieldTags' in d||'includeUntagged' in d)&&!('yieldMode' in d))throw Error('Choose a yield filter mode.');
+ if('yieldMode' in d&&!['all','only'].includes(d.yieldMode))throw Error('Choose all levels or only selected tags.');
+ if('yield' in d&&!['balanced','all','high'].includes(d.yield))throw Error('Check the card order.');
+ if('includeUntagged' in d&&typeof d.includeUntagged!=='boolean')throw Error('Check the untagged card choice.');
+ if('yieldTags' in d&&(!Array.isArray(d.yieldTags)||d.yieldTags.some(t=>typeof t!=='string'||!t.trim()||/[\p{C}\p{Zl}\p{Zp}]/u.test(t.trim()))||new Set(d.yieldTags.map(t=>t.trim())).size!==d.yieldTags.length))throw Error('Use a list of unique yield tags.');
+ if(d.yieldMode==='only'&&!d.yieldTags?.length&&!d.includeUntagged)throw Error('Choose at least one yield tag or include confirmed untagged cards.');
+ for(const [k,v] of Object.entries(d)){
+ if(k==='modules')continue;
+ if(k==='course'&&(typeof v!=='string'||!v.trim()||[...v].length>100||/[\p{C}\p{Zl}\p{Zp}]/u.test(v)))throw Error('Enter a short course name.');
+ if(k==='timezone'){try{if(typeof v!=='string'||!/^[a-zA-Z_+\d/-]+$/.test(v))throw 1;new Intl.DateTimeFormat('en',{timeZone:v})}catch{throw Error('Check the time zone, such as America/Chicago.')}}
+ if(k==='newCards'&&v!==null&&(!Number.isInteger(v)||v<0||v>9999))throw Error('Check the daily card limit.');
+ if(k==='minutes'&&(!Number.isInteger(v)||v<1||v>1440))throw Error('Choose 1–1440 minutes.');
+ if(k==='speed'&&(!Number.isFinite(v)||v<.5||v>3))throw Error('Choose playback speed 0.5–3.');
+ if(k==='notability'&&typeof v!=='boolean')throw Error('Check the Notability choice.');
+ if(k==='cards'&&!['off','anking','in-house','both'].includes(v))throw Error('Check the card source.');
+ if(fields.includes(k)&&$(k)?.tagName==='SELECT'&&![...$(k).options].some(o=>o.value===String(v)))throw Error('Check '+k+'.');
+ }
+}
+function apply(d){
+ validate(d);
+ d={...filters,...d};
+ for(const k of SCOPE)$('on-'+k).checked=d.modules.includes(k);
+ for(const f of fields){
+ if(!Object.hasOwn(d,f))continue;
+ if(f==='cards')document.querySelector('[name=cards][value="'+d.cards+'"]').checked=true;
+ else if(f==='yieldTags'){$(f).value=d[f].map(t=>t.trim()).join('\n');renderTags(false)}
+ else if(f==='includeUntagged')$(f).checked=d[f];
+ else $(f).value=d[f]??'';
+ }
+ refresh();
+}
+$('settings').addEventListener('input',refresh);
+function notify(text){$('feedback').textContent=text;$('feedback').scrollIntoView({block:'nearest'})}
+$('load').onclick=()=>$('file').click();
+$('file').onchange=async()=>{
+ const file=$('file').files[0];if(!file)return;
+ try{if(file.size>65536)throw Error('Use a small settings file.');const d=JSON.parse(await file.text());apply(d);notify('Imported. Review your choices before exporting.')}
+ catch(err){notify(err instanceof SyntaxError?'Use a JSON settings file.':err.message)}
+ $('file').value='';
+};
+$('settings').onsubmit=ev=>{
+ ev.preventDefault();
+ try{
+ const d=Object.fromEntries(fields.map(f=>[f,getValue(f)]));d.modules=selected();
+ if(d.yieldMode==='only'&&!d.yieldTags.length&&!d.includeUntagged&&(d.cards==='off'||!d.modules.includes('flashcards'))){
+  for(const key in filters)delete d[key];
+ }
+ validate(d);
+ const url=URL.createObjectURL(new Blob([JSON.stringify(d,null,2)],{type:'application/json'}));
+ const a=document.createElement('a');a.href=url;a.download='choices.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),3000);
+ notify(d.modules.includes('planning')?'Attach choices.json in Claude and use Copy full block request.':'Give choices.json to Claude to apply these settings to your project.')
+ }catch(err){notify(err.message)}
+};
+apply(defaults);
+</script>
+</body>
+</html>

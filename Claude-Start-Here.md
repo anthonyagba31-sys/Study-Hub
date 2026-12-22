@@ -1,0 +1,40 @@
+# Study Hub for Claude
+
+**[Download Study-Hub-Claude.zip](./Study-Hub-Claude.zip)** · [Optional settings form](./Claude-Settings.html) · [ChatGPT instructions](./README.md)
+
+Use your own schedule and slides to plan an entire block. To try it before setup, download [Claude-Sample-Plan.html](./Claude-Sample-Plan.html) with **Download raw file** and open it locally. You can skip Anki, videos, and the iPhone widget.
+
+## Try it in Claude
+
+1. Open **Study-Hub-Claude.zip** above and choose **Download raw file** on GitHub. Keep this ZIP intact. If you downloaded the entire repository, unzip that outer file first and find the Claude ZIP inside.
+2. Enable **Create and edit files** (also called **Code execution and file creation**) in Claude. Open [Plugins](https://claude.ai/plugins) → **Add** → **Upload plugin** and select the Claude ZIP. If your sidebar shows **Customize**, use **Skills** → **+** → **Create skill** → **Upload a skill**. Check that Study Hub is enabled. See [Anthropic’s setup guide](https://support.claude.com/en/articles/12512180-use-skills-in-claude) if your organization manages these settings.
+3. In a new conversation, send this request.
+
+> Use Study Hub to run the included fictional demo with demo.py. Give me Plan.html, plan.json and choices.json as downloads. Use only the sample files and leave all accounts alone.
+
+Download **Plan.html** and open it in a browser. The sample spans January 4–15, 2027 and has 14 tasks. On January 4, check *Trace the digestive tract*. The time left should drop from 45 to 30 minutes. January 15 should show an exam even with no tasks.
+
+## Build your own plan
+
+You can tell Claude your preferences in chat, or download [Claude-Settings.html](./Claude-Settings.html) with **Download raw file**, open it locally, and export **choices.json**. Attach the file if you made one. Start with a schedule and lecture slides you’re allowed to share. Keep all personal files outside this repository.
+
+> Use Study Hub to plan my entire GI block from the first class through the final exam. Ask which schedule or Google Calendar to use and whether I want Blackboard or uploaded slides. Confirm my time zone, daily study time, exam dates and optional resources. Include labs and exams. Cite the slides for each task and flag missing lectures and days over budget. Give me Plan.html, plan.json and choices.json for review. Leave my existing plans, accounts, cards and widgets unchanged.
+
+- **Calendar and lectures** — [Google Calendar](https://support.claude.com/en/articles/10166901-use-google-workspace-connectors) needs your own authorized connection. Blackboard requires a permitted way for Claude to read your course. If either is unavailable, attach the schedule or slides. Daily checks require separate setup.
+- **Videos, cards and quizzes** — Choose whether to match videos, preview AnKing or in-house cards, or generate practice questions. Card previews support your own yield tags and daily limit. They leave your collection unchanged. Verify any flagged material before studying.
+- **Revisions** — Save both JSON files privately. Use **Transfer progress** in the browser plan to back up your checks before switching files, browsers or devices. For updates give Claude your saved files and ask it to preserve the plan ID and existing task IDs. The downloaded page runs locally and has no automatic sync.
+
+## Optional Claude Code setup and iPhone sync
+
+For a local project, extract **Study-Hub-Claude.zip** outside a new, private course folder. From the extracted `study-hub` directory, run the installer with Python 3.9 or later. Substitute the path to that course folder.
+
+```sh
+python3 -I install.py --project "/path/to/my-new-course"
+```
+
+Open the course folder in [Claude Code](https://code.claude.com/docs/en/skills) and type `/study-hub`. The installer adds only `.claude/skills/study-hub` and refuses to replace an existing copy.
+
+**Live sync is optional and self-hosted.** The v4.30-based Scriptable widget needs your own running server with Node 24+, a separate private HTTPS address and a new script on your iPhone. Your computer must stay awake and reachable for sync. A Claude chat does not host this service. Start with the local preview in `modules/planning/GUIDE.md` inside the ZIP. Use a new progress folder. Never reuse another plan’s address, pairing code or installed script. The connected dashboard has its own progress.
+
+If you only need the browser plan, stop after the first two sections. This beta keeps Claude settings, browser checks and widget data separate from the ChatGPT edition.
+
