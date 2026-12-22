@@ -67,7 +67,7 @@ Open the matching `https://NAME.SUBDOMAIN.workers.dev` address. The signed-out v
 ## Pair your iPhone
 
 1. Paste the **owner key** on your verified dashboard and tap **Open my plan**. Bookmark the address. The browser session lasts seven days unless you sign out.
-2. Install [Scriptable](https://apps.apple.com/us/app/scriptable/id1405459188). On the dashboard, select **Widget → Download widget**. Save **Study_Hub_Claude.js** in iCloud Drive → Scriptable. Keep any existing script by using a fresh name.
+2. Install [Scriptable](https://apps.apple.com/us/app/scriptable/id1405459188). On the dashboard, select **iPhone widget → Download widget**. Save **Study_Hub_Claude.js** in iCloud Drive → Scriptable. Keep any existing script by using a fresh name.
 3. Run the new script in Scriptable and verify the address on **Pair Study Hub**. On the dashboard choose **Create pairing code → Copy code**. Paste it under **One-time code** and tap **Pair widget** within ten minutes. Only the newest unused code works. Keep it private. The owner key belongs on the dashboard only.
 4. Long-press the Home Screen, choose **Edit → Add Widget → Scriptable** and add the large widget. Long-press it, tap **Edit Widget** and choose your new script. Leave **Parameter** blank.
 5. Close your laptop. Check a task on the widget. Open the hosted dashboard on your phone, confirm the check, undo it there and refresh the widget. Signing out of the browser leaves the phone paired. The phone needs internet to sync and iOS can delay refreshes.
@@ -75,7 +75,7 @@ Open the matching `https://NAME.SUBDOMAIN.workers.dev` address. The signed-out v
 ## Updates and recovery
 
 - **Missing checks** — Verify the address, connectivity and account limits. Open the widget background and select **Settings → Plan sync → Sync now**. Let queued changes finish before disconnecting. The downloaded Plan.html stays separate.
-- **Lost phone** — Choose **Widget → Disconnect widget**. Pairing a new phone replaces the previous one. Pair again after 90 days.
+- **Lost phone** — Choose **iPhone widget → Disconnect widget**. Pairing a new phone replaces the previous one. Pair again after 90 days.
 - **New lectures** — Keep private backups of plan.json, choices.json and the entire cloud-v1 directory. Back up your D1 data privately before changes. Keep the original plan ID and the IDs of unchanged tasks. Save the revision as new-plan.json. In the private project folder, run the following steps using the latest deployment folder for `--previous` and a new folder for `--out`.
 
 ```sh
@@ -89,3 +89,7 @@ Review the revised data and verify the **same** account, Worker, address and D1 
 
 - **Lost or exposed key** — Use the same revision procedure with the current plan and add `--rotate-owner` to the Python command. Save the fresh key privately. Deploying this change invalidates old browser sessions. Sign in with the new key, disconnect any paired widget and pair your own phone again. Retain the latest binding and migration for future updates.
 - **Stop hosting** — Save any needed progress privately first. Disconnect the widget. In your account, identify this exact Worker and D1 database using binding.json. Removing the Worker stops access. Deleting the database also removes saved progress. Never remove a resource from another project.
+
+## Use the plan from your desktop
+
+Sign in and select **Desktop widget**. This opens a compact browser window on the selected day, or switches the current tab if popups are blocked. **Full plan** expands it. **Sync now** checks for new progress. You do not need another phone code. Checkmarks share the same account as your dashboard. The iPhone picks up changes when Scriptable runs or refreshes. Keep the downloaded offline Plan.html separate.

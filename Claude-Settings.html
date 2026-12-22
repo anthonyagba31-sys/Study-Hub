@@ -32,6 +32,10 @@ fieldset{border:0;margin:12px 0 0;padding:0;min-width:0}legend{padding:0 0 7px}.
 textarea{font-size:16px;font-weight:450;margin-top:6px;resize:vertical;display:block}
 .tagRow{display:flex;align-items:center;gap:9px;cursor:pointer;min-height:36px;padding:4px 0}
 .tagRow input{accent-color:#217351;margin:0;width:19px;height:19px;min-height:0;flex:none}
+#providers .grid{gap:6px;margin-top:0}
+#providers .tagRow{border:1px solid var(--rule);background:white;border-radius:10px;padding:10px 12px;min-height:44px}
+#providers .tagRow:has(:checked){border-color:#24825b;background:#d9f4e4}
+#otherName{margin-top:10px}
 #tagChoices:not(:empty){margin-top:6px;border-bottom:1px solid #c8dccd}
 #tagShortcuts{font-size:13px;background:#fffef9;padding:10px 12px;margin-bottom:12px;border-radius:11px;border:1px solid #c8dccd}
 #tagShortcuts summary{font-weight:650;cursor:pointer}
@@ -93,8 +97,19 @@ textarea{font-size:16px;font-weight:450;margin-top:6px;resize:vertical;display:b
 <p id="syncHint"></p>
 </template>
 <template id="videos">
-<div class="grid triple">
-<label>Video library<select id="provider"><option value="none">Skip videos</option><option value="bnb">Boards &amp; Beyond</option><option value="bootcamp">Bootcamp</option><option value="other">Other library</option></select></label>
+<fieldset id="providers">
+<legend>Choose any video libraries you use</legend>
+<div class="grid">
+<label class="tagRow"><input type="checkbox" name="library" value="bnb">Boards &amp; Beyond</label>
+<label class="tagRow"><input type="checkbox" name="library" value="bootcamp">Bootcamp</label>
+<label class="tagRow"><input type="checkbox" name="library" value="sketchy">Sketchy</label>
+<label class="tagRow"><input type="checkbox" name="library" value="pathoma">Pathoma</label>
+<label class="tagRow"><input type="checkbox" name="library" value="other">Other library</label>
+</div>
+<label id="otherName" hidden>Library name for your plan and widget (optional)<input id="otherLabel" maxlength="24" placeholder="e.g. Osmosis" autocomplete="off"></label>
+<p id="videoHelp" aria-live="polite"></p>
+</fieldset>
+<div class="grid" id="videoPrefs">
 <label>Assignment<select id="videos"><option value="clips">Clips</option><option value="full">Full videos</option></select></label>
 <label>Playback speed (×)<input id="speed" type="number" min="0.5" max="3" step="any" required></label>
 </div>
@@ -144,13 +159,13 @@ const SCOPE=["planning", "videos", "flashcards", "practice", "resources"];
 const $=id=>document.getElementById(id);
 const spec={
  planning:['Planning & widget','M3 5h18v16H3ZM7 3v4M17 3v4M3 10h18M7 14h3M14 14h3M7 17h3',['layout','theme','resourceSource','widgetSync']],
- videos:['Video review','M3 5h18v14H3ZM10 9l5 3-5 3Z',['provider','videos','speed']],
+ videos:['Video review','M3 5h18v14H3ZM10 9l5 3-5 3Z',['provider','providers','otherLabel','videos','speed']],
  flashcards:['Flashcards','M6 8h15v12H6ZM3 16V4h14M10 12h7M10 16h4',['cards','newCards','yield','yieldMode','yieldTags','includeUntagged']],
  practice:['Practice','M5 3h14v18H5ZM9 8h6M9 12h6M9 16h2',[]],
  resources:['Resources','M2 6h8l2 2h10v12H2ZM2 11h20',['resourceSource','notability']]
 };
 const filters={yieldMode:'all',yieldTags:[],includeUntagged:false};
-const defaults={widgetSync:'browser',course:'My block',timezone:'America/Chicago',minutes:60,exam:'both',layout:'resources',theme:'forest',provider:'none',videos:'clips',speed:1,cards:'off',newCards:null,yield:'balanced',...filters,resourceSource:'files',notability:false,modules:SCOPE};
+const defaults={widgetSync:'browser',course:'My block',timezone:'America/Chicago',minutes:60,exam:'both',layout:'resources',theme:'forest',provider:'none',providers:[],otherLabel:'',videos:'clips',speed:1,cards:'off',newCards:null,yield:'balanced',...filters,resourceSource:'files',notability:false,modules:SCOPE};
 const fields=[...new Set(['course','timezone','minutes','exam',...SCOPE.flatMap(k=>spec[k][2])])];
 for(const k of SCOPE){
  const [name,path]=spec[k],section=document.createElement('section');
@@ -188,7 +203,24 @@ if(SCOPE.includes('flashcards')){
   });
  }
 }
+const libraries={bnb:'Boards & Beyond',bootcamp:'Bootcamp',sketchy:'Sketchy',pathoma:'Pathoma',other:'Other library'};
+let chosen=[];
+function videoFields(d){
+ const list='providers' in d?d.providers:'provider' in d&&d.provider!=='none'?[d.provider]:[];
+ if(!Array.isArray(list)||list.some(k=>typeof k!=='string'||!Object.hasOwn(libraries,k))||new Set(list).size!==list.length)throw Error('Choose each supported video library at most once.');
+ const name='otherLabel' in d?d.otherLabel:'';
+ if(typeof name!=='string'||[...name].length>24||/[\p{C}\p{Zl}\p{Zp}<>\/\\]/u.test(name))throw Error('Use a short library name, up to 24 characters.');
+ if(['bnb', 'b&b', 'boards&beyond', 'boardsandbeyond', 'boardsbeyond', 'bootcamp', 'medschoolbootcamp', 'sketchy', 'sketchymedical', 'sketchymed', 'pathoma', 'other'].includes(name.toLowerCase().replace(/[\s._-]+/g,'')))throw Error('Select the built-in library instead of repeating its name.');
+ return {providers:list,otherLabel:list.includes('other')?name.trim():''};
+}
 function getValue(f){
+ if(f==='providers'){
+  const checked=[...$('providers').querySelectorAll('input:checked')].map(o=>o.value);
+  chosen=[...new Set([...chosen.filter(k=>checked.includes(k)),...checked])];
+  return chosen;
+ }
+ if(f==='provider')return getValue('providers')[0]||'none';
+ if(f==='otherLabel')return getValue('providers').includes('other')?$('otherLabel').value.trim():'';
  if(f==='cards')return document.querySelector('[name=cards]:checked').value;
  if(f==='yieldTags')return [...$('tagChoices').querySelectorAll('input:checked')].map(o=>o.value);
  if(f==='includeUntagged')return $(f).checked;
@@ -215,6 +247,9 @@ function showSources(use){
  const hint={browser:'Your downloaded plan saves checks in this browser.',cloudflare:'Use your own Cloudflare account and Claude Code for setup. The connected plan starts with separate progress. Exporting settings does not publish anything.',computer:'Use Claude Code to set up a private connection. Keep your computer awake while syncing.'};
  if($('syncHint'))$('syncHint').textContent=hint[sync];
  $('requestText').textContent='Use Study Hub to plan my entire '+course+' from the first class through the final exam using choices.json. Read only relevant classes, labs and exams from my selected Google Calendar with my permission, or use the schedule I supply. '+source+' Ask for missing details. Show each week and its daily tasks, cite slides, and flag missing materials and days over budget. Return Plan.html, the editable plan and my settings for private review. Leave accounts, Anki, existing plans and widgets unchanged.'+(sync==='cloudflare'?' After review, explain the Cloudflare setup in Claude Code. Wait for my approval before publishing.':sync==='computer'?' After review, explain how to host on my own computer.':'');
+ const ids=use.includes('videos')?getValue('providers'):[];
+ const names=ids.map(k=>k==='other'?(getValue('otherLabel')||'the library I name'):libraries[k]);
+ $('requestText').textContent+=ids.length?' For videos, use only '+names.join(', ')+'. Confirm my access first. Check each player is muted before review. Label each lesson by provider and fit complementary assignments into one study budget.':' Skip videos and video account access.';
 }
 $('copyRequest').onclick=async()=>{
  const message=$('requestText');
@@ -238,6 +273,11 @@ function refresh(){
  }
  if(SCOPE.includes('videos')){
  const hidden=!active.includes('videos');
+ const custom=getValue('providers').includes('other');
+ $('otherName').hidden=!custom;
+ $('otherLabel').disabled=hidden||!custom;
+ $('videoHelp').textContent=hidden?'Leave all unchecked to skip videos.':'Selected libraries share one time budget. You’ll see the source on each video task.';
+ $('videoPrefs').hidden=hidden;
  $('area-videos').querySelector('.flow').hidden=hidden;
  $('videos').disabled=hidden;$('speed').disabled=hidden;
  }
@@ -258,6 +298,7 @@ function refresh(){
 }
 function validate(d){
  if(!d||typeof d!=='object'||Object.keys(d).some(k=>!Object.hasOwn(defaults,k)))throw Error('Choose a Study Hub · Claude settings file.');
+ videoFields(d);
  if(!Array.isArray(d.modules)||d.modules.some(k=>typeof k!=='string'||!Object.hasOwn(spec,k))||new Set(d.modules).size!==d.modules.length)throw Error('Check the included tools.');
  if(('yieldTags' in d||'includeUntagged' in d)&&!('yieldMode' in d))throw Error('Choose a yield filter mode.');
  if('yieldMode' in d&&!['all','only'].includes(d.yieldMode))throw Error('Choose all levels or only selected tags.');
@@ -280,10 +321,16 @@ function validate(d){
 function apply(d){
  validate(d);
  d={widgetSync:'browser',...filters,...d};
+ Object.assign(d,videoFields(d));
  for(const k of SCOPE)$('on-'+k).checked=d.modules.includes(k);
  for(const f of fields){
  if(!Object.hasOwn(d,f))continue;
- if(f==='cards')document.querySelector('[name=cards][value="'+d.cards+'"]').checked=true;
+ if(f==='provider')continue;
+ if(f==='providers'){
+  chosen=d.providers;
+  for(const box of $('providers').querySelectorAll('input[type=checkbox]'))box.checked=chosen.includes(box.value);
+ }
+ else if(f==='cards')document.querySelector('[name=cards][value="'+d.cards+'"]').checked=true;
  else if(f==='yieldTags'){$(f).value=d[f].map(t=>t.trim()).join('\n');renderTags(false)}
  else if(f==='includeUntagged')$(f).checked=d[f];
  else $(f).value=d[f]??'';

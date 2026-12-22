@@ -6,6 +6,10 @@ Use your own schedule and slides to plan an entire block. To try it before setup
 
 [Quick start (PDF)](./Study-Hub-for-Claude.pdf) · [Scriptable setup (PDF)](./Scriptable-Setup-Claude.pdf) · [Cloudflare setup](./Claude-Cloudflare.md)
 
+## Video libraries and desktop widget
+
+Pick any combination of **Boards & Beyond (B&B), Bootcamp, Sketchy, Pathoma** and **Other** in Settings. Other accepts one custom name, such as Osmosis. Leave every library unchecked to skip videos. [See how to update an existing plan and sync a desktop widget](./Desktop-and-video-setup.md).
+
 ## Try it in Claude
 
 1. Open **Study-Hub-Claude.zip** above and choose **Download raw file** on GitHub. Keep this ZIP intact. If you downloaded the entire repository, unzip that outer file first and find the Claude ZIP inside.
@@ -20,7 +24,7 @@ Download **Plan.html** and open it in a browser. The sample spans January 4–15
 
 You can tell Claude your preferences in chat, or download [Claude-Settings.html](./Claude-Settings.html) with **Download raw file**, open it locally, and export **choices.json**. Attach the file if you made one. Start with a schedule and lecture slides you’re allowed to share. Keep all personal files outside this repository.
 
-> Use Study Hub to plan my entire GI block from the first class through the final exam. Ask which schedule or Google Calendar to use and whether I want Blackboard or uploaded slides. Confirm my time zone, daily study time, exam dates and optional resources. Include labs and exams. Cite the slides for each task and flag missing lectures and days over budget. Give me Plan.html, plan.json and choices.json for review. Leave my existing plans, accounts, cards and widgets unchanged.
+> Use Study Hub to plan my entire GI block from the first class through the final exam. Ask which schedule or Google Calendar to use and whether I want Blackboard or uploaded slides. Confirm my time zone, daily study time, exam dates and selected video libraries. Give me one watchlist across libraries within my daily budget. Include labs and exams. Cite the slides for each task and flag missing lectures and days over budget. Give me Plan.html, plan.json and choices.json for review. Leave my existing plans, accounts, cards and widgets unchanged.
 
 - **Calendar and lectures** — [Google Calendar](https://support.claude.com/en/articles/10166901-use-google-workspace-connectors) needs your own authorized connection. Blackboard requires a permitted way for Claude to read your course. If either is unavailable, attach the schedule or slides. Daily checks require separate setup.
 - **Videos, cards and quizzes** — Choose whether to match videos, preview AnKing or in-house cards, or generate practice questions. Card previews support your own yield tags and daily limit. They leave your collection unchanged. Verify any flagged material before studying.
