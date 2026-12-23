@@ -3,22 +3,22 @@
   "product": "study-hub",
   "editions": {
     "chatgpt": {
-      "version": "1.8.0-beta.2",
+      "version": "1.9.0-beta.1",
       "notes": [
-        "Keep your phone paired without a time limit, even during long breaks.",
-        "Update your existing dashboard and open it or sync once while still paired. Keep your current script and database.",
-        "Disconnect a lost phone from the dashboard. Pairing a replacement also disconnects the old phone."
+        "Open Blocks on your hosted plan to prepare and preview your next block. Switch now or choose a future date in Central time.",
+        "Keep past plans and checks in your private cloud archive. Pending edits sync to their original block.",
+        "Update the existing hosted dashboard and database, then replace the contents of your paired Scriptable script once. Keep the same name and pairing."
       ],
-      "widgetUpdate": false
+      "widgetUpdate": true
     },
     "claude": {
-      "version": "1.8.0-beta.2-claude.1",
+      "version": "1.9.0-beta.1-claude.1",
       "notes": [
-        "Keep your phone paired without a time limit, even during long breaks.",
-        "Update your existing dashboard and open it or sync once while still paired. Keep your current script and database.",
-        "Disconnect a lost phone from the dashboard. Pairing a replacement also disconnects the old phone."
+        "Open Blocks on your hosted plan to prepare and preview your next block. Switch now or choose a future date in Central time.",
+        "Keep past plans and checks in your private cloud archive. Pending edits sync to their original block.",
+        "Update the existing hosted dashboard and database, then replace the contents of your paired Scriptable script once. Keep the same name and pairing."
       ],
-      "widgetUpdate": false
+      "widgetUpdate": true
     }
   }
 }

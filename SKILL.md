@@ -33,3 +33,7 @@ Use this Claude Code plugin or Codex skill in the student's chosen private cours
 For a new block, offer the full schedule from the first class through the final exam. Ask which calendar or schedule to use and whether slides come from Blackboard or uploaded files. Honor the student's time budget, video providers and optional flashcard choices. Check access before promising any connection.
 
 For an existing plan, retain its plan and task IDs, progress, custom tasks, preferences, hosting address, database and widget pairing. Setup alone never authorizes a rebuild, deployment, new pairing, sign-in or card change. For updates, distinguish the installed skill from a deployed dashboard. Read [Updates.md](Updates.md) before proposing a revision. Use the same edition and previous build for any approved connected upgrade.
+
+## Next organ block
+
+For a new block on a connected dashboard, read Updates.md and the installed Planning guide. Use the same latest private build with --previous and --add-block for a new draft. Never replace the previous course or change its original pairing. Keep the active block until the student chooses when to switch.
