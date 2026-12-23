@@ -3,22 +3,24 @@
   "product": "study-hub",
   "editions": {
     "chatgpt": {
-      "version": "1.9.0-beta.2",
+      "version": "1.10.0-beta.1",
       "notes": [
-        "Open Blocks and choose Schedule semester to review and save several upcoming switches together. Each switch takes effect on the first refresh after midnight Central.",
-        "Edit a date or cancel one switch without losing later dates. Each block keeps its own progress.",
-        "Upgrade the same hosted dashboard and database. Keep your paired Blocks widget. Scripts from before Blocks need the one-time update in the guide."
+        "Widget build 4.31 adds one-tap updates to the v4.30 design. If your widget already has Settings → Check for updates, use it and skip the one-time setup.",
+        "Already using v4.30 with Blocks? From GitHub, save Study-Hub-Setup.js as a separate script in iCloud Drive → Scriptable. Run it once and confirm Update now. Keep your existing widget and private plan.",
+        "For other older scripts, see the update guide. Keep your original pairing and sync address. Run the same widget script again after installation.",
+        "During normal refreshes the widget checks GitHub daily for signed, compatible releases. Tap Update → Update now to back up and install. Run the same script again. Widget updates leave your hosted plan and tools alone."
       ],
-      "widgetUpdate": false
+      "widgetUpdate": true
     },
     "claude": {
-      "version": "1.9.0-beta.2-claude.1",
+      "version": "1.10.0-beta.1-claude.1",
       "notes": [
-        "Open Blocks and choose Schedule semester to review and save several upcoming switches together. Each switch takes effect on the first refresh after midnight Central.",
-        "Edit a date or cancel one switch without losing later dates. Each block keeps its own progress.",
-        "Upgrade the same hosted dashboard and database. Keep your paired Blocks widget. Scripts from before Blocks need the one-time update in the guide."
+        "Widget build 4.31 adds one-tap updates to the v4.30 design. If your widget already has Settings → Check for updates, use it and skip the one-time setup.",
+        "Already using v4.30 with Blocks? From GitHub, save Study-Hub-Setup.js as a separate script in iCloud Drive → Scriptable. Run it once and confirm Update now. Keep your existing widget and private plan.",
+        "For other older scripts, see the update guide. Keep your original pairing and sync address. Run the same widget script again after installation.",
+        "During normal refreshes the widget checks GitHub daily for signed, compatible releases. Tap Update → Update now to back up and install. Run the same script again. Widget updates leave your hosted plan and tools alone."
       ],
-      "widgetUpdate": false
+      "widgetUpdate": true
     }
   }
 }

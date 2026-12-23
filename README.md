@@ -1,5 +1,5 @@
 # Study Hub
-**Classmate beta · 1.9.0-beta.2**
+**Classmate beta · 1.10.0-beta.1**
 
 ## Quick install
 
@@ -11,6 +11,9 @@
 | Claude Code | [Install and plan your block (PDF)](./Study-Hub-for-Claude.pdf) | [Cloudflare + Scriptable (PDF)](./Scriptable-Setup-Claude.pdf) |
 
 **Want to try it first?** Open the [interactive walkthrough](./Study-Hub-Walkthrough.html), choose **Download raw file** and open the saved HTML in your browser. Practice with sample data, including a simulated two-way sync. No sign-in required.
+
+**Already paired?** [Add the updater once](./Updates.md#one-time-setup-for-an-older-paired-script) if you have a v4.30 widget with Blocks. Your private plan stays in place. Starting with widget build **4.31**, tap **Update → Update now** or open **Settings → Check for updates**. Both editions back up the old script before installation.
+
 
 **Already using Study Hub?** Keep your current folder, plan and paired phone. [Update your hosted dashboard](./Updates.md#move-to-a-new-block) and choose **Blocks → Schedule semester** to review upcoming dates together. Your widget follows the saved schedule on its first refresh after midnight Central. Each block keeps its progress.
 
@@ -107,7 +110,7 @@ For **Claude Code**, follow [Cloudflare setup](./Claude-Cloudflare.md) and the [
 
 For **Codex**, follow the [iPhone guide](./Scriptable-Setup-ChatGPT.pdf) or the steps below. Your own ChatGPT Site keeps your assignments, progress and custom tasks together. You can turn off your computer after pairing. GitHub distributes the kit. Each student creates their Site separately.
 
-> Use the Planning module’s private Site guide to create and publish a new owner-only ChatGPT Site for my reviewed study plan under my account. Verify it’s private, then help me activate it and pair my own v4.30 Scriptable widget. Leave existing plans, scripts and Anki alone.
+> Use the Planning module’s private Site guide to create and publish a new owner-only ChatGPT Site for my reviewed study plan under my account. Verify it’s private, then help me activate it and pair my own v4.30-based Scriptable widget with the updater. Leave existing plans, scripts and Anki alone.
 
 1. Open your new Site while signed in. Find the setup code in the local **PRIVATE-SETUP.txt** file and enter it on the Site within 24 hours. Keep the file private.
 2. Choose **iPhone widget → Download widget**. Save **Study_Hub.js** in iCloud Drive → Scriptable under a new name. Run it on your iPhone. Confirm it shows your private Site address.
@@ -121,7 +124,7 @@ Your local preview remains separate. If your account lacks Sites, the Planning g
 
 A date with an exam and no study tasks shows **Exam day**. The countdown moves to the next exam when the current one ends. Adding a task brings back the usual task count. Existing plans keep their current display until you rebuild them with the updated Planning tools.
 
-The connected plan checks for new releases daily while open. You can switch this off under **Updates** in this browser. Choose **Updates → Check for updates** to review the release notes. Follow the steps for your original installation method in the same course folder. Checking leaves your installation, plan and phone untouched. The [upgrade guide](./Updates.md) covers backups, the installer preview, updating the same dashboard and verifying widget sync. Offline plans use the manual guide.
+The connected plan checks for dashboard releases daily while open. The phone checks for compatible widget releases separately during refreshes. You can switch this off under **Updates** in this browser. Choose **Updates → Check for updates** to review the release notes. Follow the steps for your original installation method in the same course folder. Checking leaves your installation, plan and phone untouched. The [upgrade guide](./Updates.md) covers backups, the installer preview, updating the same dashboard and verifying widget sync. Offline plans use the manual guide.
 
 Send the organizer the beta version, device, step, expected result and actual result. Use the example files if possible. Please leave out screenshots of private information, personal decks and lecture material.
 

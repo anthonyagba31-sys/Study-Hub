@@ -33,10 +33,10 @@ Ink & Iris applies only to the dashboard logo. In the settings form, open **Plan
 
 ## Upgrade an existing setup
 
-Choose **Updates → Check for updates** on the connected dashboard. The [upgrade guide](./Updates.md) includes a request you can paste into your existing project and one-time steps for older dashboards. Keep your current Scriptable widget and pairing for this release. If you also add a video library, preserve the IDs of unchanged assignments and give each new lesson its own ID.
+Choose **Updates → Check for updates** on the connected dashboard. The [upgrade guide](./Updates.md) includes a request you can paste into your existing project and one-time steps for older dashboards. For widget build 4.31, [enable the updater once](./Updates.md#update-your-iphone-widget) to keep your pairing. The phone checks GitHub independently during normal refreshes. If you also add a video library, preserve the IDs of unchanged assignments and give each new lesson its own ID.
 
 ## Keep your progress when updating
 
-Keep your previous build, choices and approved materials folder. Rebuild with the same private site, database, plan ID and assignment IDs. If a future release specifically calls for a phone update, back up the paired script and use **iPhone widget → Download widget** on that dashboard. Replace only that script under the same name and verify sync. The planning module includes instructions in **references/phone-links.md** for the optional Safari helper that starts supported B&B clips.
+Keep your previous build, choices and approved materials folder. Rebuild with the same private site, database, plan ID and assignment IDs. For later widget releases, choose **Update → Update now** on the widget or use **Settings → Check for updates** in Scriptable. The updater backs up your script before installing. Run the same script again and verify sync. The planning module includes instructions in **references/phone-links.md** for the optional Safari helper that starts supported B&B clips.
 
 If a change is pending, reconnect in the same browser and account, then choose **Refresh** or **↻ Sync now**. Wait for **Synced** before clearing site data or switching profiles. If local saving is unavailable, leave the window open until the sync completes.

@@ -1,0 +1,4 @@
+{
+  "payload": "{\"product\":\"study-hub-widget\",\"schema\":1,\"build\":\"4.31\",\"from\":\"4.30\",\"editions\":{\"chatgpt\":\"eb8950c5f38d342ed16714797f20415550022e30b9a9edda93389dad2423d55a0f1dd187205cee5f833aab14c015b7f66948ecb24d44f8168a4e74cd4027276e\",\"claude\":\"a1e505f596091fb564931a47cb79730c7821bb7990b8a30421a3ace4878143b787f1b375c2e7d7cbe4edcf4cd895bc3192031bdc68023a8c54f61d96a5c9e2d8\"}}",
+  "signature": "0c0671ae20e0f2052f783bf5f5935b3d16c2b9eb5a7fe2e2e000059bdda1aa80d69221471be54b00a00351244f61ae2aaa1be0cd3d722f6fb4f3ece98c78ba05"
+}
