@@ -33,7 +33,7 @@ Ink & Iris applies only to the dashboard logo. In the settings form, open **Plan
 
 ## Upgrade an existing setup
 
-Choose **Updates → Check for updates** on the connected dashboard. The [upgrade guide](./Updates.md) includes a request you can paste into your existing project and one-time steps for older dashboards. For widget build 4.31, [enable the updater once](./Updates.md#update-your-iphone-widget) to keep your pairing. The phone checks GitHub independently during normal refreshes. If you also add a video library, preserve the IDs of unchanged assignments and give each new lesson its own ID.
+Choose **Updates → Check for updates** on the connected dashboard. The [upgrade guide](./Updates.md) includes a request you can paste into your existing project and one-time steps for older dashboards. For the iPhone exam countdown fix, open **Settings → Check for updates** in Scriptable and install **4.32**. If the button is missing, [enable the updater once](./Updates.md#update-your-iphone-widget). The phone checks GitHub independently during normal refreshes. If you also add a video library, preserve the IDs of unchanged assignments and give each new lesson its own ID.
 
 ## Keep your progress when updating
 

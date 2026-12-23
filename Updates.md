@@ -11,7 +11,7 @@ Changing tools alone leaves the deployed dashboard and phone script at their exi
 
 ## Update your iPhone widget
 
-Widget build **4.31** keeps the v4.30 design and adds updates for paired ChatGPT and Claude scripts. Your phone, hosted dashboard and installed study tools each have their own version. A widget update changes only the software in your paired script. Your study plans, progress, preferences and pairing stay in place. Offline previews use a separate script.
+Widget build **4.32** restores the exam countdown on the Home Screen and in the Scriptable dashboard for ChatGPT and Claude. For example, selecting Dec 23 for a Jan 11 exam shows **19 days**. The day before the exam shows **TOMORROW!** and the exam date shows **TODAY!** until the scheduled end time. Previewing a future exam day keeps **TODAY!** visible. If you have build 4.31, use the built-in updater below. Your phone, hosted dashboard and installed study tools each have their own version. A widget update changes only the software in your paired script. Your study plans, progress, preferences and pairing stay in place. Offline previews use a separate script.
 
 ### If your widget already has the updater
 
@@ -27,7 +27,7 @@ If you have an original **v4.30 with Blocks** from Study Hub 1.9, you can add th
 
 1. Finish syncing, then [download Study-Hub-Setup.js](./Study-Hub-Setup.js) from this repository with **Download raw file**. Save it in **iCloud Drive → Scriptable** as a separate script. Keep the original widget script in place.
 2. In Scriptable on your iPhone, run **Study-Hub-Setup** once. If several supported scripts are found, select your paired beta. Check the name and edition, then tap **Update now**. The installer keeps the original name, connection and display settings, with a backup in **Study Hub Backups**.
-3. Run your usual widget script again. Check **Settings → Check for updates** for v4.31 and verify your existing progress. You can remove only the separate setup script after that. Avoid downloading the older script again from a dashboard that hasn't yet been upgraded.
+3. Run your usual widget script again. Check **Settings → Check for updates** for v4.32 or later and verify your existing progress. You can remove only the separate setup script after that. Avoid downloading the older script again from a dashboard that hasn't yet been upgraded.
 
 The installer looks for Scriptable files whose names start with Study Hub, Study_Hub or Study-Hub. It skips unsupported versions, previews and customized code. Future widget releases are verified using the signing key built into the updater. Only a public release check and a generic download go to GitHub. Your study plan and sign-in stay out of these requests.
 

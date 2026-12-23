@@ -16,8 +16,8 @@ const MY_DISPLAY=__STUDY_DISPLAY__;
 const MY_PREVIEW=__STUDY_PREVIEW__!==false||!validPairingAddress();
 const PRIVATE_SITE=!MY_PREVIEW&&BETA_ORIGIN.endsWith(".chatgpt.site");
 const WIDGET_VERSION = "4.30";
-// Hub source d6ae7c560511df663b136067af521b82 408117b28ac6dcdec2adf8507f126cca b5a6987cf7e9756d25a693fdb28f1b8d 81cfcf6e9e161d63622bbcea9a3614d3
-const HUB_BUILD="4.31";
+// Hub source d195096a274693130030802d917655cc 026fbeeade6b19e347444b850001270f 1bd8224204332033d0d2b457c22958b7 ef5802fa4281dd0e9f616956b699fc62
+const HUB_BUILD="4.32";
 const HUB_EDITION="chatgpt";
 // Study Hub release verification and in-place installation. This path never
 // reads or writes accounts, queues, plans or preferences. No student data
@@ -1229,8 +1229,10 @@ function dayModel(d,sync,now=new Date()){
  const exams=milestones.sort((a,b)=>a.date.localeCompare(b.date)||(a.end||"").localeCompare(b.end||""))
    .map(m=>{
      const days=daysUntil(m.date,date);
-     const label=days===0?"TODAY!":days===1?"TOMORROW!":null;
-     return {...m,days,...(label?{label}:{})};
+     // A synced milestone's label is its calendar category (e.g. "Exam").
+     // Set the countdown on the display copy for both the widget and dashboard.
+     const label=days===0?"TODAY!":days===1?"TOMORROW!":days+" days";
+     return {...m,days,label};
    });
  if(!gi){
   const e=examForView(d,sync,date,now);

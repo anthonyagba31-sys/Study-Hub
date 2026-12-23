@@ -1,5 +1,5 @@
 # Study Hub
-**Classmate beta · 1.10.0-beta.1**
+**Classmate beta · 1.10.0-beta.2**
 
 ## Quick install
 
@@ -11,6 +11,8 @@
 | Claude Code | [Install and plan your block (PDF)](./Study-Hub-for-Claude.pdf) | [Cloudflare + Scriptable (PDF)](./Scriptable-Setup-Claude.pdf) |
 
 **Want to try it first?** Open the [interactive walkthrough](./Study-Hub-Walkthrough.html), choose **Download raw file** and open the saved HTML in your browser. Practice with sample data, including a simulated two-way sync. No sign-in required.
+
+**Widget 4.32** restores the days remaining until your next exam on the Home Screen and in the Scriptable dashboard. [Update your existing widget](./Updates.md#update-your-iphone-widget) without rebuilding your plan or pairing again.
 
 **Already paired?** [Add the updater once](./Updates.md#one-time-setup-for-an-older-paired-script) if you have a v4.30 widget with Blocks. Your private plan stays in place. Starting with widget build **4.31**, tap **Update → Update now** or open **Settings → Check for updates**. Both editions back up the old script before installation.
 

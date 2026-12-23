@@ -15,8 +15,8 @@ const BETA_KEY="study.hub.claude.430."+BETA_SITE+"."+BETA_ORIGIN+"."+PLAN_ID;
 const MY_DISPLAY=__STUDY_DISPLAY__;
 const MY_PREVIEW=__STUDY_PREVIEW__!==false||!validPairingAddress();
 const WIDGET_VERSION = "4.30";
-// Hub source 0b0604a1fcfde4a6ad9221f3e1b3011e 5a868f5dffbb8ea907107bb101f3c5dc beb02af4147a46fda31ffccbc645295e d4952b7d0d519a12bb7d78434c33af7b
-const HUB_BUILD="4.31";
+// Hub source d5dfac8ad4623f26466a3c60061b28b2 bc8e31d1f1cd67b4e58760770b1937b8 79a1e2085e7b187fe2545f09be779d14 b47202670f835b30625fd39c1cb7ae78
+const HUB_BUILD="4.32";
 const HUB_EDITION="claude";
 // Study Hub release verification and in-place installation. This path never
 // reads or writes accounts, queues, plans or preferences. No student data
@@ -1228,8 +1228,10 @@ function dayModel(d,sync,now=new Date()){
  const exams=milestones.sort((a,b)=>a.date.localeCompare(b.date)||(a.end||"").localeCompare(b.end||""))
    .map(m=>{
      const days=daysUntil(m.date,date);
-     const label=days===0?"TODAY!":days===1?"TOMORROW!":null;
-     return {...m,days,...(label?{label}:{})};
+     // A synced milestone's label is its calendar category (e.g. "Exam").
+     // Set the countdown on the display copy for both the widget and dashboard.
+     const label=days===0?"TODAY!":days===1?"TOMORROW!":days+" days";
+     return {...m,days,label};
    });
  if(!gi){
   const e=examForView(d,sync,date,now);
