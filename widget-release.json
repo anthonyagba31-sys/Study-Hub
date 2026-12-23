@@ -1,4 +1,4 @@
 {
-  "payload": "{\"product\":\"study-hub-widget\",\"schema\":1,\"build\":\"4.31\",\"from\":\"4.30\",\"editions\":{\"chatgpt\":\"eb8950c5f38d342ed16714797f20415550022e30b9a9edda93389dad2423d55a0f1dd187205cee5f833aab14c015b7f66948ecb24d44f8168a4e74cd4027276e\",\"claude\":\"a1e505f596091fb564931a47cb79730c7821bb7990b8a30421a3ace4878143b787f1b375c2e7d7cbe4edcf4cd895bc3192031bdc68023a8c54f61d96a5c9e2d8\"}}",
-  "signature": "0c0671ae20e0f2052f783bf5f5935b3d16c2b9eb5a7fe2e2e000059bdda1aa80d69221471be54b00a00351244f61ae2aaa1be0cd3d722f6fb4f3ece98c78ba05"
+  "payload": "{\"product\":\"study-hub-widget\",\"schema\":1,\"build\":\"4.32\",\"from\":\"4.30\",\"editions\":{\"chatgpt\":\"3eadea6df39dba155fc471af534ca7399aa234e73d984b1a7f7c19fc8abb7069ba25f8f2c730aec1ceb4dbeb7d5759783514d1b28218e1501dcd00cad3e27227\",\"claude\":\"2d32c1a810dd7126228a320376d9af2c1f12670e8caa4c87bb4e402d99881e2f2b1b44e17e28c351180d87f008ae3e3f4808d60a94d578c25dc6586c506e9150\"}}",
+  "signature": "61b0e64d67aa33d1ac6207b12dd76adac82afff715e33b736194e66ad48a3ca2c076fe4fb0597e291ba69acbcc06ef3270018c7940b50bdc25ef8e0216ac9907"
 }

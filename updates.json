@@ -3,9 +3,9 @@
   "product": "study-hub",
   "editions": {
     "chatgpt": {
-      "version": "1.10.0-beta.1",
+      "version": "1.10.0-beta.2",
       "notes": [
-        "Widget build 4.31 adds one-tap updates to the v4.30 design. If your widget already has Settings → Check for updates, use it and skip the one-time setup.",
+        "Widget 4.32 restores the days remaining until your next exam on the Home Screen and in Scriptable. On 4.31, open Settings → Check for updates, tap Update now and run the same script again. Your paired plan stays in place.",
         "Already using v4.30 with Blocks? From GitHub, save Study-Hub-Setup.js as a separate script in iCloud Drive → Scriptable. Run it once and confirm Update now. Keep your existing widget and private plan.",
         "For other older scripts, see the update guide. Keep your original pairing and sync address. Run the same widget script again after installation.",
         "During normal refreshes the widget checks GitHub daily for signed, compatible releases. Tap Update → Update now to back up and install. Run the same script again. Widget updates leave your hosted plan and tools alone."
@@ -13,9 +13,9 @@
       "widgetUpdate": true
     },
     "claude": {
-      "version": "1.10.0-beta.1-claude.1",
+      "version": "1.10.0-beta.2-claude.1",
       "notes": [
-        "Widget build 4.31 adds one-tap updates to the v4.30 design. If your widget already has Settings → Check for updates, use it and skip the one-time setup.",
+        "Widget 4.32 restores the days remaining until your next exam on the Home Screen and in Scriptable. On 4.31, open Settings → Check for updates, tap Update now and run the same script again. Your paired plan stays in place.",
         "Already using v4.30 with Blocks? From GitHub, save Study-Hub-Setup.js as a separate script in iCloud Drive → Scriptable. Run it once and confirm Update now. Keep your existing widget and private plan.",
         "For other older scripts, see the update guide. Keep your original pairing and sync address. Run the same widget script again after installation.",
         "During normal refreshes the widget checks GitHub daily for signed, compatible releases. Tap Update → Update now to back up and install. Run the same script again. Widget updates leave your hosted plan and tools alone."
