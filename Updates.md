@@ -9,11 +9,41 @@
 
 Changing tools alone leaves the deployed dashboard and phone script at their existing versions. Follow the separate dashboard steps only for an approved plan update.
 
+## Update your iPhone widget
+
+Widget build **4.31** keeps the v4.30 design and adds updates for paired ChatGPT and Claude scripts. Your phone, hosted dashboard and installed study tools each have their own version. A widget update changes only the software in your paired script. Your study plans, progress, preferences and pairing stay in place. Offline previews use a separate script.
+
+### If your widget already has the updater
+
+1. Tap your widget’s **Update** badge. On the small widget, tap the background and use Settings. You can also tap its background and choose **Settings → Check for updates** in the Scriptable dashboard.
+2. When an update is available, let pending checks finish syncing. Review the offered version and tap **Update now**. The updater saves a private copy of the previous script as a `.txt` file in **Study Hub Backups** in Scriptable’s Documents folder, alongside your script.
+3. Run the **same script** again in Scriptable. Refresh the widget and confirm your checked tasks, colors and pairing. Leave your existing Home Screen widget in place.
+
+The widget checks GitHub for compatible, signed releases once a day during normal refreshes. You choose when to install. The browser’s daily check setting applies only to the dashboard. If a check fails, keep your current script and try again later. If you need to undo an installation, copy the saved text back into the same script and run it again. Keep backups private.
+
+### One-time setup for an older paired script
+
+If you have an original **v4.30 with Blocks** from Study Hub 1.9, you can add the updater **without changing your private site**.
+
+1. Finish syncing, then [download Study-Hub-Setup.js](./Study-Hub-Setup.js) from this repository with **Download raw file**. Save it in **iCloud Drive → Scriptable** as a separate script. Keep the original widget script in place.
+2. In Scriptable on your iPhone, run **Study-Hub-Setup** once. If several supported scripts are found, select your paired beta. Check the name and edition, then tap **Update now**. The installer keeps the original name, connection and display settings, with a backup in **Study Hub Backups**.
+3. Run your usual widget script again. Check **Settings → Check for updates** for v4.31 and verify your existing progress. You can remove only the separate setup script after that. Avoid downloading the older script again from a dashboard that hasn't yet been upgraded.
+
+The installer looks for Scriptable files whose names start with Study Hub, Study_Hub or Study-Hub. It skips unsupported versions, previews and customized code. Future widget releases are verified using the signing key built into the updater. Only a public release check and a generic download go to GitHub. Your study plan and sign-in stay out of these requests.
+
+### Other older scripts
+
+If **Settings → Check for updates** is missing, your script needs the updater once, even if it already supports Blocks. New downloads from a dashboard on 1.10.0-beta.1 or later include it.
+
+1. Sync pending edits on the phone and dashboard. Back up your script privately. [Upgrade your existing connected plan in place](#update-a-connected-plan), keeping the same address, database and account. For a computer-hosted plan, keep the same data folder.
+2. On **your own upgraded dashboard**, choose **iPhone widget → Download widget**. Open your original paired script in Scriptable and replace only its contents with the downloaded code. Keep its name and location. Skip new pairing codes and leave other scripts alone.
+3. Run the original script again. Verify your checks, colors, paired status and **Settings → Check for updates**. If your old pairing had already expired or been revoked, see [Keep your phone paired](#keep-your-phone-paired).
+
 ## Move to a new block
 
 Use one private ChatGPT Site or Claude Cloudflare deployment for multiple courses, with one iPhone pairing. The switcher is available in hosted dashboards starting with 1.9.0-beta.1. Computer-only and offline plans remain separate.
 
-1. **Upgrade once.** Follow [Update a connected plan](#update-a-connected-plan). Wait for queued edits to sync. If your script already supports Blocks, keep it and skip the rest of this step. For a pre-Blocks widget, back up your current script privately. Open **iPhone widget** on your own upgraded dashboard, download its script and replace the contents of the existing paired script in Scriptable. Keep its name, account and address. Run it once and verify your current plan and checked tasks. Skip the pairing steps if connected. Older scripts keep targeting the original block.
+1. **Upgrade once.** Follow [Update a connected plan](#update-a-connected-plan). Widgets from 1.9.0-beta.1 onward support block switches. If your script predates Blocks, [update your paired widget](#update-your-iphone-widget) first. Older scripts keep targeting the original block.
 2. **Prepare the next block.** Choose **Blocks → Add next block**. Enter the course, choose Blackboard or uploaded slides and copy the request into your existing Codex or Claude Code project. Confirm the course dates and Google Calendar. Review the draft, sources, missing lectures, study budget, providers and optional flashcard settings. Approve publishing the draft to your same private deployment. The button prepares a request. It cannot read your school accounts by itself.
 3. **Preview first.** Refresh your dashboard. Use **Blocks → Preview plan** to inspect a read-only draft. This leaves your live widget alone. Repeat for each upcoming block.
 4. **Schedule the semester.** With the hosted dashboard updated to 1.9.0-beta.2 or later, open **Blocks → Schedule semester**. Review the proposed start dates. Choose the blocks you want, set distinct future dates and select **Save schedule**. Reopen **Blocks** to verify every date. An existing single switch carries over. Add any later drafts with **Edit semester**. Use **Cancel switch** to remove one date. Choosing **Switch now** clears all future switches.
@@ -50,7 +80,7 @@ Use the download in **Updates** or choose your existing setup below. On GitHub, 
 | Codex with separate tools | [Study-Individual.zip](./Study-Individual.zip) · Use **Study-Planning.zip** for your dashboard. Update only the tools you already use. |
 | Claude chat or an existing Claude Code project ZIP | [Study-Hub-Claude.zip](./Study-Hub-Claude.zip) |
 
-**Widgets from 1.9.0-beta.1 onward** already support block switches. For earlier scripts, update the contents of the existing paired script once. Never paste someone else’s paired script or share your private deployment files.
+For phone software, follow [Update your iPhone widget](#update-your-iphone-widget). Never paste someone else’s paired script or share your private deployment files.
 
 ## Update a connected plan
 

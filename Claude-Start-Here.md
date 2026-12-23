@@ -6,6 +6,8 @@
 
 To practice first, open the [interactive walkthrough](./Study-Hub-Walkthrough.html), choose **Download raw file** and open the saved file in your browser. Select **Claude Code**. Its sample plan and simulated widget work without an account.
 
+**Already paired?** Widget build **4.31** adds one-tap updates to the v4.30 design. Tap **Update → Update now** when a release is available, or open **Settings → Check for updates** in the Scriptable dashboard. Run the same script again after installation. If you don’t see that setting, [enable the updater once](./Updates.md#update-your-iphone-widget) and keep your pairing.
+
 **Already have a working course?** Keep using it. Skip installation and see [Updates](./Updates.md). If you use regular Claude chat, go to [Try it in Claude](#try-it-in-claude).
 
 For a first installation, open a private course folder in Claude Code. Paste this line into Claude Code and check that the source is `anthonyagba31-sys/Study-Hub` before confirming.
