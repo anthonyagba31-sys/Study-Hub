@@ -96,4 +96,4 @@ See [dashboard setup and upgrades](./Desktop-and-video-setup.md) to update a pai
 
 ## Continue to another block
 
-In a connected plan, choose **Blocks → Add next block** and review your schedule and slides with your study assistant. Publish the next block as a draft to the same deployment. Preview it before switching. [Follow the block guide](./Updates.md#move-to-a-new-block) for the one-time phone script update, automatic switches and private archive.
+In a connected plan, choose **Blocks → Add next block** and review your schedule and slides with your study assistant. Publish the next block as a draft to the same deployment. Preview each draft. Choose **Blocks → Schedule semester**, confirm the dates and select **Save schedule**. Use **Edit semester** to review or change them. [Follow the block guide](./Updates.md#move-to-a-new-block) for the one-time phone script update, automatic switches and private archive.

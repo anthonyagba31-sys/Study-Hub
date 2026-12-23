@@ -108,7 +108,9 @@ Use the existing private project and latest deployed build. Keep each course's i
 
 Review the draft with the learner before deployment. Use a fresh unique plan ID, the same time zone, and distinct paths for different handouts. Reuse existing private links where possible. Keep a private backup. Add the draft to the latest deployment using --previous and --add-block. Verify the owner, address, original plan ID, database, all prior blocks, existing checks and paired phone before and after. Never publish private files to a public repository. For a revision of an existing block use its own ID and omit --add-block. Preserve all existing dates, task IDs and video IDs. Use the most recent complete deployment as --previous every time.
 
-The learner opens Blocks to preview, switch now or schedule the first refresh after midnight Central. Leave the active block unchanged when publishing. Past plans and synced checks remain in the hosted archive. Disconnecting a phone is unnecessary. Existing users upgrade the paired script contents once using their own dashboard's iPhone widget download, keeping the same name and device credentials. Let pending edits sync before switching. Personal device-only fields remain local.
+Use **Blocks → Schedule semester** to queue approved drafts on the hosted dashboard. Review the proposed dates against the course calendar, exclude any unwanted blocks and choose **Save schedule**. New drafts never join a saved schedule automatically. Verify each scheduled date, the current block, progress and phone pairing. Use **Edit semester** to revise dates. Canceling one switch preserves the others. **Switch now** cancels the remaining schedule. Leave dates unchanged unless the student requests scheduling.
+
+Each switch takes effect on the first refresh after midnight Central. After a long gap, the dashboard and phone catch up to the latest due block. Earlier blocks stay in the cloud archive with their own progress. Let pending edits sync to their original block. Keep the current phone pairing and script if it already supports Blocks. For a pre-Blocks script, replace its contents once from the same dashboard after syncing. Keep its name and credentials.
 
 ### Add a draft to the existing Worker
 
@@ -125,4 +127,4 @@ Verify the private build, all original assignments and the same account, Worker,
 (cd cloud-v2/worker && npx wrangler@4 d1 migrations apply DB --remote && npx wrangler@4 deploy)
 ```
 
-Keep 0001_start.sql intact. The 0002_blocks migration adds a table for switching. Never reset the database, create a new Worker or rotate keys to add a draft.
+Keep 0001_start.sql and 0002_blocks.sql intact. Apply 0003_semester.sql on the same database before deploying the new Worker. The existing scheduled date stays in place. Never reset the database, create a new Worker or rotate keys to add a draft.

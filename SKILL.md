@@ -37,3 +37,5 @@ For an existing plan, retain its plan and task IDs, progress, custom tasks, pref
 ## Next organ block
 
 For a new block on a connected dashboard, read Updates.md and the installed Planning guide. Use the same latest private build with --previous and --add-block for a new draft. Never replace the previous course or change its original pairing. Keep the active block until the student chooses when to switch.
+
+Choose **Blocks → Schedule semester** on an updated hosted dashboard to schedule multiple published drafts. Save dates only when requested. Verify the dates, active block, pairing and progress after saving. Publishing more drafts alone never changes this schedule.
