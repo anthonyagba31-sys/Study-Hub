@@ -3,22 +3,22 @@
   "product": "study-hub",
   "editions": {
     "chatgpt": {
-      "version": "1.9.0-beta.1",
+      "version": "1.9.0-beta.2",
       "notes": [
-        "Open Blocks on your hosted plan to prepare and preview your next block. Switch now or choose a future date in Central time.",
-        "Keep past plans and checks in your private cloud archive. Pending edits sync to their original block.",
-        "Update the existing hosted dashboard and database, then replace the contents of your paired Scriptable script once. Keep the same name and pairing."
+        "Open Blocks and choose Schedule semester to review and save several upcoming switches together. Each switch takes effect on the first refresh after midnight Central.",
+        "Edit a date or cancel one switch without losing later dates. Each block keeps its own progress.",
+        "Upgrade the same hosted dashboard and database. Keep your paired Blocks widget. Scripts from before Blocks need the one-time update in the guide."
       ],
-      "widgetUpdate": true
+      "widgetUpdate": false
     },
     "claude": {
-      "version": "1.9.0-beta.1-claude.1",
+      "version": "1.9.0-beta.2-claude.1",
       "notes": [
-        "Open Blocks on your hosted plan to prepare and preview your next block. Switch now or choose a future date in Central time.",
-        "Keep past plans and checks in your private cloud archive. Pending edits sync to their original block.",
-        "Update the existing hosted dashboard and database, then replace the contents of your paired Scriptable script once. Keep the same name and pairing."
+        "Open Blocks and choose Schedule semester to review and save several upcoming switches together. Each switch takes effect on the first refresh after midnight Central.",
+        "Edit a date or cancel one switch without losing later dates. Each block keeps its own progress.",
+        "Upgrade the same hosted dashboard and database. Keep your paired Blocks widget. Scripts from before Blocks need the one-time update in the guide."
       ],
-      "widgetUpdate": true
+      "widgetUpdate": false
     }
   }
 }

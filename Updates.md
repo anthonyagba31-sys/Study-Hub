@@ -13,10 +13,13 @@ Changing tools alone leaves the deployed dashboard and phone script at their exi
 
 Use one private ChatGPT Site or Claude Cloudflare deployment for multiple courses, with one iPhone pairing. The switcher is available in hosted dashboards starting with 1.9.0-beta.1. Computer-only and offline plans remain separate.
 
-1. **Upgrade once.** Follow [Update a connected plan](#update-a-connected-plan). Wait for queued edits to sync. Back up your current script privately. Open **iPhone widget** on your own upgraded dashboard, download its script and replace the contents of the existing paired script in Scriptable. Keep its name, account and address. Run it once and verify your current plan and checked tasks. Skip the pairing steps if connected. Older scripts keep targeting the original block.
+1. **Upgrade once.** Follow [Update a connected plan](#update-a-connected-plan). Wait for queued edits to sync. If your script already supports Blocks, keep it and skip the rest of this step. For a pre-Blocks widget, back up your current script privately. Open **iPhone widget** on your own upgraded dashboard, download its script and replace the contents of the existing paired script in Scriptable. Keep its name, account and address. Run it once and verify your current plan and checked tasks. Skip the pairing steps if connected. Older scripts keep targeting the original block.
 2. **Prepare the next block.** Choose **Blocks → Add next block**. Enter the course, choose Blackboard or uploaded slides and copy the request into your existing Codex or Claude Code project. Confirm the course dates and Google Calendar. Review the draft, sources, missing lectures, study budget, providers and optional flashcard settings. Approve publishing the draft to your same private deployment. The button prepares a request. It cannot read your school accounts by itself.
-3. **Preview first.** Refresh your dashboard. Use **Blocks → Preview plan** to inspect a read-only draft. This leaves your live widget alone. Choose **Switch block** when ready. Switch now or schedule a date. You can cancel a scheduled switch in Blocks. The first refresh after midnight Central activates it. If your phone is offline, reconnect and let queued edits finish before it switches.
-4. **Revisit a past course.** Under **Blocks → Cloud archive**, view your past plan and checks or choose **Restore block** to make it current again. Unfinished tasks stay in their original block. Switching never changes Anki.
+3. **Preview first.** Refresh your dashboard. Use **Blocks → Preview plan** to inspect a read-only draft. This leaves your live widget alone. Repeat for each upcoming block.
+4. **Schedule the semester.** With the hosted dashboard updated to 1.9.0-beta.2 or later, open **Blocks → Schedule semester**. Review the proposed start dates. Choose the blocks you want, set distinct future dates and select **Save schedule**. Reopen **Blocks** to verify every date. An existing single switch carries over. Add any later drafts with **Edit semester**. Use **Cancel switch** to remove one date. Choosing **Switch now** clears all future switches.
+
+   Your plan changes on the first refresh after midnight Central on each saved date. Your widget follows on its next successful sync. If you are offline for more than one switch, pending checks sync to their original block and the widget loads the latest due block. The intervening blocks stay in your archive.
+5. **Revisit a past course.** Under **Blocks → Cloud archive**, view your past plan and checks or choose **Restore block** to make it current again. Unfinished tasks stay in their original block. Switching never changes Anki.
 
 The cloud keeps the detailed plan, progress and synced custom tasks. Scriptable replaces its previous schedule and progress cache after a successful switch. Personal device-only edits and preferences stay local. Files you have already saved or opened in other apps and private project backups are separate. Private hosting limits still apply. Keep source links when possible. If a build is too large, shorten the new draft or link to materials and leave the current archive intact.
 
@@ -47,7 +50,7 @@ Use the download in **Updates** or choose your existing setup below. On GitHub, 
 | Codex with separate tools | [Study-Individual.zip](./Study-Individual.zip) · Use **Study-Planning.zip** for your dashboard. Update only the tools you already use. |
 | Claude chat or an existing Claude Code project ZIP | [Study-Hub-Claude.zip](./Study-Hub-Claude.zip) |
 
-**For 1.9.0-beta.1**, update your existing Scriptable script once to enable automatic block switching. Never paste someone else’s paired script or share your private deployment files.
+**Widgets from 1.9.0-beta.1 onward** already support block switches. For earlier scripts, update the contents of the existing paired script once. Never paste someone else’s paired script or share your private deployment files.
 
 ## Update a connected plan
 
