@@ -9,12 +9,23 @@
 
 Changing tools alone leaves the deployed dashboard and phone script at their existing versions. Follow the separate dashboard steps only for an approved plan update.
 
+## Move to a new block
+
+Use one private ChatGPT Site or Claude Cloudflare deployment for multiple courses, with one iPhone pairing. The switcher is available in hosted dashboards starting with 1.9.0-beta.1. Computer-only and offline plans remain separate.
+
+1. **Upgrade once.** Follow [Update a connected plan](#update-a-connected-plan). Wait for queued edits to sync. Back up your current script privately. Open **iPhone widget** on your own upgraded dashboard, download its script and replace the contents of the existing paired script in Scriptable. Keep its name, account and address. Run it once and verify your current plan and checked tasks. Skip the pairing steps if connected. Older scripts keep targeting the original block.
+2. **Prepare the next block.** Choose **Blocks → Add next block**. Enter the course, choose Blackboard or uploaded slides and copy the request into your existing Codex or Claude Code project. Confirm the course dates and Google Calendar. Review the draft, sources, missing lectures, study budget, providers and optional flashcard settings. Approve publishing the draft to your same private deployment. The button prepares a request. It cannot read your school accounts by itself.
+3. **Preview first.** Refresh your dashboard. Use **Blocks → Preview plan** to inspect a read-only draft. This leaves your live widget alone. Choose **Switch block** when ready. Switch now or schedule a date. You can cancel a scheduled switch in Blocks. The first refresh after midnight Central activates it. If your phone is offline, reconnect and let queued edits finish before it switches.
+4. **Revisit a past course.** Under **Blocks → Cloud archive**, view your past plan and checks or choose **Restore block** to make it current again. Unfinished tasks stay in their original block. Switching never changes Anki.
+
+The cloud keeps the detailed plan, progress and synced custom tasks. Scriptable replaces its previous schedule and progress cache after a successful switch. Personal device-only edits and preferences stay local. Files you have already saved or opened in other apps and private project backups are separate. Private hosting limits still apply. Keep source links when possible. If a build is too large, shorten the new draft or link to materials and leave the current archive intact.
+
 ## Keep your phone paired
 
 Starting in 1.8.0-beta.2, a paired iPhone stays connected even if you take a long break. The one-time pairing code still expires after ten minutes. Browser sign-in and any separate hosting credentials follow their own rules.
 
 - **Already connected?** Follow [Update a connected plan](#update-a-connected-plan) for the same Site or Cloudflare Worker and database. Updating the tool alone leaves your current dashboard unchanged. For a computer-hosted plan, restart the upgraded server with the same data folder.
-- **After publishing**, open the upgraded dashboard or sync once while the old pairing is active. Check **iPhone widget** for the paired status. No new script or setup code is needed for an active phone.
+- **After publishing**, open the upgraded dashboard or sync once while the old pairing is active. Check **iPhone widget** for the paired status. An active phone keeps its pairing. For block switching, update the script once as described above.
 - **Previously expired or disconnected?** Pair again from your dashboard. Old credentials stay inactive. Your saved progress stays on the same plan.
 - **Lost or replaced your phone?** Use **iPhone widget → Disconnect widget**. Pairing a replacement also revokes the previous phone. On ChatGPT Sites, rotate the Site credential as well if a device is lost.
 
@@ -36,7 +47,7 @@ Use the download in **Updates** or choose your existing setup below. On GitHub, 
 | Codex with separate tools | [Study-Individual.zip](./Study-Individual.zip) · Use **Study-Planning.zip** for your dashboard. Update only the tools you already use. |
 | Claude chat or an existing Claude Code project ZIP | [Study-Hub-Claude.zip](./Study-Hub-Claude.zip) |
 
-**No iPhone update is needed for 1.8.0-beta.2.** Keep your existing Scriptable script and pairing. Update the phone script only if a future release specifically requires it.
+**For 1.9.0-beta.1**, update your existing Scriptable script once to enable automatic block switching. Never paste someone else’s paired script or share your private deployment files.
 
 ## Update a connected plan
 

@@ -93,3 +93,7 @@ In the included settings form or [Claude Settings](./Claude-Settings.html), choo
 Use the hosted dashboard for synced checks. Each option starts with its own progress. Back up existing checks first. Keep your owner key, codes, generated files and plan private. Share only the original download.
 
 See [dashboard setup and upgrades](./Desktop-and-video-setup.md) to update a paired plan, use your phone links and recover interrupted edits.
+
+## Continue to another block
+
+In a connected plan, choose **Blocks → Add next block** and review your schedule and slides with your study assistant. Publish the next block as a draft to the same deployment. Preview it before switching. [Follow the block guide](./Updates.md#move-to-a-new-block) for the one-time phone script update, automatic switches and private archive.

@@ -77,7 +77,7 @@ Open the matching `https://NAME.SUBDOMAIN.workers.dev` address. The signed-out v
 - **Study Hub upgrade** — Let queued edits sync. After upgrading the Claude tool, use the backup and revision steps below with your current `plan.json` in place of `new-plan.json`. Keep the owner key, browser session and paired script. Compare progress, custom tasks, preferences and paired status before and after deployment.
 - **Missing checks** — Verify the address, connectivity and account limits. Open the widget background and select **Settings → Plan sync → Sync now**. Let queued changes finish before disconnecting. The downloaded Plan.html stays separate.
 - **Lost phone** — Choose **iPhone widget → Disconnect widget**. Pairing a new phone replaces the previous one. Pairing has no time limit, even after inactivity. The ten-minute code is only for setup. Signing back into the dashboard is separate.
-- **Upgrading from an older release** — Update the same Worker with its original database. Open the updated dashboard or sync once while your current pairing is active. If it already expired, create a fresh code. You can keep your existing Scriptable script.
+- **Upgrading from an older release** — Update the same Worker with its original database. Open the updated dashboard or sync once while your current pairing is active. If it already expired, create a fresh code. For Blocks, replace the contents of the paired script once with the new iPhone widget download. Keep the same script name.
 - **New lectures** — Keep private backups of plan.json, choices.json and the entire cloud-v1 directory. Back up your D1 data privately before changes. Keep the original plan ID and the IDs of unchanged tasks. Save the revision as new-plan.json. In the private project folder, run the following steps using the latest deployment folder for `--previous` and a new folder for `--out`.
 
 ```sh
@@ -87,7 +87,7 @@ python3 -IB "$P/scripts/cloudflare.py" --input new-plan.json --settings choices.
 (cd cloud-v2/worker && npx wrangler@4 deploy --dry-run)
 ```
 
-Review the revised data and verify the **same** account, Worker, address and D1 database. With approval run `(cd cloud-v2/worker && npx wrangler@4 deploy)`. Keep the existing database and skip the initial migration. Refresh both devices and confirm a previously completed task. Removing or changing a task ID can hide its previous check. Updating the GitHub download alone does not deploy a student’s plan or fetch new lectures.
+Review the revised data and verify the **same** account, Worker, address and D1 database. With approval run `(cd cloud-v2/worker && npx wrangler@4 d1 migrations apply DB --remote && npx wrangler@4 deploy)`. Apply pending migrations only. Keep the original migration history and database. Refresh both devices and confirm a previously completed task. Removing or changing a task ID can hide its previous check. Updating the GitHub download alone does not deploy a student’s plan or fetch new lectures.
 
 - **Lost or exposed key** — Use the same revision procedure with the current plan and add `--rotate-owner` to the Python command. Save the fresh key privately. Deploying this change invalidates old browser sessions. Sign in with the new key, disconnect any paired widget and pair your own phone again. Retain the latest binding and migration for future updates.
 - **Stop hosting** — Save any needed progress privately first. Disconnect the widget. In your account, identify this exact Worker and D1 database using binding.json. Removing the Worker stops access. Deleting the database also removes saved progress. Never remove a resource from another project.
@@ -101,3 +101,28 @@ Sign in to the dashboard in your browser. Use **Refresh** or **↻ Sync now** to
 By default, use source labels and verified links. To include approved files, place only the learner’s own authorized copies in a private folder named materials. A source with URL `materials/lectures/unit-1.pdf` refers to `lectures/unit-1.pdf` inside that folder. Link the task’s `attachmentId` to the source ID. Pass `--materials /path/to/materials` to the builder at every build, including updates. Keep portable paths in your editable plan. The builder packages referenced PDF, CSV, JSON and Markdown files only. Keep these files out of the shared kit. Never reuse another student’s private site links or include passwords, tokens, classmates’ data or deck contents.
 
 Use the same private site and database, the existing plan ID, the previous build via `--previous` and stable assignment IDs. Verify the signed-in links, check that signed-out access is blocked and compare progress and paired status before and after updating. Keep a private rollback copy.
+
+## Add a block to a paired plan
+
+Use the existing private project and latest deployed build. Keep each course's input plan, settings and handouts in its own subfolder. Begin with the active course's settings as editable defaults. Confirm the new course and term, relevant Google Calendar, Blackboard or uploaded lectures, time budget, video providers, optional flashcard choices, yield filters and new-card limits. Respect the existing permissions. Do not change Anki, start recurring checks or sign into unrelated services. Build the full block through the final, including any gaps or unknown dates for the learner to verify.
+
+Review the draft with the learner before deployment. Use a fresh unique plan ID, the same time zone, and distinct paths for different handouts. Reuse existing private links where possible. Keep a private backup. Add the draft to the latest deployment using --previous and --add-block. Verify the owner, address, original plan ID, database, all prior blocks, existing checks and paired phone before and after. Never publish private files to a public repository. For a revision of an existing block use its own ID and omit --add-block. Preserve all existing dates, task IDs and video IDs. Use the most recent complete deployment as --previous every time.
+
+The learner opens Blocks to preview, switch now or schedule the first refresh after midnight Central. Leave the active block unchanged when publishing. Past plans and synced checks remain in the hosted archive. Disconnecting a phone is unnecessary. Existing users upgrade the paired script contents once using their own dashboard's iPhone widget download, keeping the same name and device credentials. Let pending edits sync before switching. Personal device-only fields remain local.
+
+### Add a draft to the existing Worker
+
+From the same private course project, use the new block’s files and the latest deployment folder. Set P to the current Planning module. Include --materials for new approved attachments when necessary.
+
+```sh
+python3 -IB "$P/scripts/cloudflare.py" --input next/plan.json --settings next/choices.json --previous cloud-v1 --add-block --out cloud-v2
+(cd cloud-v2/worker && npx wrangler@4 deploy --dry-run)
+```
+
+Verify the private build, all original assignments and the same account, Worker, D1 binding and address. After approval, apply only pending migrations and publish from the new worker folder.
+
+```sh
+(cd cloud-v2/worker && npx wrangler@4 d1 migrations apply DB --remote && npx wrangler@4 deploy)
+```
+
+Keep 0001_start.sql intact. The 0002_blocks migration adds a table for switching. Never reset the database, create a new Worker or rotate keys to add a draft.

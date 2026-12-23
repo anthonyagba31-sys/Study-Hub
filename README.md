@@ -1,5 +1,5 @@
 # Study Hub
-**Classmate beta · 1.8.0-beta.2**
+**Classmate beta · 1.9.0-beta.1**
 
 ## Quick install
 
@@ -12,7 +12,7 @@
 
 **Want to try it first?** Open the [interactive walkthrough](./Study-Hub-Walkthrough.html), choose **Download raw file** and open the saved HTML in your browser. Practice with sample data, including a simulated two-way sync. No sign-in required.
 
-**Already using Study Hub?** Keep your current folder, plan and paired phone. [Update the existing dashboard](./Updates.md#keep-your-phone-paired) to remove the old pairing deadline.
+**Already using Study Hub?** Keep your current folder, plan and paired phone. [Upgrade once for Blocks](./Updates.md#move-to-a-new-block) to preview the next course, switch now or schedule a change at midnight Central, and revisit past plans without pairing again.
 
 #### Claude Code
 
