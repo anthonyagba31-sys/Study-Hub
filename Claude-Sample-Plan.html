@@ -334,7 +334,7 @@ nav,nav>.flex{flex-wrap:wrap}
 <div class="card pad pace"><div class="cap">Daily budget</div><div class="row"><b id="budget"></b></div><div class="track"><div class="fill" id="paceBar"></div></div><p class="sub" id="pace"></p></div>
 </aside></main>
 <footer class="sub" id="footer"></footer>
-<p style="text-align:center;font-size:.88rem;margin:10px auto 28px"><a style="color:inherit;text-decoration:underline" rel="noopener noreferrer" target="_blank" href="https://github.com/anthonyagba31-sys/Study-Hub/blob/main/Updates.md">Check for updates ↗</a> · Claude 1.10.0-beta.2-claude.1 · Offline plan</p>
+<p style="text-align:center;font-size:.88rem;margin:10px auto 28px"><a style="color:inherit;text-decoration:underline" rel="noopener noreferrer" target="_blank" href="https://github.com/anthonyagba31-sys/Study-Hub/blob/main/Updates.md">Check for updates ↗</a> · Claude 1.10.0-beta.3-claude.1 · Offline plan</p>
 </div>
 <dialog id="colorDialog" aria-labelledby="colorsTitle" aria-describedby="colorsHint">
     <h2 id="colorsTitle">Dashboard colors</h2>
@@ -931,6 +931,47 @@ function mountBlockGuide(host, opts) {
       download(name,'\ufeff'+text+'\r\n','text/csv');
     },'guide-jump');
   }
+  function noteRequest(){
+    const box=node('details','guide-downloads');
+    box.append(node('summary','guide-jump','Send to notes'),
+      node('p','','Choose an app, then copy the request to Study Hub in your course folder. This page won’t send files or start a schedule.'));
+    function menu(label,entries){
+      const field=node('label','',label), select=node('select','guide-copy-title');
+      for(const [value,caption] of entries){
+        const option=node('option','',caption);option.value=value;select.append(option);
+      }
+      field.append(select);box.append(field);return select;
+    }
+    const app=menu('Note app',[['','Choose an app'],['Notability','Notability'],['Goodnotes','Goodnotes'],['other','I use another app']]);
+    const other=node('label','','Which app do you use?'), name=node('input','guide-copy-title');
+    name.maxLength=40;name.placeholder='e.g. OneNote';other.append(name);box.append(other);
+    const files=menu('Files',[['lecture slides','Lecture slides'],['assigned video PDFs','Assigned video PDFs'],['lecture slides and assigned video PDFs','Both']]);
+    const mode=menu('When',[['once','Just this time'],['auto','Set up automatic imports']]);
+    const status=node('p','guide-copy',''), message=node('p','guide-copy','');
+    status.setAttribute('role','status');
+    const copy=button('Copy request',async()=>{
+      const request=message.textContent;
+      if(!request||copy.disabled)return;
+      try{
+        await navigator.clipboard.writeText(request);
+        status.textContent='Copied. Paste this request into Study Hub to continue.';
+      }catch{
+        status.textContent='Select the request above and copy it into Study Hub.';
+      }
+    },'guide-jump');
+    function update(){
+      other.hidden=app.value!=='other';
+      const label=other.hidden?app.value:name.value.trim();
+      copy.disabled=!label||!/[\p{L}\p{N}]/u.test(label)||/[\p{C}\p{Zl}\p{Zp}<>:/@\\]/u.test(label);
+      status.textContent=copy.disabled&&app.value?'Enter the app name only.':'';
+      message.textContent=copy.disabled?'':(mode.value==='auto'?'Set up automatic imports for new or revised ':'Send this block’s current ')+files.value+
+        ' to '+JSON.stringify(label)+'. Confirm the block and folders'+(mode.value==='auto'?' and schedule':'')+
+        ' if needed. Check for duplicates before downloading and importing. Keep annotated originals. Verify each note and flag any files I need to import manually.';
+    }
+    for(const el of [app,name,files,mode])el.oninput=el.onchange=()=>{if(el===app||el===name)mode.value='once';update()};
+    box.append(message,copy,status);
+    update();return box;
+  }
   function downloads(){
     const group=node('section','guide-downloads');
     group.append(node('h3','','Downloads'),node('p','guide-copy','Keep files containing course details and calendar links private.'));
@@ -1137,7 +1178,7 @@ function mountBlockGuide(host, opts) {
         resourceLinks(body,issue.sourceIds);result++;
       }
     } else if(view==='sources'){
-      if(!filter&&!search.value&&!target){downloads();catalog()}
+      if(!filter&&!search.value&&!target){panel.append(noteRequest());downloads();catalog()}
       for(const s of sources.values()){
         if(target&&target!==s.id||filter&&filter!==s.kind||!matches(s.title,s.kind,s.locator,s.notes,s.updated,s.id,s.filename))continue;
         const body=entry(panel,s.title,[s.kind,s.locator,s.updated].filter(Boolean).join(' · '));

@@ -3,24 +3,24 @@
   "product": "study-hub",
   "editions": {
     "chatgpt": {
-      "version": "1.10.0-beta.2",
+      "version": "1.10.0-beta.3",
       "notes": [
-        "Widget 4.32 restores the days remaining until your next exam on the Home Screen and in Scriptable. On 4.31, open Settings → Check for updates, tap Update now and run the same script again. Your paired plan stays in place.",
-        "Already using v4.30 with Blocks? From GitHub, save Study-Hub-Setup.js as a separate script in iCloud Drive → Scriptable. Run it once and confirm Update now. Keep your existing widget and private plan.",
-        "For other older scripts, see the update guide. Keep your original pairing and sync address. Run the same widget script again after installation.",
-        "During normal refreshes the widget checks GitHub daily for signed, compatible releases. Tap Update → Update now to back up and install. Run the same script again. Widget updates leave your hosted plan and tools alone."
+        "Switch now keeps your semester schedule. Open a block early and return whenever you like. Scheduled changes still happen on the first refresh after midnight Central.",
+        "Update your existing private ChatGPT Site in place. Keep the same plan, progress, preferences and phone pairing. No widget update is required for this fix.",
+        "Review Blocks after updating. Re-enter any dates cleared by an older version. Use Edit semester to adjust dates or Cancel switch to remove just one.",
+        "Optional note imports are available in Resources. Choose Notability, Goodnotes or another app. Study Hub checks for duplicates before downloading and filing. Automatic imports require separate setup and app access."
       ],
-      "widgetUpdate": true
+      "widgetUpdate": false
     },
     "claude": {
-      "version": "1.10.0-beta.2-claude.1",
+      "version": "1.10.0-beta.3-claude.1",
       "notes": [
-        "Widget 4.32 restores the days remaining until your next exam on the Home Screen and in Scriptable. On 4.31, open Settings → Check for updates, tap Update now and run the same script again. Your paired plan stays in place.",
-        "Already using v4.30 with Blocks? From GitHub, save Study-Hub-Setup.js as a separate script in iCloud Drive → Scriptable. Run it once and confirm Update now. Keep your existing widget and private plan.",
-        "For other older scripts, see the update guide. Keep your original pairing and sync address. Run the same widget script again after installation.",
-        "During normal refreshes the widget checks GitHub daily for signed, compatible releases. Tap Update → Update now to back up and install. Run the same script again. Widget updates leave your hosted plan and tools alone."
+        "Switch now keeps your semester schedule. Open a block early and return whenever you like. Scheduled changes still happen on the first refresh after midnight Central.",
+        "Update your existing Cloudflare deployment in place. Keep the same plan, progress, preferences and phone pairing. No widget update is required for this fix.",
+        "Review Blocks after updating. Re-enter any dates cleared by an older version. Use Edit semester to adjust dates or Cancel switch to remove just one.",
+        "Optional note imports are available in Resources. Choose Notability, Goodnotes or another app. Study Hub checks for duplicates before downloading and filing. Automatic imports require separate setup and app access."
       ],
-      "widgetUpdate": true
+      "widgetUpdate": false
     }
   }
 }

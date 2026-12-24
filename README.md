@@ -1,5 +1,5 @@
 # Study Hub
-**Classmate beta · 1.10.0-beta.2**
+**Classmate beta · 1.10.0-beta.3**
 
 ## Quick install
 
@@ -11,6 +11,14 @@
 | Claude Code | [Install and plan your block (PDF)](./Study-Hub-for-Claude.pdf) | [Cloudflare + Scriptable (PDF)](./Scriptable-Setup-Claude.pdf) |
 
 **Want to try it first?** Open the [interactive walkthrough](./Study-Hub-Walkthrough.html), choose **Download raw file** and open the saved HTML in your browser. Practice with sample data, including a simulated two-way sync. No sign-in required.
+
+**Semester scheduling** · **Switch now** keeps upcoming dates, even if you open a block early and then switch back. [Update your existing dashboard](./Updates.md#update-a-connected-plan) and verify the dates under **Blocks**. Keep your paired phone as is.
+
+## Send to notes
+
+Choose **Resources → Send to notes** in Settings. Select Notability, Goodnotes, another app, or skip. For a single batch, use **Sources → Send to notes** in a detailed plan and paste the request into Study Hub. You can also ask to send a lecture directly.
+
+Study Hub checks existing files and notes first. It preserves annotated copies when a lecture changes. For automatic imports, tell your assistant which folders to use and when to check. It needs an available scheduler and access to the chosen app. With no app access you get a manual filing list. Existing students keep their current settings until they opt in.
 
 **Widget 4.32** restores the days remaining until your next exam on the Home Screen and in the Scriptable dashboard. [Update your existing widget](./Updates.md#update-your-iphone-widget) without rebuilding your plan or pairing again.
 

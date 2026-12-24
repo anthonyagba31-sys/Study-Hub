@@ -1,6 +1,6 @@
 ---
 name: study-hub
-description: Plan or update a private medical school study block from calendars, Blackboard or uploaded slides. Use for Study Hub setup, lecture review, video assignments, optional flashcards, quizzes, the full dashboard and Scriptable widget sync in Codex or Claude Code.
+description: Plan or update a private medical school study block from calendars, Blackboard or uploaded slides. Use for Study Hub setup, lecture review, video assignments, optional flashcards, quizzes, optional Notability or Goodnotes imports, the full dashboard and Scriptable widget sync in Codex or Claude Code.
 ---
 
 # Study Hub
@@ -41,3 +41,7 @@ For a widget-only update, use [Update your iPhone widget](Updates.md#update-your
 For a new block on a connected dashboard, read Updates.md and the installed Planning guide. Use the same latest private build with --previous and --add-block for a new draft. Never replace the previous course or change its original pairing. Keep the active block until the student chooses when to switch.
 
 Choose **Blocks → Schedule semester** on an updated hosted dashboard to schedule multiple published drafts. Save dates only when requested. Verify the dates, active block, pairing and progress after saving. Publishing more drafts alone never changes this schedule.
+
+## Send to notes
+
+For new students, offer optional imports. If they do not use Notability, ask which app they use, for example Goodnotes. Honor a skip. For direct requests, read the selected edition’s `modules/resources/references/send-to-notes.md`. Use the private receipt checks before download and import. A preference alone never starts automation. If an older installation lacks these files, follow Updates.md for an in-place tool update without changing the student’s study data.
