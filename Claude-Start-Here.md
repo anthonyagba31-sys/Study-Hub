@@ -99,3 +99,9 @@ See [dashboard setup and upgrades](./Desktop-and-video-setup.md) to update a pai
 ## Continue to another block
 
 In a connected plan, choose **Blocks → Add next block** and review your schedule and slides with your study assistant. Publish the next block as a draft to the same deployment. Preview each draft. Choose **Blocks → Schedule semester**, confirm the dates and select **Save schedule**. Use **Edit semester** to review or change them. [Follow the block guide](./Updates.md#move-to-a-new-block) for the one-time phone script update, automatic switches and private archive.
+
+## Send to notes
+
+Choose **Resources → Send to notes** in Settings. Select Notability, Goodnotes, another app, or skip. For a single batch, use **Sources → Send to notes** in a detailed plan and paste the request into Study Hub. You can also ask to send a lecture directly.
+
+Study Hub checks existing files and notes first. It preserves annotated copies when a lecture changes. For automatic imports, tell your assistant which folders to use and when to check. It needs an available scheduler and access to the chosen app. With no app access you get a manual filing list. Existing students keep their current settings until they opt in.

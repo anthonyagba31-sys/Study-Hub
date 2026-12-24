@@ -9,6 +9,12 @@
 
 Changing tools alone leaves the deployed dashboard and phone script at their existing versions. Follow the separate dashboard steps only for an approved plan update.
 
+## Send to notes
+
+Choose **Resources → Send to notes** in Settings. Select Notability, Goodnotes, another app, or skip. For a single batch, use **Sources → Send to notes** in a detailed plan and paste the request into Study Hub. You can also ask to send a lecture directly.
+
+Study Hub checks existing files and notes first. It preserves annotated copies when a lecture changes. For automatic imports, tell your assistant which folders to use and when to check. It needs an available scheduler and access to the chosen app. With no app access you get a manual filing list. Existing students keep their current settings until they opt in.
+
 ## Update your iPhone widget
 
 Widget build **4.32** restores the exam countdown on the Home Screen and in the Scriptable dashboard for ChatGPT and Claude. For example, selecting Dec 23 for a Jan 11 exam shows **19 days**. The day before the exam shows **TOMORROW!** and the exam date shows **TODAY!** until the scheduled end time. Previewing a future exam day keeps **TODAY!** visible. If you have build 4.31, use the built-in updater below. Your phone, hosted dashboard and installed study tools each have their own version. A widget update changes only the software in your paired script. Your study plans, progress, preferences and pairing stay in place. Offline previews use a separate script.
@@ -46,7 +52,9 @@ Use one private ChatGPT Site or Claude Cloudflare deployment for multiple course
 1. **Upgrade once.** Follow [Update a connected plan](#update-a-connected-plan). Widgets from 1.9.0-beta.1 onward support block switches. If your script predates Blocks, [update your paired widget](#update-your-iphone-widget) first. Older scripts keep targeting the original block.
 2. **Prepare the next block.** Choose **Blocks → Add next block**. Enter the course, choose Blackboard or uploaded slides and copy the request into your existing Codex or Claude Code project. Confirm the course dates and Google Calendar. Review the draft, sources, missing lectures, study budget, providers and optional flashcard settings. Approve publishing the draft to your same private deployment. The button prepares a request. It cannot read your school accounts by itself.
 3. **Preview first.** Refresh your dashboard. Use **Blocks → Preview plan** to inspect a read-only draft. This leaves your live widget alone. Repeat for each upcoming block.
-4. **Schedule the semester.** With the hosted dashboard updated to 1.9.0-beta.2 or later, open **Blocks → Schedule semester**. Review the proposed start dates. Choose the blocks you want, set distinct future dates and select **Save schedule**. Reopen **Blocks** to verify every date. An existing single switch carries over. Add any later drafts with **Edit semester**. Use **Cancel switch** to remove one date. Choosing **Switch now** clears all future switches.
+4. **Schedule the semester.** With the hosted dashboard updated to 1.9.0-beta.2 or later, open **Blocks → Schedule semester**. Review the proposed start dates. Choose the blocks you want, set distinct future dates and select **Save schedule**. Reopen **Blocks** to verify every date. An existing single switch carries over. Add any later drafts with **Edit semester**. Use **Cancel switch** to remove one date. Starting with dashboard **1.10.0-beta.3**, **Switch now** keeps every scheduled date. You can open a block early and return to your current one. If you stay in the upcoming block, its date passes without resetting your progress.
+
+If you use an older dashboard, [update your existing connected plan](#update-a-connected-plan) before switching manually. Keep your paired phone and current sync address. Check the dates under **Blocks**. If a prior manual switch cleared a date, enter it again. For an archived block, open **Restore block** and choose **Schedule switch** with a future date. Then check **Edit semester** to confirm the entire schedule.
 
    Your plan changes on the first refresh after midnight Central on each saved date. Your widget follows on its next successful sync. If you are offline for more than one switch, pending checks sync to their original block and the widget loads the latest due block. The intervening blocks stay in your archive.
 5. **Revisit a past course.** Under **Blocks → Cloud archive**, view your past plan and checks or choose **Restore block** to make it current again. Unfinished tasks stay in their original block. Switching never changes Anki.
