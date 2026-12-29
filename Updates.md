@@ -15,6 +15,12 @@ Choose **Resources → Send to notes** in Settings. Select Notability, Goodnotes
 
 Study Hub checks existing files and notes first. It preserves annotated copies when a lecture changes. For automatic imports, tell your assistant which folders to use and when to check. It needs an available scheduler and access to the chosen app. With no app access you get a manual filing list. Existing students keep their current settings until they opt in.
 
+## Dashboard colors
+
+ChatGPT **1.10.0-beta.5** and Claude **1.10.0-beta.5-claude.1** give all six themes equal space. Midnight stays on one line, even when selected. On narrow screens the buttons stack as needed. The change also applies to offline plans.
+
+For a [connected plan](#update-a-connected-plan), update the same deployment and keep your existing course folder, task IDs and storage. Your saved colors and checkmarks stay in place. Keep your current iPhone script and pairing.
+
 ## Alternating daily cards
 
 In dashboard **1.10.0-beta.4** and **1.10.0-beta.4-claude.1**, **Colors** controls the tint of every second day card. Both layouts adapt to the sections present that day. Days with Anki assignments have a separate **Today’s Anki decks** card. It follows **Watch plan** or **Daily list** when present. Checking an assignment updates Study Hub only.
