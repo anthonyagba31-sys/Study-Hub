@@ -1,5 +1,5 @@
 # Study Hub
-**Classmate beta · 1.10.0-beta.4**
+**Classmate beta · 1.10.0-beta.5**
 
 ## Quick install
 

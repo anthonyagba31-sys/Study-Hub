@@ -15,18 +15,23 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 295px;gap:26px;margin-top:
 }
 
 #colorDialog {
-  width:min(390px,94vw); max-height:92dvh; border-radius:22px; border:1px solid var(--line);
+  width:min(420px,94vw); max-height:92dvh; border-radius:22px; border:1px solid var(--line);
   padding:clamp(16px,5vw,22px); background:#fff; color:#192824;
   box-shadow:0 15px 70px #0004;
 }
 #colorDialog::backdrop {background:#04122266}
 #colorDialog h2 {font-size:1.4rem; margin:0}
 #colorDialog p {font-size:.88rem; margin:.45rem 0 1rem}
-#palettes {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px}
+#palettes {
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,8.75rem),1fr));
+  grid-auto-rows:1fr; gap:8px;
+}
 #palettes button,#colorDialog label {
   display:flex; align-items:center; justify-content:start; gap:9px;
   font-size:.9rem; padding:.5rem .65rem; background:#fff; color:#192824
 }
+#palettes button {min-width:0; min-height:44px; white-space:nowrap; overflow-wrap:normal}
+#palettes button:focus-visible {outline:2px dashed var(--accent); outline-offset:-5px}
 #palettes button::before {
   content:""; flex:none; width:21px; height:21px; border-radius:50%; border:1px solid var(--soft);
   background:linear-gradient(135deg,var(--sample-base) 50%,var(--sample-accent) 50%);
@@ -34,7 +39,11 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 295px;gap:26px;margin-top:
 #palettes button[aria-pressed=true],#colorDialog fieldset.selected {
   border-color:var(--accent); box-shadow:inset 0 0 0 1px var(--accent);
 }
-#palettes button[aria-pressed=true]::after {content:"✓"; margin-left:auto; color:var(--accent)}
+/* Reserve the same checkmark space before and after selection. */
+#palettes button::after {
+  content:""; flex:0 0 1em; margin-inline-start:auto; text-align:center; color:var(--accent);
+}
+#palettes button[aria-pressed=true]::after {content:"✓"}
 #colorDialog fieldset {
   display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); margin:.8rem 0;
   border:1px solid var(--line); border-radius:14px; padding:4px 8px 8px; min-width:0;
@@ -57,7 +66,6 @@ nav,nav>.flex{flex-wrap:wrap}
  nav{padding-block:12px}
  nav button{padding:9px 7px;font-size:13px}
  nav>.flex{gap:6px}
- #palettes button[aria-pressed=true]::after{display:none}
  #palettes button{padding-inline:.45rem;gap:6px}
  #colorDialog label{gap:4px;font-size:.8rem}
 }
@@ -351,7 +359,7 @@ nav,nav>.flex{flex-wrap:wrap}
 <div class="card pad pace"><div class="cap">Daily budget</div><div class="row"><b id="budget"></b></div><div class="track"><div class="fill" id="paceBar"></div></div><p class="sub" id="pace"></p></div>
 </aside></main>
 <footer class="sub" id="footer"></footer>
-<p style="text-align:center;font-size:.88rem;margin:10px auto 28px"><a style="color:inherit;text-decoration:underline" rel="noopener noreferrer" target="_blank" href="https://github.com/anthonyagba31-sys/Study-Hub/blob/main/Updates.md">Check for updates ↗</a> · Claude 1.10.0-beta.4-claude.1 · Offline plan</p>
+<p style="text-align:center;font-size:.88rem;margin:10px auto 28px"><a style="color:inherit;text-decoration:underline" rel="noopener noreferrer" target="_blank" href="https://github.com/anthonyagba31-sys/Study-Hub/blob/main/Updates.md">Check for updates ↗</a> · Claude 1.10.0-beta.5-claude.1 · Offline plan</p>
 </div>
 <dialog id="colorDialog" aria-labelledby="colorsTitle" aria-describedby="colorsHint">
     <h2 id="colorsTitle">Dashboard colors</h2>
