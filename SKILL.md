@@ -30,7 +30,7 @@ Use this Claude Code plugin or Codex skill in the student's chosen private cours
 
 ## First use and continuity
 
-For a new block, offer the full schedule from the first class through the final exam. Ask which calendar or schedule to use and whether slides come from Blackboard or uploaded files. Honor the student's time budget, video providers and optional flashcard choices. Check access before promising any connection.
+For a new block, offer the full schedule from the first class through the final exam. Ask which calendar or schedule to use and whether slides come from Blackboard or uploaded files. Honor the student's time budget, Third Party Video Resource choices and optional flashcard choices. Check access before promising any connection.
 
 For an existing plan, retain its plan and task IDs, progress, custom tasks, preferences, hosting address, database and widget pairing. Setup alone never authorizes a rebuild, deployment, new pairing, sign-in or card change. For updates, distinguish the installed skill from a deployed dashboard. Read [Updates.md](Updates.md) before proposing a revision. Use the same edition and previous build for any approved connected upgrade.
 

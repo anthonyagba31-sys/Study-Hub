@@ -382,6 +382,15 @@ nav,nav>.flex{flex-wrap:wrap}
 .reading-details .reading-refs{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:5px 12px;margin:10px 0 0;font-size:14px;line-height:1.45}
 .reading-details .reading-refs dt{color:var(--read-brand);font-weight:650}
 .reading-details .reading-refs dd{color:var(--read-quiet);margin:0}
+.reading-details{container-type:inline-size}
+@container (max-width:490px){
+ .reading-details .reading-refs{grid-template-columns:minmax(0,1fr);gap:2px}
+ .reading-details .reading-refs dt:not(:first-child){margin-top:6px}
+}
+@media(max-width:600px){
+ .reading-details .reading-refs{grid-template-columns:minmax(0,1fr);gap:2px}
+ .reading-details .reading-refs dt:not(:first-child){margin-top:6px}
+}
 .reading-details .reading-note,.reading-details .reading-conflict{padding:12px 14px;margin-top:4px;border-radius:10px;font-size:14px;line-height:1.5;break-inside:avoid}
 .reading-details .reading-note{border:1px solid var(--read-line)}
 .reading-details .reading-conflict{background:#fff4de;color:#763908;border:1px solid #ebce9d}
@@ -1038,7 +1047,7 @@ function mountBlockGuide(host, opts) {
     recall:['Recall','Try each prompt from memory. Check it when you can explain the answer.'],
     cards:['Study flashcards','Prepare a review request from your lecture sources. No cards are changed here.'],
     gaps:['Gaps & changes','Check missing coverage, conflicting dates and revised materials.'],
-    sources:['Sources','Find the materials used to build your plan. Course and provider links may require sign-in.']
+    sources:['Sources','Find the materials used to build your plan. Course links and Third Party Video Resource links may require sign-in.']
   };
   function options(control,label,items){
     control.replaceChildren();control.hidden=items.length<2;
@@ -1282,7 +1291,7 @@ function mountBlockGuide(host, opts) {
           const tasks=day.tasks.filter(opts.visible);
           return (tasks.length?tasks:[{}]).map(t=>[day.date,day.focus,t.title,t.minutes,t.source]);
         })),
-      exportCsv('Video list','videos.csv',['Date','Title','Provider','Mode','Minutes assigned','Sections','Link'],()=>
+      exportCsv('Video list','videos.csv',['Date','Title','Third Party Video Resource','Mode','Minutes assigned','Sections','Link'],()=>
         [...videos.values()].map(v=>[tasks.get(v.id)?.date||'Optional',v.title,platform(v),mode(v),tasks.get(v.id)?.minutes,v.sections,v.url]))
     );
     if(d.cards&&d.handoff)group.append(handoffButton());
@@ -1567,7 +1576,7 @@ function firstAidReading(task,book,node){
     row.append(heading);
     if(topic.focus)row.append(node('p','reading-focus',topic.focus));
     const refs=node('dl','reading-refs');
-    for(const [label,text] of [['Faculty',topic.faculty],['Provider',topic.provider]]){
+    for(const [label,text] of [['Faculty',topic.faculty],['Third Party Video Resource',topic.provider]]){
       if(text)refs.append(node('dt','',label),node('dd','',text));
     }
     if(refs.childElementCount)row.append(refs);

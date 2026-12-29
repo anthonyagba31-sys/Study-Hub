@@ -8,7 +8,7 @@ Use [Study Hub for ChatGPT](./README.md) or [Study Hub for Claude](./Claude-Star
 2. Enable **Video review** and choose any combination of **Boards & Beyond**, **Bootcamp**, **Sketchy** and **Pathoma**. Use **Other** for one additional library, such as Osmosis. Leave all unchecked to skip videos.
 3. Select clips or full lessons, set your playback speed and export **choices.json**. Keep it in your private course folder. Ask your assistant to use those choices when building the plan.
 
-> Plan my whole block using my schedule and slides. Match each objective to the best verified material across my chosen libraries. Use a single study budget and keep duplicate explanations optional. Show the provider, exact lesson, verified timestamps, source slides and gaps. Preserve the IDs of unchanged assignments. Show me a draft before publishing.
+> Plan my whole block using my schedule and slides. Match each objective to the best verified material across my chosen libraries. Use a single study budget and keep duplicate explanations optional. Show the Third Party Video Resource, exact lesson, verified timestamps, source slides and gaps. Preserve the IDs of unchanged assignments. Show me a draft before publishing.
 
 **By resource** separates libraries. **Daily list** shows the library next to the task. Short sections and full lessons stay distinguishable on the phone. If the library is unknown, you may see a generic video label. An assignment without a verified link can still show a name and time.
 

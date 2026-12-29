@@ -136,7 +136,7 @@ textarea{font-size:16px;font-weight:450;margin-top:6px;resize:vertical;display:b
 </template>
 <template id="videos">
 <fieldset id="providers">
-<legend>Choose any video libraries you use</legend>
+<legend>Third Party Video Resource</legend>
 <div class="grid">
 <label class="tagRow"><input type="checkbox" name="library" value="bnb">Boards &amp; Beyond</label>
 <label class="tagRow"><input type="checkbox" name="library" value="bootcamp">Bootcamp</label>
@@ -348,7 +348,7 @@ function showSources(use){
  if(use.includes('planning')&&getValue('goalDefaults').length)$('requestText').textContent+=' Use my daily goal choices from choices.json for the new block. Keep optional tasks available and use faculty slides to check lecture coverage.';
  const ids=use.includes('videos')?getValue('providers'):[];
  const names=ids.map(k=>k==='other'?(getValue('otherLabel')||'the library I name'):libraries[k]);
- $('requestText').textContent+=ids.length?' For videos, use only '+names.join(', ')+'. Confirm my access first. Check each player is muted before review. Label each lesson by provider and fit complementary assignments into one study budget.':' Skip videos and video account access.';
+ $('requestText').textContent+=ids.length?' For videos, use only '+names.join(', ')+'. Confirm my access first. Check each player is muted before review. Label each lesson with its Third Party Video Resource and fit complementary assignments into one study budget.':' Skip videos and video account access.';
 }
 $('copyRequest').onclick=async()=>{
  const message=$('requestText');
