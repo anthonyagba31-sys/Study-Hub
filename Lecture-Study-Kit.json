@@ -1,0 +1,17 @@
+{
+  "product": "lecture-study-kit",
+  "version": "5.0.0",
+  "skills": [
+    "lecture-to-anking",
+    "lecture-to-study-videos"
+  ],
+  "archive": "Lecture-Study-Kit-Codex.zip",
+  "sha256": "f04929983075a20e45a1c5e2b3472dbaae6fb657a6c5b728c86732191d63e9b3",
+  "bytes": 230612,
+  "files": 38,
+  "changes": [
+    "Native AnKing gap notes with verified illustrated backs and citations",
+    "Source checks, in-house copy safeguards, numbered lecture placement",
+    "Combined B&B or Bootcamp preview and optional GitHub update checks"
+  ]
+}
