@@ -8,9 +8,9 @@ To practice first, open the [interactive walkthrough](./Study-Hub-Walkthrough.ht
 
 **Daily goal** · Pick which tasks count in each block. All assigned resources count initially. In your plan, open **Daily goal**, uncheck any resources you want to keep optional, then save. For example, choose Anki and Bootcamp and leave faculty slides available for reference. Optional work keeps its checkmarks and contributes no time or tasks to the daily goal. Rechecking the resource restores its progress. Hiding a section only changes where it appears.
 
-Update the same connected plan first, then use **Settings → Check for updates** in Scriptable to install **4.34**. Run the same paired script. Open **Settings → Count toward daily goal** and save, or make your selection on the web. The next successful sync carries those choices across devices. Separate offline plans keep the choices on each device.
+Update the same connected plan first, then use **Settings → Check for updates** in Scriptable to install **4.35**. Run the same paired script. Open **Settings → Count toward daily goal** and save, or make your selection on the web. The next successful sync carries those choices across devices. Separate offline plans keep the choices on each device.
 
-**Already paired?** Widget **4.34** lets you choose resources separately for the Home Screen and Scriptable in **Settings → Resources**. Tap **Update → Update now** when a release is available, or open **Settings → Check for updates** in the Scriptable dashboard. Run the same script again after installation. If you don’t see that setting, [enable the updater once](./Updates.md#update-your-iphone-widget) and keep your pairing.
+**Already paired?** Widget **4.35** lets you choose resources separately for the Home Screen and Scriptable in **Settings → Resources**. Tap **Update → Update now** when a release is available, or open **Settings → Check for updates** in the Scriptable dashboard. Run the same script again after installation. If you don’t see that setting, [enable the updater once](./Updates.md#update-your-iphone-widget) and keep your pairing.
 
 **Already have a working course?** Keep using it. Skip installation and see [Updates](./Updates.md). If you use regular Claude chat, go to [Try it in Claude](#try-it-in-claude).
 
@@ -109,3 +109,11 @@ In a connected plan, choose **Blocks → Add next block** and review your schedu
 Choose **Resources → Send to notes** in Settings. Select Notability, Goodnotes, another app, or skip. For a single batch, use **Sources → Send to notes** in a detailed plan and paste the request into Study Hub. You can also ask to send a lecture directly.
 
 Study Hub checks existing files and notes first. It preserves annotated copies when a lecture changes. For automatic imports, tell your assistant which folders to use and when to check. It needs an available scheduler and access to the chosen app. With no app access you get a manual filing list. Existing students keep their current settings until they opt in.
+
+## Readings and a quieter daily plan
+
+Under **Daily goal**, choose **Verify only** for lecture comparisons or **Verify + read** for untimed assignments. Use **Off** to hide both. For a new edition, give your assistant the year, topics and confirmed page numbers from your copy. Ask it to recheck the references in your own block. Keep the textbook file out of the dashboard and repository.
+
+In **Close the loop**, matched slides and recall prompts share a lecture heading. Each retains its check. Select a daily section heading or **Collapse tabs** to simplify the view. This browser remembers your choices for the block. Collapsing a section leaves the daily goal unchanged.
+
+Update the existing dashboard first, then use **Settings → Check for updates** in Scriptable for 4.35. Keep the same script and pairing. In Scriptable Settings, tap a heading to open just that section. The phone remembers each section independently.

@@ -45,3 +45,7 @@ Choose **Blocks → Schedule semester** on an updated hosted dashboard to schedu
 ## Send to notes
 
 For new students, offer optional imports. If they do not use Notability, ask which app they use, for example Goodnotes. Honor a skip. For direct requests, read the selected edition’s `modules/resources/references/send-to-notes.md`. Use the private receipt checks before download and import. A preference alone never starts automation. If an older installation lacks these files, follow Updates.md for an in-place tool update without changing the student’s study data.
+
+## Optional First Aid
+
+For textbook checks and readings, use the planning module’s references/first-aid.md in the selected edition. Offer Off, Verify only and Verify + read. Ask for the edition and permitted page references. Recheck locators when the edition changes and keep the book out of the published plan. Keep existing checkmarks when grouping lecture resources or changing display preferences.

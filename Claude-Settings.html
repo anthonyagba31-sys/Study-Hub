@@ -106,6 +106,16 @@ textarea{font-size:16px;font-weight:450;margin-top:6px;resize:vertical;display:b
 <div id="themePreview" role="img" aria-label="Sample plan color preview">
 <div class="head">Today’s plan <small>Preview · 2 of 4</small></div><div class="track"></div>
 </div>
+<fieldset>
+<legend>First Aid for the USMLE Step 1</legend>
+<label for="firstAidMode">Use my textbook</label>
+<select id="firstAidMode">
+<option value="fa:off">Off</option>
+<option value="fa:read">Verify only</option>
+<option value="read">Verify + read</option>
+</select>
+<p id="faInstructions" hidden>Give the edition year and printed page numbers from your copy. Only use book files if your license allows this use. Keep the book out of Sources and GitHub. The dashboard receives page references and brief notes only. Readings have no time estimate.</p>
+</fieldset>
 <fieldset id="dailyGoal">
 <legend>Count toward my daily goal</legend>
 <p>Choose what counts toward progress, minutes and untimed tasks in this block. Unchecked resources stay available for reference. This won’t add any videos or cards.</p>
@@ -114,6 +124,7 @@ textarea{font-size:16px;font-weight:450;margin-top:6px;resize:vertical;display:b
 <label class="tagRow"><input type="checkbox" value="anki" checked>Anki</label>
 <label class="tagRow"><input type="checkbox" value="practice" checked>Review &amp; practice</label>
 <label class="tagRow"><input type="checkbox" value="mastery" checked>Mastery</label>
+<label id="bookGoal" class="tagRow"><input type="checkbox" value="firstaid" checked>First Aid readings</label>
 <label class="tagRow"><input type="checkbox" value="watch:bnb" checked>Boards &amp; Beyond</label>
 <label class="tagRow"><input type="checkbox" value="watch:bootcamp" checked>Bootcamp</label>
 <label class="tagRow"><input type="checkbox" value="watch:sketchy" checked>Sketchy</label>
@@ -200,8 +211,8 @@ const spec={
  resources:['Resources','M2 6h8l2 2h10v12H2ZM2 11h20',['resourceSource','notability','notesApp','autoImport']]
 };
 const filters={yieldMode:'all',yieldTags:[],includeUntagged:false};
-const goalKeys=["slides", "anki", "practice", "mastery", "watch:bnb", "watch:bootcamp", "watch:sketchy", "watch:pathoma", "watch:other"];
-const defaults={goalDefaults:[],widgetSync:'browser',course:'My block',timezone:'America/Chicago',minutes:60,exam:'both',layout:'resources',theme:'forest',provider:'none',providers:[],otherLabel:'',videos:'clips',speed:1,cards:'off',newCards:null,yield:'balanced',...filters,resourceSource:'files',notability:false,notesApp:'',autoImport:false,modules:SCOPE};
+const goalKeys=["firstaid", "fa:off", "fa:read", "slides", "anki", "practice", "mastery", "watch:bnb", "watch:bootcamp", "watch:sketchy", "watch:pathoma", "watch:other"];
+const defaults={goalDefaults:["fa:off"],widgetSync:'browser',course:'My block',timezone:'America/Chicago',minutes:60,exam:'both',layout:'resources',theme:'forest',provider:'none',providers:[],otherLabel:'',videos:'clips',speed:1,cards:'off',newCards:null,yield:'balanced',...filters,resourceSource:'files',notability:false,notesApp:'',autoImport:false,modules:SCOPE};
 const fields=[...new Set(['course','timezone','minutes','exam',...SCOPE.flatMap(k=>spec[k][2])])];
 for(const k of SCOPE){
  const [name,path]=spec[k],section=document.createElement('section');
@@ -293,7 +304,12 @@ function refreshColors(enabled){
  $('colorHint').hidden=!lowContrast;
 }
 function getValue(f){
- if(f==='goalDefaults')return [...$('dailyGoal').querySelectorAll('input:not(:checked)')].map(box=>box.value);
+ if(f==='goalDefaults'){
+  const x=[...$('dailyGoal').querySelectorAll('input:not(:checked)')].map(box=>box.value);
+  const mode=$('firstAidMode').value;
+  if(mode!=='read')x.push(mode);
+  return x;
+ }
  if(f==='customColors')return customPair;
  if(f==='providers'){
   const checked=[...$('providers').querySelectorAll('input:checked')].map(o=>o.value);
@@ -355,6 +371,13 @@ $('copyRequest').onclick=async()=>{
 function refresh(){
  const use=selected();
  showSources(use);
+ if(use.includes('planning')){
+  const mode=$('firstAidMode').value;
+  $('bookGoal').hidden=mode!=='read';
+  $('bookGoal').style.display=mode==='read'?'':'none';
+  $('faInstructions').hidden=mode==='fa:off';
+  $('requestText').textContent+=mode==='fa:off'?' Skip First Aid.':' Confirm my First Aid edition and permitted sources. Check each lecture and chosen resource against verified references. Record gaps and disagreements. Keep the book private.'+(mode==='read'?' Add one untimed reading on each relevant study day with specific sections and page numbers.':' Verification only, without reading tasks.');
+ }
  const chosenApp=use.includes('resources')?getValue('notesApp'):'';
  if(chosenApp){
   $('requestText').textContent+=' Ask which folders to use in '+chosenApp+' for lectures and optional video PDFs. Check existing files and notes before downloading or importing. '+
@@ -408,7 +431,7 @@ function validate(d){
   const pair=d.customColors;
   if(!pair||typeof pair!=='object'||Object.keys(pair).length!==2||!colorKeys.every(k=>isHex(pair[k])))throw Error('Custom colors need a base and accent, each with six hex digits.');
  }
- if('goalDefaults' in d&&(!Array.isArray(d.goalDefaults)||d.goalDefaults.some(k=>!goalKeys.includes(k))||new Set(d.goalDefaults).size!==d.goalDefaults.length))throw Error('Check your daily goal choices.');
+ if('goalDefaults' in d&&(!Array.isArray(d.goalDefaults)||d.goalDefaults.some(k=>!goalKeys.includes(k))||new Set(d.goalDefaults).size!==d.goalDefaults.length||(d.goalDefaults.includes('fa:read')&&d.goalDefaults.includes('fa:off'))))throw Error('Check your daily goal choices.');
  videoFields(d);
  if('notesApp' in d){
   const app=d.notesApp;
@@ -445,6 +468,8 @@ function apply(d){
  d={widgetSync:'browser',...filters,...d};
  Object.assign(d,videoFields(d));
  if(SCOPE.includes('planning')){
+  const g=d.goalDefaults||[];
+  $('firstAidMode').value=g.includes('fa:read')?'fa:read':g.includes('fa:off')||!('goalDefaults' in d)?'fa:off':'read';
   for(const box of $('dailyGoal').querySelectorAll('input'))box.checked=!(d.goalDefaults||[]).includes(box.value);
  }
  if(SCOPE.includes('resources')){
