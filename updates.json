@@ -3,24 +3,24 @@
   "product": "study-hub",
   "editions": {
     "chatgpt": {
-      "version": "1.10.0-beta.3",
+      "version": "1.10.0-beta.4",
       "notes": [
-        "Switch now keeps your semester schedule. Open a block early and return whenever you like. Scheduled changes still happen on the first refresh after midnight Central.",
-        "Update your existing private ChatGPT Site in place. Keep the same plan, progress, preferences and phone pairing. No widget update is required for this fix.",
-        "Review Blocks after updating. Re-enter any dates cleared by an older version. Use Edit semester to adjust dates or Cancel switch to remove just one.",
-        "Optional note imports are available in Resources. Choose Notability, Goodnotes or another app. Study Hub checks for duplicates before downloading and filing. Automatic imports require separate setup and app access."
+        "Day cards alternate between white and a tint of your chosen dashboard color. The pattern follows the visible cards in both layouts.",
+        "Assigned Anki tasks appear together under Today’s Anki decks, directly after Watch plan or Daily list when present. Existing checks still count.",
+        "Widget 4.33 adds Settings → Resources. Choose the order and visibility separately for Home Screen and Scriptable. Faculty slides stay in Scriptable by default.",
+        "Update your existing private ChatGPT Site in place. Keep the same plan, progress, preferences and pairing. Install the phone update separately in Scriptable."
       ],
-      "widgetUpdate": false
+      "widgetUpdate": true
     },
     "claude": {
-      "version": "1.10.0-beta.3-claude.1",
+      "version": "1.10.0-beta.4-claude.1",
       "notes": [
-        "Switch now keeps your semester schedule. Open a block early and return whenever you like. Scheduled changes still happen on the first refresh after midnight Central.",
-        "Update your existing Cloudflare deployment in place. Keep the same plan, progress, preferences and phone pairing. No widget update is required for this fix.",
-        "Review Blocks after updating. Re-enter any dates cleared by an older version. Use Edit semester to adjust dates or Cancel switch to remove just one.",
-        "Optional note imports are available in Resources. Choose Notability, Goodnotes or another app. Study Hub checks for duplicates before downloading and filing. Automatic imports require separate setup and app access."
+        "Day cards alternate between white and a tint of your chosen dashboard color. The pattern follows the visible cards in both layouts.",
+        "Assigned Anki tasks appear together under Today’s Anki decks, directly after Watch plan or Daily list when present. Existing checks still count.",
+        "Widget 4.33 adds Settings → Resources. Choose the order and visibility separately for Home Screen and Scriptable. Faculty slides stay in Scriptable by default.",
+        "Update your existing Cloudflare deployment in place. Keep the same plan, progress, preferences and pairing. Install the phone update separately in Scriptable."
       ],
-      "widgetUpdate": false
+      "widgetUpdate": true
     }
   }
 }

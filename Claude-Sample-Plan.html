@@ -234,6 +234,23 @@ nav,nav>.flex{flex-wrap:wrap}
 .block-guide .classic-area .stack{display:grid;gap:14px;min-width:0}
 .block-guide .classic-area .card{padding:22px;background:white;border:1px solid var(--line);border-radius:17px;min-width:0;overflow-wrap:anywhere;margin:0}
 .block-guide .classic-area .soft{background:var(--c-soft);border-color:var(--line)}
+/* Alternate visible day cards within each column, independent of resource type. */
+.block-guide .classic-home .grid > .stack{--card-odd:#fff;--card-even:var(--c-soft)}
+.block-guide .classic-home .grid > .stack > .card{background:var(--card-odd)}
+.block-guide .classic-home .grid > .stack > .card:nth-child(even){background:var(--card-even)}
+@supports selector(:nth-child(even of .card)){
+ .block-guide .classic-home .grid > .stack > :nth-child(odd of .card:not([hidden])){background:var(--card-odd)}
+ .block-guide .classic-home .grid > .stack > :nth-child(even of .card:not([hidden])){background:var(--card-even)}
+}
+@media(max-width:830px){
+ /* When columns join, continue the pattern through the second stack. */
+ .block-guide .classic-home .grid > .stack:has(> :nth-child(odd of .card:not([hidden])):nth-last-child(1 of .card:not([hidden]))) + .stack{
+  --card-odd:var(--c-soft);--card-even:#fff
+ }
+}
+.block-guide .classic-area .deck-prep h3{margin:0}
+.block-guide .classic-area .deck-count{font-size:.92rem;color:var(--c-brand);font-weight:650;font-variant-numeric:tabular-nums}
+.block-guide .classic-area .deck-meter{display:block;width:100%;height:7px;accent-color:var(--c-brand);margin:10px 0 0}
 .block-guide .classic-area .sub{margin-top:18px}
 .block-guide .classic-area .task{padding:16px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:24px minmax(0,1fr);gap:13px;align-items:start;overflow-wrap:anywhere}
 .block-guide .classic-area .task:last-child{padding-bottom:0}
@@ -334,7 +351,7 @@ nav,nav>.flex{flex-wrap:wrap}
 <div class="card pad pace"><div class="cap">Daily budget</div><div class="row"><b id="budget"></b></div><div class="track"><div class="fill" id="paceBar"></div></div><p class="sub" id="pace"></p></div>
 </aside></main>
 <footer class="sub" id="footer"></footer>
-<p style="text-align:center;font-size:.88rem;margin:10px auto 28px"><a style="color:inherit;text-decoration:underline" rel="noopener noreferrer" target="_blank" href="https://github.com/anthonyagba31-sys/Study-Hub/blob/main/Updates.md">Check for updates ↗</a> · Claude 1.10.0-beta.3-claude.1 · Offline plan</p>
+<p style="text-align:center;font-size:.88rem;margin:10px auto 28px"><a style="color:inherit;text-decoration:underline" rel="noopener noreferrer" target="_blank" href="https://github.com/anthonyagba31-sys/Study-Hub/blob/main/Updates.md">Check for updates ↗</a> · Claude 1.10.0-beta.4-claude.1 · Offline plan</p>
 </div>
 <dialog id="colorDialog" aria-labelledby="colorsTitle" aria-describedby="colorsHint">
     <h2 id="colorsTitle">Dashboard colors</h2>
@@ -535,7 +552,11 @@ function studyPlanPalette(theme,base,accent) {
   let tile=mix(base,fg,.08);
   if(Math.max(lum(tile)/lum(fg),lum(fg)/lum(tile))<4.6)tile=mix(base,light?white:black,.12);
   const top=[base,tile],tint=light?accent:base;
-  const paper=mix(tint,white,.945),soft=mix(tint,white,.89);
+  const paper=mix(tint,white,.945);
+  // Pale custom accents can blend into white. Retain their hue and give
+  // text contrast checks the actual surface used by alternating cards.
+  const surfaceTint=lum(tint)>.36?mix(tint,'192234',.55):tint;
+  const soft=mix(surfaceTint,white,.89);
   const pages=[white,paper,soft];
   return {head:base,tile,title:readable(mix(fg,base,.04),fg,top),
     subtitle:readable(mix(fg,base,.18),fg,top),mint:readable(accent,fg,top),
@@ -1369,6 +1390,17 @@ function mountClassic(host,o,guide) {
     if(t.custom&&o.remove)row.append(btn('Delete',()=>o.remove(t),'minor'));
     return row;
   }
+  function ankiCard(decks){
+    if(!decks.length)return null;
+    const n=decks.filter(t=>read(t.id)).length;
+    const tally=el('strong','deck-count',n+' of '+decks.length+' done');
+    tally.setAttribute('role','status');
+    const progress=el('progress','deck-meter');
+    progress.max=decks.length;progress.value=n;
+    progress.setAttribute('aria-label','Anki decks completed');
+    return box('card deck-prep',box('spread',el('h3','','Today’s Anki decks'),tally),
+      progress,...decks.map(regular));
+  }
   function studyFlash(day,rows){
     const cfg=d.cards;
     if(!cfg)return;
@@ -1466,7 +1498,10 @@ function mountClassic(host,o,guide) {
     const agenda=guide.daySessions(date);
     const examDay=exams.some(e=>e.date===date)||agenda.some(s=>s.kind==='exam');
     const focus=String(day.focus||'').replace(examDay||agenda.length?/^\s*rest day\b[\s.:;!·—–-]*/i:/^$/,'');
-    const videoItems=rows.filter(t=>t.kind==='watch'),others=rows.filter(t=>t.kind!=='watch');
+    // Separate the display only. Totals and sync still use the original task IDs.
+    const decks=ankiCard(rows.filter(t=>t.kind==='anki'));
+    const regularRows=rows.filter(t=>t.kind!=='anki');
+    const videoItems=regularRows.filter(t=>t.kind==='watch'),others=regularRows.filter(t=>t.kind!=='watch');
     const unfinished=videoItems.filter(t=>!read(t.id));
     blockProgress();
     title.textContent=fmt(date,{weekday:'long',month:'long',day:'numeric'});
@@ -1491,7 +1526,9 @@ function mountClassic(host,o,guide) {
     left.replaceChildren();right.replaceChildren();
     if(custom.length)left.append(box('card',el('h3','','Custom tasks'),...custom.map(regular)));
     if(layout==='daily'){
-      left.append(box('card',el('h3','','Daily list'),...rows.map(t=>t.kind==='watch'?video(t):regular(t))));
+      if(regularRows.length||!decks)left.append(box('card',el('h3','','Daily list'),
+        ...regularRows.map(t=>t.kind==='watch'?video(t):regular(t))));
+      if(decks)left.append(decks);
       if(focus)left.append(box('card soft',el('h3','','Study focus'),el('p','',focus)));
     }else{
       const watch=box('card',box('spread',el('h3','',early?'Get ahead':'Watch plan'),el('small','',videoItems.length?dot(videoItems.length-unfinished.length+' / '+videoItems.length,'~'+mins(total(unfinished))+' left'):'')));
@@ -1501,7 +1538,8 @@ function mountClassic(host,o,guide) {
       const upcoming=assigned.find(x=>x.date>date&&!read(x.id));
       if(upcoming)watch.append(box('thin',el('small','','Next up'),btn(dot(fmt(upcoming.date),upcoming.title),()=>pick(upcoming.date),'minor')));
       if(assigned.length)left.append(watch);
-      if(focus||others.length||!assigned.length){
+      if(decks)left.append(decks);
+      if(focus||others.length||(!assigned.length&&!decks)){
         const close=box('card soft',el('h3','',assigned.length?'Close the loop':'Study plan'));
         if(focus)close.append(el('p','',focus));
         others.forEach(t=>close.append(regular(t)));left.append(close);
