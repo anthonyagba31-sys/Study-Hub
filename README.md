@@ -1,5 +1,5 @@
 # Study Hub
-**Classmate beta · 1.10.0-beta.3**
+**Classmate beta · 1.10.0-beta.4**
 
 ## Quick install
 
@@ -20,7 +20,9 @@ Choose **Resources → Send to notes** in Settings. Select Notability, Goodnotes
 
 Study Hub checks existing files and notes first. It preserves annotated copies when a lecture changes. For automatic imports, tell your assistant which folders to use and when to check. It needs an available scheduler and access to the chosen app. With no app access you get a manual filing list. Existing students keep their current settings until they opt in.
 
-**Widget 4.32** restores the days remaining until your next exam on the Home Screen and in the Scriptable dashboard. [Update your existing widget](./Updates.md#update-your-iphone-widget) without rebuilding your plan or pairing again.
+**Daily plan** · Cards alternate between white and a tint of your selected dashboard color. On days with Anki assignments, **Today’s Anki decks** follows the Watch plan or Daily list. Check each assignment once to track it across Study Hub. This leaves your Anki collection alone.
+
+**Widget 4.33** · Open **Settings → Resources** in Scriptable. Choose **Home Screen** or **Scriptable**, then use the switches and arrows to pick which resources appear and in what order. Faculty slides start hidden on the Home Screen and remain available in Scriptable. [Update your existing widget](./Updates.md#update-your-iphone-widget) without rebuilding your plan or pairing again.
 
 **Already paired?** [Add the updater once](./Updates.md#one-time-setup-for-an-older-paired-script) if you have a v4.30 widget with Blocks. Your private plan stays in place. Starting with widget build **4.31**, tap **Update → Update now** or open **Settings → Check for updates**. Both editions back up the old script before installation.
 
