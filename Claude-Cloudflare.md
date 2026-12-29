@@ -127,4 +127,4 @@ Verify the private build, all original assignments and the same account, Worker,
 (cd cloud-v2/worker && npx wrangler@4 d1 migrations apply DB --remote && npx wrangler@4 deploy)
 ```
 
-Keep 0001_start.sql and 0002_blocks.sql intact. Apply 0003_semester.sql on the same database before deploying the new Worker. The existing scheduled date stays in place. Never reset the database, create a new Worker or rotate keys to add a draft.
+Keep 0001_start.sql and 0002_blocks.sql intact. Apply any missing migrations in order, including 0003_semester.sql and 0004_goals.sql on the same database before deploying the new Worker. Preserve study_goals along with progress, pairing and scheduled blocks. The existing scheduled date stays in place. Never reset the database, create a new Worker or rotate keys to add a draft.

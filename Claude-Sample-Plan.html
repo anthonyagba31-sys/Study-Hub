@@ -340,6 +340,39 @@ nav,nav>.flex{flex-wrap:wrap}
 .block-guide .classic-area .thin>button.minor+a{display:inline-block;margin:4px 8px 0 0}
 .block-guide .classic-area .classic-week button:disabled{opacity:.58}
 
+
+/* The goal picker uses the same high-contrast reading palette as the plan. */
+dialog.daily-goal {
+  box-sizing:border-box;width:min(464px,94vw);max-height:90vh;max-height:90dvh;
+  margin:auto;padding:22px;border:1px solid var(--c-line);border-radius:20px;
+  background:#fff;color:var(--c-text);color-scheme:light;overflow:auto;
+  font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+dialog.daily-goal::backdrop {background:#06111b99}
+dialog.daily-goal h2 {font:500 29px/1.1 Georgia,serif;color:inherit;letter-spacing:-.025em;margin:4px 0 8px}
+dialog.daily-goal p {color:inherit;font-size:15px;white-space:normal;line-height:1.45;margin:0}
+dialog.daily-goal small {display:block;color:var(--c-quiet);font-size:14px;overflow-wrap:anywhere}
+.daily-goal .goal-choices {display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;margin:16px 0 10px}
+.daily-goal fieldset {min-width:0;border:0;padding:0;margin:0}
+.daily-goal legend {padding:0;color:var(--c-brand);font-weight:650;font-size:14px;margin-bottom:4px}
+.daily-goal label {display:flex;align-items:center;gap:9px;font-size:15px;min-height:42px;cursor:pointer}
+.daily-goal input[type=checkbox] {flex:none;accent-color:var(--c-brand);width:20px;height:20px;margin:0;cursor:pointer}
+.daily-goal .goal-message {font-weight:600;background:var(--c-soft);padding:10px 12px;border-radius:10px;margin:0 0 10px}
+.daily-goal .goal-actions {display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:16px}
+.daily-goal .goal-actions button {min-height:44px;margin:0;padding:8px 11px;font:600 14px/1.3 system-ui;color:var(--c-brand);background:white;border:1px solid var(--c-line);border-radius:10px;cursor:pointer}
+.daily-goal .goal-actions button:first-child {margin-right:auto;border-color:transparent;padding-left:2px}
+.daily-goal .goal-actions .goal-save {color:white;background:var(--c-brand);border-color:var(--c-brand)}
+.daily-goal :focus-visible {outline:3px solid var(--c-brand);outline-offset:2px}
+.daily-goal :disabled {opacity:.6}
+.day .tools {flex-wrap:wrap}
+.day .tools h2 {margin-right:auto}
+@media(max-width:400px){
+  dialog.daily-goal {padding:16px}
+  .daily-goal .goal-choices {gap:6px}
+  .daily-goal label {font-size:14px;gap:6px}
+  .daily-goal .goal-actions button {padding-inline:8px}
+}
+.block-guide .guide-check.outside-goal span::after {content:" · Optional";font-weight:500;color:var(--g-dim)}
 </style></head>
 <body><div class="shell">
 <nav><div class="brand flex"><svg class="desktop-logo" aria-hidden="true" width="33" height="33" viewBox="0 0 100 100"><rect width="100" height="100" rx="24" fill="#211C50"/><path fill="#C6BBFF" d="M16 29Q16 25 20 26L37 31Q45 33 47 39V77Q44 73 38 71L19 66Q16 65 16 62Z"/><path fill="#C6BBFF" d="M53 54L84 31V62Q84 65 81 66L62 71Q56 73 53 77Z"/><path d="M34 43L49 56 79 22" fill="none" stroke="#211C50" stroke-width="18" stroke-linejoin="round"/><path d="M34 43L49 56 79 22" fill="none" stroke="#E7FB99" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/></svg><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8 12 4 21 8 12 12Z M3 12 12 16 21 12 M3 16 12 20 21 16"/></svg></span>Study Hub</div><div class="flex"><span class="local">Offline plan</span><button id="colorsTab" hidden>Colors</button><button id="manage">Transfer progress</button></div></nav>
@@ -351,6 +384,7 @@ nav,nav>.flex{flex-wrap:wrap}
 <div id="strip" class="strip"></div>
 <div id="events" class="card pad" hidden></div>
 <div class="row lede"><div><h2 id="heading">Study tasks</h2><p id="counts" class="sub" aria-live="polite"></p></div><div class="tabs"><button id="resources">By resource</button><button id="daily">Daily list</button></div></div>
+<div id="goalSlot"></div>
 <div id="tasks"></div>
 </section>
 <aside>
@@ -359,7 +393,7 @@ nav,nav>.flex{flex-wrap:wrap}
 <div class="card pad pace"><div class="cap">Daily budget</div><div class="row"><b id="budget"></b></div><div class="track"><div class="fill" id="paceBar"></div></div><p class="sub" id="pace"></p></div>
 </aside></main>
 <footer class="sub" id="footer"></footer>
-<p style="text-align:center;font-size:.88rem;margin:10px auto 28px"><a style="color:inherit;text-decoration:underline" rel="noopener noreferrer" target="_blank" href="https://github.com/anthonyagba31-sys/Study-Hub/blob/main/Updates.md">Check for updates ↗</a> · Claude 1.10.0-beta.5-claude.1 · Offline plan</p>
+<p style="text-align:center;font-size:.88rem;margin:10px auto 28px"><a style="color:inherit;text-decoration:underline" rel="noopener noreferrer" target="_blank" href="https://github.com/anthonyagba31-sys/Study-Hub/blob/main/Updates.md">Check for updates ↗</a> · Claude 1.11.0-beta.1-claude.1 · Offline plan</p>
 </div>
 <dialog id="colorDialog" aria-labelledby="colorsTitle" aria-describedby="colorsHint">
     <h2 id="colorsTitle">Dashboard colors</h2>
@@ -391,7 +425,7 @@ nav,nav>.flex{flex-wrap:wrap}
 <div class="flex"><button id="copy">Copy progress</button><button id="reset">Show current</button><button id="restore">Replace</button></div><p id="notice" aria-live="polite"></p></dialog>
 <script>
 "use strict";
-const plan = {"id":"claude-demo-foundations","course":"GI foundations \u00b7 Sample block","timezone":"America/Chicago","minutes":60,"theme":"forest","colors":{"base":"18483b","accent":"a5f2cd"},"layout":"resources","days":[{"date":"2027-01-04","start":1799042400000,"end":1799128800000,"weekday":0,"ordinal":739985,"day":4,"month":1,"year":2027,"focus":"Identify the organs in the abdominal diagram and explain how they connect.","tasks":[{"id":"map-read","title":"Trace the digestive tract","group":"Lecture slides","minutes":15,"source":"Sample lecture 1 \u00b7 slides 3\u20138","url":null},{"id":"map-fig","title":"Label the abdominal diagram","group":"Lecture slides","minutes":12,"source":"Sample lecture 1 \u00b7 figure on slide 9","url":null},{"id":"map-recall","title":"Redraw the route from memory","group":"Review \u0026 practice","minutes":10,"source":"Sample lecture 1 \u00b7 objective 1","url":null},{"id":"map-compare","title":"Check labels against the key","group":"Review \u0026 practice","minutes":8,"source":"Sample lecture 1 \u00b7 slide 10","url":null}],"events":["9 AM\u201310 AM \u00b7 Class \u00b7 Mapping the digestive tract"]},{"date":"2027-01-05","start":1799128800000,"end":1799215200000,"weekday":1,"ordinal":739986,"day":5,"month":1,"year":2027,"focus":"Find the landmarks that distinguish neighboring regions.","tasks":[{"id":"landmarks","title":"Compare anatomical landmarks","group":"Lecture slides","minutes":24,"source":"Sample lecture 2 \u00b7 slides 2\u201312","url":null},{"id":"landmarks-test","title":"Cover the labels and name each region","group":"Recall","minutes":12,"source":"Sample lecture 2 \u00b7 slide 7","url":null}],"events":["10 AM\u201311 AM \u00b7 Class \u00b7 Abdominal landmarks"]},{"date":"2027-01-06","start":1799215200000,"end":1799301600000,"weekday":2,"ordinal":739987,"day":6,"month":1,"year":2027,"focus":"Describe how the gut wall changes across regions.","tasks":[{"id":"histology","title":"Compare the three sample fields","group":"Microscopy","minutes":25,"source":"Sample lab 1 \u00b7 figures A\u2013C","url":null},{"id":"lab-clip","title":"Reading an unlabeled field","group":"Lab Studio videos","minutes":10,"source":"Sample lab 1 \u00b7 figures A\u2013C","url":null,"provider":"other","providerLabel":"Lab Studio"},{"id":"histology-review","title":"Explain each distinguishing feature","group":"Review \u0026 practice","minutes":10,"source":"Sample lab 1 \u00b7 objective 2","url":null}],"events":["11 AM\u201312 PM \u00b7 Lab \u00b7 Sample microscope lab"]},{"date":"2027-01-07","start":1799301600000,"end":1799388000000,"weekday":3,"ordinal":739988,"day":7,"month":1,"year":2027,"focus":"Practice using the relationships in the diagram.","tasks":[{"id":"supply","title":"Sketch the blood supply","group":"Lecture slides","minutes":30,"source":"Sample lecture 3 \u00b7 slides 8\u201315","url":null}],"events":["9 AM\u201310 AM \u00b7 Class \u00b7 Blood supply on the regional map"]},{"date":"2027-01-08","start":1799388000000,"end":1799474400000,"weekday":4,"ordinal":739989,"day":8,"month":1,"year":2027,"focus":"Use your own notes to identify weak spots.","tasks":[{"id":"weekly","title":"Revisit the diagrams you missed","group":"Review \u0026 practice","minutes":25,"source":"Sample lectures 1\u20133 \u00b7 practice set","url":null}],"events":[]},{"date":"2027-01-09","start":1799474400000,"end":1799560800000,"weekday":5,"ordinal":739990,"day":9,"month":1,"year":2027,"focus":"Review the week\u2019s most challenging diagram.","tasks":[{"id":"selftest","title":"Explain the diagram out loud","group":"Recall","minutes":15,"source":"Sample lab 1 \u00b7 figure C","url":null}],"events":[]},{"date":"2027-01-10","start":1799560800000,"end":1799647200000,"weekday":6,"ordinal":739991,"day":10,"month":1,"year":2027,"focus":"Rest day. No new assignments.","tasks":[],"events":[]},{"date":"2027-01-11","start":1799647200000,"end":1799733600000,"weekday":0,"ordinal":739992,"day":11,"month":1,"year":2027,"focus":"Revisit the route you drew last week.","tasks":[{"id":"practice-11","title":"Revisit the route you drew last week.","group":"Review \u0026 practice","minutes":15,"source":"Sample lecture 1 \u00b7 slides 3\u201310","url":null}],"events":[]},{"date":"2027-01-12","start":1799733600000,"end":1799820000000,"weekday":1,"ordinal":739993,"day":12,"month":1,"year":2027,"focus":"Check labels and landmarks.","tasks":[{"id":"practice-12","title":"Check labels and landmarks.","group":"Review \u0026 practice","minutes":15,"source":"Sample lecture 2 \u00b7 slide 7","url":null}],"events":[]},{"date":"2027-01-13","start":1799820000000,"end":1799906400000,"weekday":2,"ordinal":739994,"day":13,"month":1,"year":2027,"focus":"Bring any questions to the review session.","tasks":[],"events":["10 AM\u201311 AM \u00b7 Class \u00b7 Review session"]},{"date":"2027-01-14","start":1799906400000,"end":1799992800000,"weekday":3,"ordinal":739995,"day":14,"month":1,"year":2027,"focus":"Practice before the quiz.","tasks":[{"id":"practice-14","title":"Practice before the quiz.","group":"Review \u0026 practice","minutes":15,"source":"Sample lecture 1 \u00b7 slides 3\u201310","url":null}],"events":[]},{"date":"2027-01-15","start":1799992800000,"end":1800079200000,"weekday":4,"ordinal":739996,"day":15,"month":1,"year":2027,"focus":"Foundations quiz. No extra work scheduled.","tasks":[],"events":["8 AM\u20139 AM \u00b7 Exam \u00b7 Foundations quiz"]}],"exams":[{"date":"2027-01-15","start":1799992800000,"end":1800079200000,"weekday":4,"ordinal":739996,"day":15,"month":1,"year":2027,"title":"Foundations quiz","endsAt":1800025200000}],"displayChoices":{"forest":["18483b","a5f2cd"],"midnight":["172d51","a4d8ff"],"plum":["462955","edc4ff"],"rose":["652e42","ffced9"],"glacier":["e2f2fa","155885"],"linen":["f6efdb","864322"]}};
+const plan = {"id":"claude-demo-foundations","course":"GI foundations \u00b7 Sample block","timezone":"America/Chicago","minutes":60,"theme":"forest","colors":{"base":"18483b","accent":"a5f2cd"},"layout":"resources","days":[{"date":"2027-01-04","start":1799042400000,"end":1799128800000,"weekday":0,"ordinal":739985,"day":4,"month":1,"year":2027,"focus":"Identify the organs in the abdominal diagram and explain how they connect.","tasks":[{"id":"map-read","title":"Trace the digestive tract","group":"Lecture slides","minutes":15,"source":"Sample lecture 1 \u00b7 slides 3\u20138","url":null,"kind":"slides"},{"id":"map-fig","title":"Label the abdominal diagram","group":"Lecture slides","minutes":12,"source":"Sample lecture 1 \u00b7 figure on slide 9","url":null,"kind":"slides"},{"id":"map-recall","title":"Redraw the route from memory","group":"Review \u0026 practice","minutes":10,"source":"Sample lecture 1 \u00b7 objective 1","url":null,"kind":"practice"},{"id":"map-compare","title":"Check labels against the key","group":"Review \u0026 practice","minutes":8,"source":"Sample lecture 1 \u00b7 slide 10","url":null,"kind":"practice"}],"events":["9 AM\u201310 AM \u00b7 Class \u00b7 Mapping the digestive tract"]},{"date":"2027-01-05","start":1799128800000,"end":1799215200000,"weekday":1,"ordinal":739986,"day":5,"month":1,"year":2027,"focus":"Find the landmarks that distinguish neighboring regions.","tasks":[{"id":"landmarks","title":"Compare anatomical landmarks","group":"Lecture slides","minutes":24,"source":"Sample lecture 2 \u00b7 slides 2\u201312","url":null,"kind":"slides"},{"id":"landmarks-test","title":"Cover the labels and name each region","group":"Recall","minutes":12,"source":"Sample lecture 2 \u00b7 slide 7","url":null,"kind":"mastery"}],"events":["10 AM\u201311 AM \u00b7 Class \u00b7 Abdominal landmarks"]},{"date":"2027-01-06","start":1799215200000,"end":1799301600000,"weekday":2,"ordinal":739987,"day":6,"month":1,"year":2027,"focus":"Describe how the gut wall changes across regions.","tasks":[{"id":"histology","title":"Compare the three sample fields","group":"Microscopy","minutes":25,"source":"Sample lab 1 \u00b7 figures A\u2013C","url":null,"kind":"slides"},{"id":"lab-clip","title":"Reading an unlabeled field","group":"Lab Studio videos","minutes":10,"source":"Sample lab 1 \u00b7 figures A\u2013C","url":null,"provider":"other","providerLabel":"Lab Studio","kind":"watch"},{"id":"histology-review","title":"Explain each distinguishing feature","group":"Review \u0026 practice","minutes":10,"source":"Sample lab 1 \u00b7 objective 2","url":null,"kind":"practice"}],"events":["11 AM\u201312 PM \u00b7 Lab \u00b7 Sample microscope lab"]},{"date":"2027-01-07","start":1799301600000,"end":1799388000000,"weekday":3,"ordinal":739988,"day":7,"month":1,"year":2027,"focus":"Practice using the relationships in the diagram.","tasks":[{"id":"supply","title":"Sketch the blood supply","group":"Lecture slides","minutes":30,"source":"Sample lecture 3 \u00b7 slides 8\u201315","url":null,"kind":"slides"}],"events":["9 AM\u201310 AM \u00b7 Class \u00b7 Blood supply on the regional map"]},{"date":"2027-01-08","start":1799388000000,"end":1799474400000,"weekday":4,"ordinal":739989,"day":8,"month":1,"year":2027,"focus":"Use your own notes to identify weak spots.","tasks":[{"id":"weekly","title":"Revisit the diagrams you missed","group":"Review \u0026 practice","minutes":25,"source":"Sample lectures 1\u20133 \u00b7 practice set","url":null,"kind":"practice"}],"events":[]},{"date":"2027-01-09","start":1799474400000,"end":1799560800000,"weekday":5,"ordinal":739990,"day":9,"month":1,"year":2027,"focus":"Review the week\u2019s most challenging diagram.","tasks":[{"id":"selftest","title":"Explain the diagram out loud","group":"Recall","minutes":15,"source":"Sample lab 1 \u00b7 figure C","url":null,"kind":"mastery"}],"events":[]},{"date":"2027-01-10","start":1799560800000,"end":1799647200000,"weekday":6,"ordinal":739991,"day":10,"month":1,"year":2027,"focus":"Rest day. No new assignments.","tasks":[],"events":[]},{"date":"2027-01-11","start":1799647200000,"end":1799733600000,"weekday":0,"ordinal":739992,"day":11,"month":1,"year":2027,"focus":"Revisit the route you drew last week.","tasks":[{"id":"practice-11","title":"Revisit the route you drew last week.","group":"Review \u0026 practice","minutes":15,"source":"Sample lecture 1 \u00b7 slides 3\u201310","url":null,"kind":"practice"}],"events":[]},{"date":"2027-01-12","start":1799733600000,"end":1799820000000,"weekday":1,"ordinal":739993,"day":12,"month":1,"year":2027,"focus":"Check labels and landmarks.","tasks":[{"id":"practice-12","title":"Check labels and landmarks.","group":"Review \u0026 practice","minutes":15,"source":"Sample lecture 2 \u00b7 slide 7","url":null,"kind":"practice"}],"events":[]},{"date":"2027-01-13","start":1799820000000,"end":1799906400000,"weekday":2,"ordinal":739994,"day":13,"month":1,"year":2027,"focus":"Bring any questions to the review session.","tasks":[],"events":["10 AM\u201311 AM \u00b7 Class \u00b7 Review session"]},{"date":"2027-01-14","start":1799906400000,"end":1799992800000,"weekday":3,"ordinal":739995,"day":14,"month":1,"year":2027,"focus":"Practice before the quiz.","tasks":[{"id":"practice-14","title":"Practice before the quiz.","group":"Review \u0026 practice","minutes":15,"source":"Sample lecture 1 \u00b7 slides 3\u201310","url":null,"kind":"practice"}],"events":[]},{"date":"2027-01-15","start":1799992800000,"end":1800079200000,"weekday":4,"ordinal":739996,"day":15,"month":1,"year":2027,"focus":"Foundations quiz. No extra work scheduled.","tasks":[],"events":["8 AM\u20139 AM \u00b7 Exam \u00b7 Foundations quiz"]}],"exams":[{"date":"2027-01-15","start":1799992800000,"end":1800079200000,"weekday":4,"ordinal":739996,"day":15,"month":1,"year":2027,"title":"Foundations quiz","endsAt":1800025200000}],"displayChoices":{"forest":["18483b","a5f2cd"],"midnight":["172d51","a4d8ff"],"plum":["462955","edc4ff"],"rose":["652e42","ffced9"],"glacier":["e2f2fa","155885"],"linen":["f6efdb","864322"]}};
 plan.details = {"lectures":[{"id":"route","date":"2027-01-04","title":"Mapping the digestive tract","week":"Week 1","time":"9\u201310 AM","notes":"Use a blank page first. Trace the route in a single line, then add the labels from slide 9 in a second color.","coverage":"Slides 3\u20138 introduce the route. Use the figure on slide 9 before opening the key on slide 10.","objectives":["Put each structure in sequence.","Explain the connection between two neighboring regions."],"taskIds":["weekly"],"sources":[{"id":"map","pages":"Slides 3\u201310"}],"recall":["Where did your first drawing differ from the key?"],"label":"L1","tracks":["Anatomy"],"current":"map","flag":false,"calendarOnly":false},{"id":"regions","date":"2027-01-05","title":"Abdominal landmarks","week":"Week 1","time":"10\u201311 AM","notes":"Cover the two labels nearest the center of the diagram. Name the visible landmark that distinguishes the two regions.","coverage":"The revised figure on slide 7 replaces the earlier diagram. Slide 12 introduces a second view.","objectives":["Use two landmarks to orient a new diagram."],"taskIds":["landmarks","landmarks-test","weekly"],"videoIds":["lab-orient"],"sources":[{"id":"landmark-deck","pages":"Slides 2\u201312"}],"recall":["Which landmark still works if the diagram is rotated?"],"label":"L2","tracks":["Anatomy"],"current":"landmark-deck","flag":false,"calendarOnly":false},{"id":"fields","date":"2027-01-06","title":"Sample microscope lab","week":"Week 1","time":"11 AM\u2013noon","notes":"Sketch fields A and B side by side. Write one difference before checking the clip. Use field C as a fresh test.","coverage":"The assigned excerpts model a comparison and a second attempt. The lab guide supplies the field labels.","objectives":["Identify the regions in fields A\u2013C.","Name one distinguishing feature per field."],"taskIds":["histology","lab-clip","histology-review","selftest"],"videoIds":["lab-clip"],"sources":[{"id":"lab-guide","pages":"Figures A\u2013C"}],"recall":["Which visual clue led you to identify field C?"],"label":"Lab 1","tracks":["Microscopy"],"current":"lab-guide","flag":true,"calendarOnly":false},{"id":"vessels","date":"2027-01-07","title":"Blood supply on the regional map","week":"Week 1","time":"9\u201310 AM","notes":"Trace one branch at a time. Cover the labels and repeat on the map from Monday.","coverage":"The worked diagram is on slides 8\u201315. The answer key for the extra diagram is still missing.","objectives":["Trace a vessel from the main branch to a labeled region."],"taskIds":["supply","weekly"],"sources":[{"id":"supply-deck","pages":"Slides 8\u201315"},{"id":"map","pages":"Slide 9"}],"gaps":["Use the worked example until the extra answer key is available."],"recall":["Can you draw the route to the highlighted region without the labels?"],"label":"L3","tracks":["Anatomy"],"current":"supply-deck","flag":false,"calendarOnly":false},{"id":"review","date":"2027-01-13","title":"Review session","week":"Week 2","time":"10\u201311 AM","objectives":["Identify any landmarks that still need practice."],"notes":"Bring your last redraw and one specific question about a label.","sources":[{"id":"map","pages":"Slides 3\u201310"},{"id":"landmark-deck","pages":"Slide 7"}],"taskIds":["practice-11","practice-12","practice-14"]}],"videos":[{"id":"lab-clip","title":"Reading an unlabeled field","provider":"Lab Studio","subject":"GI foundations","section":"Microscopy","minutes":18,"notes":"Fictional demonstration. The two excerpts take 10 minutes together. Pause before the final reveal to name field C.","sections":"02:00\u201308:00 \u00b7 Compare A and B / 11:00\u201315:00 \u00b7 Check C","sources":[{"id":"lab-guide","pages":"Figures A\u2013C"}],"noteTitle":"Lab 1 \u00b7 Unlabeled fields","preview":"Pause before the reveal and name one distinguishing feature."},{"id":"lab-orient","title":"Orienting a rotated diagram","provider":"Lab Studio","subject":"GI foundations","section":"Landmarks","minutes":6,"notes":"Optional fictional demonstration. Review this only if the second view is still difficult.","sections":"00:00\u201306:00 \u00b7 Find two fixed points before reading the labels","sources":[{"id":"landmark-deck","pages":"Slides 7 and 12"}]}],"sources":[{"id":"course-calendar","title":"Foundations calendar","kind":"Schedule","locator":"January 4\u201315","notes":"Sample teaching schedule in Central time.","updated":"2027-01-03"},{"id":"map","title":"Sample lecture 1 \u00b7 Route map","kind":"Faculty slides","locator":"Slides 3\u201310","notes":"Diagram and answer key.","updated":"2027-01-02"},{"id":"landmark-deck","title":"Sample lecture 2 \u00b7 Landmarks","kind":"Faculty slides","locator":"Slides 2\u201312, revision 2","notes":"The revised figure is on slide 7.","updated":"2027-01-03"},{"id":"lab-guide","title":"Sample lab 1 \u00b7 Field guide","kind":"Lab guide","locator":"Figures A\u2013C","notes":"Use the sample fields to test recognition.","updated":"2027-01-02"},{"id":"supply-deck","title":"Sample lecture 3 \u00b7 Blood supply","kind":"Faculty slides","locator":"Slides 8\u201315","notes":"The separate practice key is pending.","updated":"2027-01-03"}],"recall":[{"taskId":"landmarks-test","title":"Orient the diagram","prompt":"Hide slide 7\u2019s labels. Name each region, then explain which landmark distinguishes it from its neighbor.","lectureId":"regions","sourceIds":["landmark-deck"]},{"taskId":"selftest","title":"Identify the unknown field","prompt":"Cover the legend of figure C. Name the region and give one reason for ruling out field B.","lectureId":"fields","sourceIds":["lab-guide"]}],"sprint":[{"date":"2027-01-13","title":"Resolve your questions","tasks":["Ask about uncertain labels in the review session."]},{"date":"2027-01-14","title":"Final redraw","tasks":["Trace the route in 15 minutes and check your last missed labels."]},{"date":"2027-01-15","title":"Foundations quiz","tasks":["Quiz at 8 AM. No new assignments."]}],"gaps":[{"title":"Extra practice key missing","detail":"Slide 15 points to an extra diagram. Ask for the key before scoring it.","lectureIds":["vessels"],"sourceIds":["supply-deck"]}],"changes":[{"title":"Revised landmark figure","detail":"Use slide 7 in revision 2. Its labels now match the exercise on slide 12.","lectureIds":["regions"],"sourceIds":["landmark-deck"]}],"conflicts":[{"title":"Confirm the microscope lab room","detail":"The sample calendar says Room 2. The guide says Room 4. The 11 AM start agrees.","lectureIds":["fields"],"sourceIds":["lab-guide","course-calendar"]}],"presentation":{"title":"GI foundations","eyebrow":"Sample course / Unit 1","updated":"2027-01-03","start":"2027-01-04","announcementTitle":"Revised landmark diagram","announcement":"Use slide 7 in the second edition. Confirm the microscope lab room before Wednesday.","videoNote":"Use the two assigned excerpts before checking field C. The landmarks refresher is optional.","routeInfo":"10 min at 1\u00d7 \u00b7 6 min 40 sec at 1.5\u00d7","watchRoute":[{"videoId":"lab-clip","lectureId":"fields","time":"02:00\u201308:00","length":"6 min","why":"Compare the distinguishing features of fields A and B."},{"videoId":"lab-clip","lectureId":"fields","time":"11:00\u201315:00","length":"4 min","why":"Identify field C before the label appears."}]}};
 plan.sessions = [{"date":"2027-01-04","title":"Mapping the digestive tract","start":"09:00","end":"10:00","time":"9 AM\u201310 AM","kind":"class","label":"Class"},{"date":"2027-01-05","title":"Abdominal landmarks","start":"10:00","end":"11:00","time":"10 AM\u201311 AM","kind":"class","label":"Class"},{"date":"2027-01-06","title":"Sample microscope lab","start":"11:00","end":"12:00","time":"11 AM\u201312 PM","kind":"class","label":"Lab"},{"date":"2027-01-07","title":"Blood supply on the regional map","start":"09:00","end":"10:00","time":"9 AM\u201310 AM","kind":"class","label":"Class"},{"date":"2027-01-13","title":"Review session","start":"10:00","end":"11:00","time":"10 AM\u201311 AM","kind":"class","label":"Class"}];
 plan.milestones = [{"date":"2027-01-15","title":"Foundations quiz","start":"08:00","end":"09:00","time":"8 AM\u20139 AM","kind":"exam","label":"Exam"}];
@@ -441,21 +475,57 @@ function transferSummary(received){
   const extra=received.size-known;
   return known+" completed tasks in this version."+(extra?" "+extra+" other checks will be kept for other versions.":"");
 }
-function summary(day){
+// Assignments keep the same check ID regardless of what counts toward the goal.
+const dailyGoalLabels={
+  slides:'Faculty slides',anki:'Anki',practice:'Practice',mastery:'Mastery',
+  'watch:bnb':'B&B','watch:bootcamp':'Bootcamp','watch:pathoma':'Pathoma',
+  'watch:sketchy':'Sketchy','watch:other':'Other videos'
+};
+function dailyGoalKey(t){
+  // Older portable plans stored the display group instead of a resource key.
+  const group=t.kind||t.group||'';
+  if(!/video|watch|b&b|bootcamp|pathoma|sketchy/i.test(group)&&!t.provider){
+    if(/mastery/i.test(group))return 'mastery';
+    if(/anki|flashcard/i.test(group))return 'anki';
+    if(/slide|lecture|microscopy|faculty/i.test(group))return 'slides';
+    return 'practice';
+  }
+  if(t.custom||String(t.id||'').startsWith('custom-'))return 'watch:other';
+  for(const value of [t.provider,t.providerLabel]){
+    const label=String(value||'').toLowerCase().replace(/[^a-z0-9]/g,'');
+    if(label==='other')return 'watch:other';
+    if(['bnb','bb','boardsandbeyond','boardsbeyond'].includes(label))return 'watch:bnb';
+    if(['bootcamp','medschoolbootcamp'].includes(label))return 'watch:bootcamp';
+    if(['sketchy','sketchymed','sketchymedical'].includes(label))return 'watch:sketchy';
+    if(label==='pathoma')return 'watch:pathoma';
+  }
+  const host=/^https:\/\/([^/?#]+)/i.exec(t.url||'')?.[1]||'';
+  if(/(^|\.)(boardsbeyond\.mheducation\.com|boardsbeyond\.com)$/i.test(host))return 'watch:bnb';
+  if(/(^|\.)bootcamp\.com$/i.test(host))return 'watch:bootcamp';
+  if(/(^|\.)pathoma\.com$/i.test(host))return 'watch:pathoma';
+  if(/(^|\.)(sketchy|sketchymedical)\.com$/i.test(host))return 'watch:sketchy';
+  return 'watch:other';
+}
+function dailyGoalTime(time,untimed){
+  if(!untimed)return time+' left';
+  return (time?time+' + ':'')+untimed+' untimed '+(untimed===1?'task':'tasks');
+}
+function summary(day,counts=()=>true){
   let count=0, left=0, total=0, unknown=0;
-  for(const task of day.tasks){
-    if(task.minutes!==null) total+=task.minutes;
+  const counted=day.tasks.filter(counts);
+  for(const task of counted){
+    if(task.minutes!=null) total+=task.minutes;
     if(done.has(task.id)) count++;
-    else if(task.minutes===null) unknown++;
+    else if(task.minutes==null) unknown++;
     else left+=task.minutes;
   }
-  const n = day.tasks.length;
+  const n = counted.length;
   const examDay = plan.exams.some(e=>e.ordinal===day.ordinal);
   const classDay = !!day.events?.length;
   const focus = examDay || classDay ? (day.focus || "").replace(/^\s*rest day\b[\s.:;!·—–-]*/i,'') : day.focus;
   return {count, n, left, total, unknown, percent:n ? Math.round(count/n*100) : 0,
     focus:focus || (examDay ? "Exam day" : ""),
-    remaining:!n ? (examDay ? "Exam day" : classDay ? "Class day" : day.gap ? "Unconfirmed" : "Rest day") : count===n ? "All done" : unknown ? (left ? left+" min + untimed" : "Untimed") : left+" min left"};
+    remaining:!n && day.tasks.length ? "Optional tasks only" : !n ? (examDay ? "Exam day" : classDay ? "Class day" : day.gap ? "Unconfirmed" : "Rest day") : count===n ? (n<day.tasks.length?"Goal complete":"All done") : dailyGoalTime(left||!unknown ? left+" min" : "",unknown)};
 }
 function groups(day,layout){
   if (layout==="daily") return [["Daily list",day.tasks]];
@@ -665,6 +735,98 @@ put("course",plan.course);
 put("days",plan.days.length+" study date"+(last?"s":""));
 put("footer",plan.timezone+" · Saved in this browser when available. No automatic sync. Use Transfer progress before changing browsers or plan files.");
 plan.days.forEach((d,i)=>make("option",$("jump"),weekdays[d.weekday].slice(0,3)+", "+dateLabel(d)+", "+d.year).value=i);
+// A goal edit is explicit. Normal task sync and page refreshes only read it.
+function validDailyGoal(value){
+  return Number.isSafeInteger(value?.rev)&&value.rev>=0&&Array.isArray(value.excluded)&&
+    value.excluded.every(k=>typeof k==='string'&&Object.hasOwn(dailyGoalLabels,k));
+}
+function dailyGoalPicker(host,course,read,save,offline=false){
+  const node=(tag,cls,text)=>{
+    const n=document.createElement(tag);
+    if(cls)n.className=cls;
+    if(text!=null)n.textContent=text;
+    return n;
+  };
+  const button=(label,fn,cls)=>{
+    const b=node('button',cls,label);b.type='button';b.onclick=fn;return b;
+  };
+  const dialog=node('dialog','daily-goal');
+  dialog.setAttribute('aria-labelledby','daily-goal-title');
+  host.append(dialog);
+  const triggers=[];
+  let saving=false;
+  dialog.oncancel=e=>{if(saving)e.preventDefault()};
+  function open(){
+    const original=read();
+    if(!original||saving)return;
+    let base=original.rev;
+    const heading=node('h2','','Daily goal');
+    heading.id='daily-goal-title';
+    const intro=node('p','','Choose what counts toward progress and study time each day. Unchecked resources stay on the plan as optional tasks. You keep every checkmark.');
+    const grid=node('div','goal-choices'), choices=[];
+    const message=node('p','goal-message');
+    message.setAttribute('role','status');
+    function preview(){
+      const n=choices.filter(c=>c.checked).length;
+      message.textContent=n===0?'All tasks will be optional.':n===choices.length?'All resources count.':n+' of '+choices.length+' resources count.';
+    }
+    for(const video of [false,true]){
+      const field=node('fieldset');
+      field.append(node('legend','',video?'Videos':'Study tasks'));
+      for(const [key,name] of Object.entries(dailyGoalLabels)){
+        if(key.startsWith('watch:')!==video)continue;
+        const label=node('label'), box=node('input');
+        box.type='checkbox';box.dataset.goal=key;box.checked=!original.excluded.includes(key);
+        box.onchange=preview;
+        label.append(box,node('span','',name));field.append(label);choices.push(box);
+      }
+      grid.append(field);
+    }
+    const actions=node('div','goal-actions');
+    const all=button('Count all',()=>{choices.forEach(c=>c.checked=true);preview()});
+    const cancel=button('Cancel',()=>dialog.close());
+    const apply=button('Save goal',async()=>{
+      if(saving)return;
+      const excluded=choices.filter(c=>!c.checked).map(c=>c.dataset.goal);
+      const controls=[all,cancel,apply,...choices];
+      saving=true;controls.forEach(c=>c.disabled=true);
+      message.textContent='Saving…';
+      try{
+        const saved=await save({base,excluded});
+        if(!saved)throw Error();
+        if(saved.excluded.length===excluded.length&&excluded.every(k=>saved.excluded.includes(k))){
+          dialog.close();
+        }else{
+          base=saved.rev;
+          choices.forEach(c=>c.checked=!saved.excluded.includes(c.dataset.goal));
+          message.textContent='Your goal changed elsewhere. Review the latest choices before saving again.';
+        }
+      }catch{
+        message.textContent=offline?'Could not save. Check browser storage and try again.':'Could not confirm this goal. Wait for sync and try again.';
+      }finally{
+        saving=false;controls.forEach(c=>c.disabled=false);
+      }
+    },'goal-save');
+    actions.append(all,cancel,apply);
+    dialog.replaceChildren(node('small','',course),heading,intro,grid,message,
+      node('small','',offline?'Saved for this block in this browser.':'Applies to this block. Widget visibility stays the same.'),actions);
+    preview();
+    dialog.showModal();
+  }
+  return {
+    trigger(){
+      const b=button('Daily goal',open);
+      b.setAttribute('aria-haspopup','dialog');
+      triggers.push(b);
+      return b;
+    },
+    lock(busy){
+      for(const b of triggers){b.hidden=!read();b.disabled=busy}
+    },
+    editing:()=>dialog.open
+  };
+}
+
 // Shared by the paired dashboard and the portable HTML copy. The owner of
 // progress supplies read/write callbacks. There is no second set of checks.
 // Hosted resources use HTTPS. Portable copies can also use a path inside the plan's materials folder.
@@ -686,7 +848,7 @@ function studyMaterialURL(raw) {
 }
 
 function mountBlockGuide(host, opts) {
-  const {details:d, days, sessions, exams, read, change, jump} = opts;
+  const {details:d, days, sessions, exams, read, change, jump,counts} = opts;
   const node=(tag,cls,text)=>{
     const n=document.createElement(tag);
     if(cls)n.className=cls;
@@ -701,6 +863,11 @@ function mountBlockGuide(host, opts) {
   const all=days.flatMap(day=>day.tasks.map(t=>({...t,date:day.date})));
   const index=rows=>new Map(rows.map(x=>[x.id,x]));
   const tasks=index(all), sources=index(d.sources||[]);
+  // Overview days include the same editable tasks as the daily checklist.
+  // Keep these out of the assigned library and its export.
+  const currentCustom=()=>(opts.custom?.()||[]).filter(t=>!t.deleted);
+  let overviewCustom=new Map();
+  const taskForCheck=id=>tasks.get(id)||overviewCustom.get(id);
   const assigned=all.filter(t=>t.kind==='watch');
   const videos=index(assigned);
   for(const v of d.videos||[])videos.set(v.id,{...videos.get(v.id),...v});
@@ -907,15 +1074,16 @@ function mountBlockGuide(host, opts) {
     },'guide-jump'));
   }
   function checkbox(body,id,label){
-    if(!tasks.has(id))return;
+    if(!taskForCheck(id))return;
     const wrap=node('label','guide-check'),box=node('input');
     box.type='checkbox';box.dataset.check=id;
     box.onchange=()=>{if(!disabled)change(id,box.checked);refresh()};
     wrap.append(box,node('span','',label));body.append(wrap);
   }
-  function completion(parent,ids,type) {
+  function completion(parent,ids,type,date) {
     const counter=node('span','guide-count');
     counter.dataset.total=JSON.stringify(ids);counter.dataset.unit=type;
+    if(date)counter.dataset.goalDay=date;
     parent.append(counter);
   }
   function copyTitle(body,text){
@@ -1108,6 +1276,7 @@ function mountBlockGuide(host, opts) {
     visibleVideos=[];
     for(const b of weekBar.children)b.setAttribute('aria-pressed',String(b.dataset.week===filter));
     if(view==='block'){
+      overviewCustom=index(currentCustom());
       const progress=node('div','guide-metrics');
       completion(progress,all.map(t=>t.id),'assignments');
       completion(progress,assigned.map(t=>t.id),'videos');
@@ -1123,8 +1292,9 @@ function mountBlockGuide(host, opts) {
       panel.append(node('h3','','Study days'));
       for(const day of days){
         const row=entry(panel,fmt(day.date),day.focus||'');
-        completion(row.parentNode.firstChild,day.tasks.map(x=>x.id),'done');
-        day.tasks.forEach(t=>checkbox(row,t.id,t.title));
+        const listed=day.tasks.concat([...overviewCustom.values()].filter(t=>t.date===day.date));
+        completion(row.parentNode.firstChild,listed.map(x=>x.id),'done',day.date);
+        listed.forEach(t=>checkbox(row,t.id,t.title+(overviewCustom.has(t.id)?' · Custom':'')));
         for(const s of daySessions(day.date).filter(x=>x.kind!=='exam')){
           if(lectureIndex.has(s.id))row.append(button([s.time,s.title].filter(Boolean).join(' · '),()=>openItem('lecture',s),'guide-jump'));
           else line(row,'',[s.time,s.title].filter(Boolean).join(' · '));
@@ -1231,7 +1401,8 @@ function mountBlockGuide(host, opts) {
     syncChecks();
   }
   function refresh(){
-    if(view==='recall'&&choice.value||view==='video'&&['Unfinished','Done'].includes(status.value))draw();
+    const customChanged=view==='block'&&JSON.stringify(currentCustom())!==JSON.stringify([...overviewCustom.values()]);
+    if(customChanged||view==='recall'&&choice.value||view==='video'&&['Unfinished','Done'].includes(status.value))draw();
     else syncChecks();
   }
   function syncChecks(){
@@ -1246,9 +1417,15 @@ function mountBlockGuide(host, opts) {
     }
     for(const box of panel.querySelectorAll('input[data-check]')){
       box.checked=!!read(box.dataset.check);box.disabled=disabled;
+      box.parentNode.classList.toggle('outside-goal',!counts(taskForCheck(box.dataset.check)));
     }
     for(const el of panel.querySelectorAll('[data-total]')){
-      const ids=JSON.parse(el.dataset.total);
+      let ids=JSON.parse(el.dataset.total);
+      if(el.dataset.goalDay){
+        const rows=ids.map(taskForCheck);
+        ids=rows.filter(counts).map(t=>t.id);
+        if(!ids.length){el.textContent=rows.length?'Optional only':'';continue}
+      }
       el.textContent=ids.filter(read).length+' / '+ids.length+' '+el.dataset.unit;
     }
   }
@@ -1263,7 +1440,7 @@ function mountBlockGuide(host, opts) {
 // The paired page and the offline plan share the same full block layout.
 // A compact widget keeps its original date picker, checklist and pairing.
 function mountClassic(host,o,guide) {
-  const {days,details:d,read,change,jump,exams=[],sessions=[]}=o, p=d.presentation||{};
+  const {days,details:d,read,change,jump,counts,exams=[],sessions=[]}=o, p=d.presentation||{};
   const byDay=new Map(days.map(x=>[x.date,x])), first=days[0].date, last=days[days.length-1].date;
   const all=days.flatMap(day=>day.tasks.map(t=>({...t,date:day.date})));
   const assigned=all.filter(t=>t.kind==='watch'), ids=new Set(all.map(t=>t.id));
@@ -1322,6 +1499,7 @@ function mountClassic(host,o,guide) {
   const layoutBtn=btn('Daily list',()=>{layout=layout==='daily'?'resources':'daily';render(date)},'minor');
   if(o.refresh)toolsRight.append(status,btn('Refresh',o.refresh,'minor','Refresh plan'));
   toolsRight.append(layoutBtn);
+  if(o.goal)toolsRight.append(o.goal.trigger());
   const actionLine=box('spread classic-actions',summary,toolsRight);
   const customSlot=box('classic-custom');
   if(o.add)toolsRight.append(o.add);
@@ -1334,8 +1512,9 @@ function mountClassic(host,o,guide) {
   host.replaceChildren(head,navHost,home,footer);
   host.dataset.classic='true';
   function blockProgress(){
+    if(!included.length){progress.replaceChildren(el('small','',days.length+' study days'));return}
     const left=included.filter(t=>!read(t.id)),n=included.length-left.length;
-    const a=el('span');a.append(el('strong','',n),el('span','',' / '+included.length+' done'));
+    const a=el('span');a.append(el('strong','',n),el('span','',' / '+included.length+(assigned.length?' videos':' tasks')));
     const fill=el('b');fill.style.width=(included.length?100*n/included.length:0)+'%';
     progress.replaceChildren(box('spread',a,el('span','',left.length?'~'+mins(total(left))+' left':'All done')),box('track',fill),
       el('small','',assigned.length?dot((assigned.length-clipCount)+' full videos',clipCount+' sections',optional.length+' optional'):days.length+' study days'));
@@ -1347,13 +1526,13 @@ function mountClassic(host,o,guide) {
   const lessonLink=(l,text)=>l.id?btn(text||l.title,()=>guide.openItem('lecture',l),'minor'):el('strong','',text||l.title);
   function boxFor(t){
     const c=el('input');c.type='checkbox';c.checked=!!read(t.id);c.dataset.classicCheck=t.id;
-    c.setAttribute('aria-label','Complete '+t.title);c.disabled=busy;
+    c.setAttribute('aria-label','Complete '+t.title+(counts(t)?'':' (optional)'));c.disabled=busy;
     c.onchange=()=>{if(!busy)change(t.id,c.checked)};return c;
   }
   function video(t){
     const v=videos.get(t.id)||{},clip=isClip(t);
     const detail=box('task-content'),check=boxFor(t);
-    const info=dot([v.subject,v.section].filter(Boolean).join(' › ')||t.providerLabel,'By '+fmt(t.date||date),clip&&v.minutes?v.minutes+'m full':'');
+    const info=dot(counts(t)?'':'Optional',[v.subject,v.section].filter(Boolean).join(' › ')||t.providerLabel,'By '+fmt(t.date||date),clip&&v.minutes?v.minutes+'m full':'');
     detail.append(box('spread',el('strong','classic-video-title',t.title),tag((clip?'Section':'Full')+(t.minutes?' · '+(clip?'~':'')+t.minutes+'m':''),clip?'blue':'')),el('small','',info));
     const desc=(v.notes||t.source||'').replace(/^(Full video|Assigned sections)[^\n]*\n/,'');
     const cues=(v.sections||t.sections||'').split('\n').filter(Boolean);
@@ -1389,7 +1568,7 @@ function mountClassic(host,o,guide) {
   }
   function regular(t){
     const row=box('check'+(read(t.id)?' done':'')),c=boxFor(t);
-    const label=el('label');label.append(c,el('span','',dot(t.title,t.minutes?mins(t.minutes):'')));row.append(label);
+    const label=el('label');label.append(c,el('span','',dot(t.title,t.minutes?mins(t.minutes):'',counts(t)?'':'Optional')));row.append(label);
     const deck=t.kind==='slides'?sources.get(related(t.id).find(l=>l.current)?.current):null;
     const main=t.url||deck?.url;
     if(main)row.append(link(t.kind==='slides'?'Open slides':'Open resource',main));
@@ -1400,6 +1579,7 @@ function mountClassic(host,o,guide) {
   }
   function ankiCard(decks){
     if(!decks.length)return null;
+    if(!counts(decks[0]))return box('card deck-prep',el('h3','','Today’s Anki decks · Optional'),...decks.map(regular));
     const n=decks.filter(t=>read(t.id)).length;
     const tally=el('strong','deck-count',n+' of '+decks.length+' done');
     tally.setAttribute('role','status');
@@ -1415,6 +1595,7 @@ function mountClassic(host,o,guide) {
     const review=rows.find(t=>t.kind==='anki'||/\banki\b/i.test(t.title));
     if(!review)return;
     const focus=(day.focus||review.title).replace(/^Anki · \d+ min · /i,'');
+    const includeReview=review&&counts(review);
     const mode=cfg.mode==='in-house'?'In-house':cfg.mode==='both'?'AnKing and in-house':'AnKing';
     const pref=dot(cfg.mode==='in-house'?'In-house':cfg.yieldMode==='only'?dot(...(cfg.yieldTags||[]),cfg.includeUntagged?'Untagged':''):'All yields',cfg.newCards==null?'No new-card limit':cfg.newCards+' new cards per day');
     const faculty=lectures.filter(l=>l.current&&(l.date===date||rows.some(t=>t.kind==='slides'&&l.taskIds?.includes(t.id))));
@@ -1424,12 +1605,12 @@ function mountClassic(host,o,guide) {
       pref+'. Start with faculty slides and objectives. Read each prompt and answer, check each cloze separately, count repeated cards once and separate course coverage from extra material. Flag uncovered goals and cite slide pages.',
       cfg.mode==='both'?'Check existing AnKing reviews first. Use verified in-house cards only for gaps.':'Use only my selected card source.',
       'Flag missing sources and provisional matches. Count each card ID once across lectures. Separate existing reviews, new cards and optional Step 1 extensions.',
-      review.minutes?review.minutes+' minutes are included for recall. Estimate any extra time.':'','Leave my cards, schedule, progress and sync settings unchanged.'].filter(Boolean).join('\n');
+      includeReview&&review.minutes?review.minutes+' minutes are included for recall. Estimate any extra time.':'','Leave my cards, schedule, progress and sync settings unchanged.'].filter(Boolean).join('\n');
     const copyBtn=btn('Copy preview request',()=>copy(request,copyBtn));
     const actions=box('flash-acts',copyBtn);
     if(d.handoff)actions.append(btn('Full handoff',()=>download('Study-Flashcards.md',d.handoff,'text/markdown'),'minor'));
     else actions.append(btn('Flashcards',()=>guide.open('cards'),'minor'));
-    const panel=box('flash-day card',box('spread',el('span','eyebrow','Study Flashcards'),tag(review.minutes?review.minutes+' min included':mode)),
+    const panel=box('flash-day card',box('spread',el('span','eyebrow','Study Flashcards'),tag(includeReview&&review.minutes?review.minutes+' min included':mode)),
       el('h3','','Recall from memory'),el('p','',focus));
     const short=context.map(l=>l.label||l.title);
     const linkedSlides=faculty.filter(l=>sources.get(l.current)?.url);
@@ -1465,6 +1646,7 @@ function mountClassic(host,o,guide) {
   }
   function planSide(day,rows){
     studyFlash(day,rows);deckShelf();
+    rows=rows.filter(counts);
     const isClass=l=>!['break','exam','holiday'].includes(l.kind)&&
       !exams.some(e=>e.date===l.date&&e.title===l.title);
     const nextClass=lectures.filter(l=>l.date>date&&isClass(l)).sort((a,b)=>a.date.localeCompare(b.date))[0];
@@ -1491,7 +1673,7 @@ function mountClassic(host,o,guide) {
     if(exams.length||p.calendarNote)right.append(milestones);
     if(assigned.length){
       const full=assigned.reduce((n,t)=>n+(videos.get(t.id)?.minutes||t.minutes||0),0);
-      right.append(box('card',el('h3','','How much to watch'),el('p','','~'+mins(total(assigned))+' at the suggested pace. Full playback of all '+assigned.length+' would take ~'+mins(full)+'. Optional references and recall are separate.'),
+      right.append(box('card',el('h3','','All assigned videos this block'),el('p','','~'+mins(total(assigned))+' at the suggested pace. Full playback of all '+assigned.length+' would take ~'+mins(full)+'. Optional references and recall are separate.'),
         el('small','sub','Video minutes are rounded.'+(p.budgetNote?' '+p.budgetNote:''))));
     }
     if(o.budget&&rows.length)right.append(box('card',el('h3','','Time budget'),el('p','',dot(total(rows)+' of '+o.budget+' min planned',total(rows)>o.budget?(total(rows)-o.budget)+' min over':'',rows.some(t=>t.minutes==null)?'Excludes untimed tasks':''))));
@@ -1502,7 +1684,7 @@ function mountClassic(host,o,guide) {
     const opened=new Set([...home.querySelectorAll('details[open]')].map(n=>n.dataset.fold));
     const day=byDay.get(date),rows=day.tasks,early=date<start;
     const custom=liveCustom().filter(t=>t.date===date&&!t.deleted).map(t=>({...t,custom:true}));
-    const allRows=rows.concat(custom),remaining=allRows.filter(t=>!read(t.id));
+    const allRows=rows.concat(custom),counted=allRows.filter(counts),remaining=counted.filter(t=>!read(t.id));
     const agenda=guide.daySessions(date);
     const examDay=exams.some(e=>e.date===date)||agenda.some(s=>s.kind==='exam');
     const focus=String(day.focus||'').replace(examDay||agenda.length?/^\s*rest day\b[\s.:;!·—–-]*/i:/^$/,'');
@@ -1510,7 +1692,7 @@ function mountClassic(host,o,guide) {
     const decks=ankiCard(rows.filter(t=>t.kind==='anki'));
     const regularRows=rows.filter(t=>t.kind!=='anki');
     const videoItems=regularRows.filter(t=>t.kind==='watch'),others=regularRows.filter(t=>t.kind!=='watch');
-    const unfinished=videoItems.filter(t=>!read(t.id));
+    const goalVideos=videoItems.filter(counts),unfinished=goalVideos.filter(t=>!read(t.id));
     blockProgress();
     title.textContent=fmt(date,{weekday:'long',month:'long',day:'numeric'});
     kicker.textContent=examDay?'Exam day':early?'Early start':'Daily plan';
@@ -1522,15 +1704,25 @@ function mountClassic(host,o,guide) {
       const b=btn('',()=>pick(iso),date===iso?'active':'');
       b.setAttribute('aria-current',date===iso?'date':'false');
       b.dataset.date=iso;b.disabled=!x||editing;
-      const n=x?assigned.length?total(x.tasks.filter(t=>t.kind==='watch')):total(x.tasks)+total(liveCustom().filter(t=>t.date===iso&&!t.deleted)):0;
-      if(n&&assigned.length)b.title=mins(n)+' of assigned videos';
-      b.append(el('small','',fmt(iso,{weekday:'short'})),el('b','',Number(iso.slice(8))),el('small','',x?n?mins(n):exams.some(e=>e.date===iso)?'Exam':'Review':'—'));
+      const tasks=x?x.tasks.concat(liveCustom().filter(t=>t.date===iso&&!t.deleted)):[];
+      const counted=tasks.filter(counts),pending=counted.filter(t=>!read(t.id));
+      const time=total(pending),untimed=pending.filter(t=>t.minutes==null).length;
+      const exam=exams.some(e=>e.date===iso);
+      let label=!x?'—':exam?'Exam':time?mins(time)+(untimed?'+':''):pending.length?'Review':counted.length?'Done':tasks.length?'Optional':guide.daySessions(iso).length?'Class':'Rest';
+      if(x)b.title=dot(fmt(iso),counted.length?(counted.length-pending.length)+' of '+counted.length+' done':label,
+        time?mins(time)+' left':'',untimed?dailyGoalTime('',untimed):'');
+      b.append(el('small','',fmt(iso,{weekday:'short'})),el('b','',Number(iso.slice(8))),el('small','',label));
       week.append(b);
     }
     today.className=date===cd()?'active':'';
     layoutBtn.textContent=layout==='daily'?'By resource':'Daily list';
-    const label=allRows.length?(allRows.length-remaining.length)+' of '+allRows.length+' done':examDay?'Exam day':agenda.some(e=>!['break','holiday'].includes(e.kind))?'Class day':agenda.length?'Break':'Rest day';
-    summary.textContent=dot(label,remaining.length?mins(total(remaining))+(remaining.some(t=>t.minutes==null)?' + untimed':' left'):'');
+    const label=counted.length?(counted.length-remaining.length)+' of '+counted.length+' done':allRows.length?'Optional tasks only':examDay?'Exam day':agenda.some(e=>!['break','holiday'].includes(e.kind))?'Class day':agenda.length?'Break':'Rest day';
+    function timeLeft(tasks){
+      if(!tasks.length)return '';
+      const untimed=tasks.filter(t=>t.minutes==null).length,minutes=total(tasks);
+      return dailyGoalTime(minutes||!untimed?mins(minutes):'',untimed);
+    }
+    summary.textContent=dot(label,timeLeft(remaining),counted.length&&counted.length<allRows.length&&!remaining.length?'Goal complete':'');
     left.replaceChildren();right.replaceChildren();
     if(custom.length)left.append(box('card',el('h3','','Custom tasks'),...custom.map(regular)));
     if(layout==='daily'){
@@ -1539,11 +1731,11 @@ function mountClassic(host,o,guide) {
       if(decks)left.append(decks);
       if(focus)left.append(box('card soft',el('h3','','Study focus'),el('p','',focus)));
     }else{
-      const watch=box('card',box('spread',el('h3','',early?'Get ahead':'Watch plan'),el('small','',videoItems.length?dot(videoItems.length-unfinished.length+' / '+videoItems.length,'~'+mins(total(unfinished))+' left'):'')));
+      const watch=box('card',box('spread',el('h3','',early?'Get ahead':'Watch plan'),el('small','',goalVideos.length?dot(goalVideos.length-unfinished.length+' / '+goalVideos.length,timeLeft(unfinished)):videoItems.length?'Optional':'')));
       if(videoItems.length&&p.videoNote)watch.append(el('small','foot',p.videoNote));
       if(videoItems.length)videoItems.forEach(t=>watch.append(video(t)));
       else watch.append(el('p','foot','No new assigned videos for this day.'));
-      const upcoming=assigned.find(x=>x.date>date&&!read(x.id));
+      const upcoming=assigned.find(x=>x.date>date&&counts(x)&&!read(x.id));
       if(upcoming)watch.append(box('thin',el('small','','Next up'),btn(dot(fmt(upcoming.date),upcoming.title),()=>pick(upcoming.date),'minor')));
       if(assigned.length)left.append(watch);
       if(decks)left.append(decks);
@@ -1553,7 +1745,7 @@ function mountClassic(host,o,guide) {
         others.forEach(t=>close.append(regular(t)));left.append(close);
       }
     }
-    const past=assigned.filter(t=>t.date<date&&!read(t.id));
+    const past=assigned.filter(t=>t.date<date&&counts(t)&&!read(t.id));
     if(past.length){
       const prior=fold('Earlier unchecked work · '+past.length);
       prior.className='card prior';prior.ontoggle=()=>{if(prior.open&&prior.childElementCount===1)past.forEach(t=>prior.append(video(t)))};
@@ -1641,7 +1833,29 @@ function changeExtra(id,value){
   saveMeta(optionalKey,optionalChecks);guide.refresh();classic?.render(plan.days[pos].date);
 }
 const offDays=plan.days.map(day=>({...day,tasks:day.tasks.map(t=>({...t,kind:t.kind||(t.provider?'watch':/anki/i.test(t.title)?'anki':'practice')}))}));
-const full={details:plan.details,days:offDays,sessions:plan.sessions||[],exams:plan.milestones||plan.exams||[],
+// Offline goal choices are per block and never replace checks or transfer data.
+const offlineGoalKey=stateKey.replace('-progress-','-goals-');
+function readOfflineGoal(){
+  let saved;
+  try{saved=JSON.parse(localStorage.getItem(offlineGoalKey))}catch{}
+  return validDailyGoal(saved)?saved:{rev:0,excluded:plan.goalDefaults||[]};
+}
+let offlineGoal=readOfflineGoal();
+const counts=t=>!offlineGoal.excluded.includes(dailyGoalKey(t));
+const goal=dailyGoalPicker(document.body,plan.course,()=>offlineGoal,({base,excluded})=>{
+  const latest=readOfflineGoal();
+  if(base===latest.rev){
+    const next={rev:base+1,excluded};
+    localStorage.setItem(offlineGoalKey,JSON.stringify(next));
+    offlineGoal=next;
+  }else offlineGoal=latest;
+  go(pos);
+  return offlineGoal;
+},true);
+if(typeof window!=='undefined')window.addEventListener('storage',e=>{
+  if(e.key===offlineGoalKey||e.key===null){offlineGoal=readOfflineGoal();go(pos)}
+});
+const full={goal,counts,details:plan.details,days:offDays,sessions:plan.sessions||[],exams:plan.milestones||plan.exams||[],
   plan:plan.id,course:plan.course,budget:plan.minutes,layout:plan.layout,timezone:plan.timezone,offline:true,
   read:id=>taskIds.has(id)?(done.has(id)&&(checkedDates[id]||true)):optionalChecks[id],readOptional:id=>!!optionalChecks[id],
   jump:date=>go(plan.days.findIndex(day=>day.date===date)),changeOptional:changeExtra,
@@ -1665,20 +1879,21 @@ const full={details:plan.details,days:offDays,sessions:plan.sessions||[],exams:p
 };
 const guide=plan.details && mountBlockGuide($('fullBlock'),full);
 const classic=guide&&mountClassic($('fullBlock'),full,guide);
+if(!classic)$('goalSlot').append(goal.trigger());
 function update(){
  guide?.refresh();
  classic?.render(plan.days[pos].date);
- const day=plan.days[pos],s=summary(day),n=taskIds.size;
+ const day=plan.days[pos],s=summary(day,counts),n=taskIds.size;
  let total=0;taskIds.forEach(id=>{if(done.has(id))total++});
  const pct=n?Math.round(total/n*100):0;
  put("block",total+" of "+n+" tasks");put("overall",pct+"%");$("bar").style.width=pct+"%";
  put("counts",s.n ? s.count+" of "+s.n+" done · "+s.remaining : s.remaining);
  document.querySelectorAll(".group span").forEach(span=>{
-   const controls=span.parentNode.parentNode.querySelectorAll("input");
-   span.textContent=Array.from(controls).filter(el=>el.checked).length+" / "+controls.length;
+   const controls=Array.from(span.parentNode.parentNode.querySelectorAll("input")).filter(c=>c.dataset.counted==="true");
+   span.textContent=controls.length?controls.filter(el=>el.checked).length+" / "+controls.length:"Optional";
  });
  document.querySelectorAll("#strip button").forEach(btn=>{
-   const entry=summary(plan.days[Number(btn.value)]);
+   const entry=summary(plan.days[Number(btn.value)],counts);
    btn.querySelector("i").className=entry.count&&entry.count===entry.n?"":"empty";
  });
 }
@@ -1706,7 +1921,7 @@ function showExam(day){
 }
 function go(i){
  pos=Math.min(last,Math.max(0,i));
- const day=plan.days[pos],s=summary(day);
+ const day=plan.days[pos],s=summary(day,counts);
  $("prev").disabled=!pos;$("next").disabled=pos===last;$("jump").value=pos;
  put("now",currentLabel());
  $("events").replaceChildren();
@@ -1726,19 +1941,19 @@ function go(i){
  put("focus",s.focus);put("budget",s.total+" / "+plan.minutes+" min");
  $("paceBar").style.width=Math.min(100,s.total/plan.minutes*100)+"%";
  $("paceBar").classList.toggle("over",s.total>plan.minutes);
- const untimed=day.tasks.some(t=>t.minutes===null);
+ const untimed=day.tasks.some(t=>counts(t)&&t.minutes===null);
  put("pace",(s.total>plan.minutes ? (s.total-plan.minutes)+" min over budget." : "Based on scheduled time.")+(untimed?" Untimed tasks are excluded.":""));
  ["resources","daily"].forEach(k=>$(k).setAttribute("aria-pressed",String(k===layout)));
  $("tasks").replaceChildren();
- if(!s.n)make("p",$("tasks"),"No tasks scheduled.","card pad");
+ if(!day.tasks.length)make("p",$("tasks"),"No tasks scheduled.","card pad");
  else for(const [name,items] of groups(day,layout)){
    const card=make("div",$("tasks"),undefined,"card"),header=make("div",card,undefined,"row group");
    make("h3",header,name);make("span",header,"");
    for (const task of items){
      const row=make("div",card,undefined,"row task"),label=make("label",row);
-     const check=make("input",label);check.type="checkbox";check.checked=done.has(task.id);
+     const check=make("input",label);check.type="checkbox";check.checked=done.has(task.id);check.dataset.counted=String(counts(task));
      const text=make("span",label);make("b",text,task.title);
-     make("small",text,(layout==="daily"?task.group+" · ":"")+task.source);
+     make("small",text,(counts(task)?"":"Optional · ")+(layout==="daily"?task.group+" · ":"")+task.source);
      check.onchange=()=>{if(check.checked)done.add(task.id);else done.delete(task.id);if(save(task.id,check.checked))go(pos);else update()};
      make("em",row,task.minutes===null?"Untimed":task.minutes+" min");
      if(task.url){

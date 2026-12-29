@@ -3,22 +3,22 @@
   "product": "study-hub",
   "editions": {
     "chatgpt": {
-      "version": "1.10.0-beta.5",
+      "version": "1.11.0-beta.1",
       "notes": [
-        "All six color buttons have the same size and type. Midnight stays on one line, with room for the checkmark.",
-        "Narrow screens use a single column when needed. The keyboard focus outline stays inside each button.",
-        "Update your existing private ChatGPT Site in place to keep your checks, preferences and widget pairing. No phone update is needed."
+        "Choose what counts toward each block’s daily goal, including individual video providers, slides and Anki.",
+        "All work counts by default. Optional tasks keep their checks without adding time or tasks to the goal.",
+        "Update this dashboard in place, then install widget 4.34 from Scriptable Settings. Keep your current pairing."
       ],
-      "widgetUpdate": false
+      "widgetUpdate": true
     },
     "claude": {
-      "version": "1.10.0-beta.5-claude.1",
+      "version": "1.11.0-beta.1-claude.1",
       "notes": [
-        "All six color buttons have the same size and type. Midnight stays on one line, with room for the checkmark.",
-        "Narrow screens use a single column when needed. The keyboard focus outline stays inside each button.",
-        "Update your existing Cloudflare deployment in place to keep your checks, preferences and widget pairing. No phone update is needed."
+        "Choose what counts toward each block’s daily goal, including individual video providers, slides and Anki.",
+        "All work counts by default. Optional tasks keep their checks without adding time or tasks to the goal.",
+        "Update this dashboard in place, then install widget 4.34 from Scriptable Settings. Keep your current pairing."
       ],
-      "widgetUpdate": false
+      "widgetUpdate": true
     }
   }
 }

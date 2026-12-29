@@ -6,7 +6,11 @@
 
 To practice first, open the [interactive walkthrough](./Study-Hub-Walkthrough.html), choose **Download raw file** and open the saved file in your browser. Select **Claude Code**. Its sample plan and simulated widget work without an account.
 
-**Already paired?** Widget **4.33** lets you choose resources separately for the Home Screen and Scriptable in **Settings → Resources**. Tap **Update → Update now** when a release is available, or open **Settings → Check for updates** in the Scriptable dashboard. Run the same script again after installation. If you don’t see that setting, [enable the updater once](./Updates.md#update-your-iphone-widget) and keep your pairing.
+**Daily goal** · Pick which tasks count in each block. All assigned resources count initially. In your plan, open **Daily goal**, uncheck any resources you want to keep optional, then save. For example, choose Anki and Bootcamp and leave faculty slides available for reference. Optional work keeps its checkmarks and contributes no time or tasks to the daily goal. Rechecking the resource restores its progress. Hiding a section only changes where it appears.
+
+Update the same connected plan first, then use **Settings → Check for updates** in Scriptable to install **4.34**. Run the same paired script. Open **Settings → Count toward daily goal** and save, or make your selection on the web. The next successful sync carries those choices across devices. Separate offline plans keep the choices on each device.
+
+**Already paired?** Widget **4.34** lets you choose resources separately for the Home Screen and Scriptable in **Settings → Resources**. Tap **Update → Update now** when a release is available, or open **Settings → Check for updates** in the Scriptable dashboard. Run the same script again after installation. If you don’t see that setting, [enable the updater once](./Updates.md#update-your-iphone-widget) and keep your pairing.
 
 **Already have a working course?** Keep using it. Skip installation and see [Updates](./Updates.md). If you use regular Claude chat, go to [Try it in Claude](#try-it-in-claude).
 
