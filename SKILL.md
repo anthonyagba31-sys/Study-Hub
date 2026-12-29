@@ -30,7 +30,7 @@ Use this Claude Code plugin or Codex skill in the student's chosen private cours
 
 ## First use and continuity
 
-For a new block, offer the full schedule from the first class through the final exam. Ask which calendar or schedule to use and whether slides come from Blackboard or uploaded files. Honor the student's time budget, video providers and optional flashcard choices. Check access before promising any connection.
+For a new block, offer the full schedule from the first class through the final exam. Ask which calendar or schedule to use and whether slides come from Blackboard or uploaded files. Honor the student's time budget, Third Party Video Resource choices and optional flashcard choices. Check access before promising any connection.
 
 For an existing plan, retain its plan and task IDs, progress, custom tasks, preferences, hosting address, database and widget pairing. Setup alone never authorizes a rebuild, deployment, new pairing, sign-in or card change. For updates, distinguish the installed skill from a deployed dashboard. Read [Updates.md](Updates.md) before proposing a revision. Use the same edition and previous build for any approved connected upgrade.
 
@@ -45,3 +45,7 @@ Choose **Blocks → Schedule semester** on an updated hosted dashboard to schedu
 ## Send to notes
 
 For new students, offer optional imports. If they do not use Notability, ask which app they use, for example Goodnotes. Honor a skip. For direct requests, read the selected edition’s `modules/resources/references/send-to-notes.md`. Use the private receipt checks before download and import. A preference alone never starts automation. If an older installation lacks these files, follow Updates.md for an in-place tool update without changing the student’s study data.
+
+## Optional First Aid
+
+For textbook checks and readings, use the planning module’s references/first-aid.md in the selected edition. Offer Off, Verify only and Verify + read. Ask for the edition and permitted page references. Recheck locators when the edition changes and keep the book out of the published plan. Keep existing checkmarks when grouping lecture resources or changing display preferences.

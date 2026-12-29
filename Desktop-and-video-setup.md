@@ -8,7 +8,7 @@ Use [Study Hub for ChatGPT](./README.md) or [Study Hub for Claude](./Claude-Star
 2. Enable **Video review** and choose any combination of **Boards & Beyond**, **Bootcamp**, **Sketchy** and **Pathoma**. Use **Other** for one additional library, such as Osmosis. Leave all unchecked to skip videos.
 3. Select clips or full lessons, set your playback speed and export **choices.json**. Keep it in your private course folder. Ask your assistant to use those choices when building the plan.
 
-> Plan my whole block using my schedule and slides. Match each objective to the best verified material across my chosen libraries. Use a single study budget and keep duplicate explanations optional. Show the provider, exact lesson, verified timestamps, source slides and gaps. Preserve the IDs of unchanged assignments. Show me a draft before publishing.
+> Plan my whole block using my schedule and slides. Match each objective to the best verified material across my chosen libraries. Use a single study budget and keep duplicate explanations optional. Show the Third Party Video Resource, exact lesson, verified timestamps, source slides and gaps. Preserve the IDs of unchanged assignments. Show me a draft before publishing.
 
 **By resource** separates libraries. **Daily list** shows the library next to the task. Short sections and full lessons stay distinguishable on the phone. If the library is unknown, you may see a generic video label. An assignment without a verified link can still show a name and time.
 
@@ -35,7 +35,7 @@ Ink & Iris applies only to the dashboard logo. In the settings form, open **Plan
 
 **Daily goal** · Pick which tasks count in each block. All assigned resources count initially. In your plan, open **Daily goal**, uncheck any resources you want to keep optional, then save. For example, choose Anki and Bootcamp and leave faculty slides available for reference. Optional work keeps its checkmarks and contributes no time or tasks to the daily goal. Rechecking the resource restores its progress. Hiding a section only changes where it appears.
 
-Choose **Updates → Check for updates** on the connected dashboard. The [upgrade guide](./Updates.md) includes a request you can paste into your existing project and one-time steps for older dashboards. For separate Home Screen and Scriptable resource controls, open **Settings → Check for updates** in Scriptable and install **4.34**. If the button is missing, [enable the updater once](./Updates.md#update-your-iphone-widget). The phone checks GitHub independently during normal refreshes. If you also add a video library, preserve the IDs of unchanged assignments and give each new lesson its own ID.
+Choose **Updates → Check for updates** on the connected dashboard. The [upgrade guide](./Updates.md) includes a request you can paste into your existing project and one-time steps for older dashboards. For separate Home Screen and Scriptable resource controls, open **Settings → Check for updates** in Scriptable and install **4.35**. If the button is missing, [enable the updater once](./Updates.md#update-your-iphone-widget). The phone checks GitHub independently during normal refreshes. If you also add a video library, preserve the IDs of unchanged assignments and give each new lesson its own ID.
 
 ## Keep your progress when updating
 
