@@ -1,5 +1,5 @@
 # Study Hub
-**Classmate beta · 1.10.0-beta.5**
+**Classmate beta · 1.11.0-beta.1**
 
 ## Quick install
 
@@ -22,7 +22,11 @@ Study Hub checks existing files and notes first. It preserves annotated copies w
 
 **Daily plan** · Cards alternate between white and a tint of your selected dashboard color. On days with Anki assignments, **Today’s Anki decks** follows the Watch plan or Daily list. Check each assignment once to track it across Study Hub. This leaves your Anki collection alone.
 
-**Widget 4.33** · Open **Settings → Resources** in Scriptable. Choose **Home Screen** or **Scriptable**, then use the switches and arrows to pick which resources appear and in what order. Faculty slides start hidden on the Home Screen and remain available in Scriptable. [Update your existing widget](./Updates.md#update-your-iphone-widget) without rebuilding your plan or pairing again.
+**Daily goal** · Pick which tasks count in each block. All assigned resources count initially. In your plan, open **Daily goal**, uncheck any resources you want to keep optional, then save. For example, choose Anki and Bootcamp and leave faculty slides available for reference. Optional work keeps its checkmarks and contributes no time or tasks to the daily goal. Rechecking the resource restores its progress. Hiding a section only changes where it appears.
+
+Update the same connected plan first, then use **Settings → Check for updates** in Scriptable to install **4.34**. Run the same paired script. Open **Settings → Count toward daily goal** and save, or make your selection on the web. The next successful sync carries those choices across devices. Separate offline plans keep the choices on each device.
+
+**Widget 4.34** · Open **Settings → Resources** in Scriptable. Choose **Home Screen** or **Scriptable**, then use the switches and arrows to pick which resources appear and in what order. Faculty slides start hidden on the Home Screen and remain available in Scriptable. [Update your existing widget](./Updates.md#update-your-iphone-widget) without rebuilding your plan or pairing again.
 
 **Already paired?** [Add the updater once](./Updates.md#one-time-setup-for-an-older-paired-script) if you have a v4.30 widget with Blocks. Your private plan stays in place. Starting with widget build **4.31**, tap **Update → Update now** or open **Settings → Check for updates**. Both editions back up the old script before installation.
 
