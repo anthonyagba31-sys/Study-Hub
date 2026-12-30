@@ -5,20 +5,20 @@
     "chatgpt": {
       "version": "1.12.0-beta.11",
       "notes": [
-        "Choose Focus, Standard or Detailed. Browse tasks with Previous and Next. Enable phone swipes if you like.",
-        "Choose Practice from memory on a linked video to see one question. Return without changing any checkmarks.",
-        "Browse grouped lectures and sources. View hidden work that still counts toward your goal.",
-        "Upgrade the same dashboard first, then update the paired script to 4.36. Keep your settings and pairing."
+        "Widget 4.37 lets you dismiss the saved-plan notice for one date. It returns if the schedule changes.",
+        "Find all sessions under Classes. Cancellation and exam warnings stay visible.",
+        "In Scriptable, open your paired widget and choose Settings → Check for updates. Install 4.37 and run the same script again.",
+        "If you already have this dashboard version, only the phone needs updating. Keep the same plan and pairing."
       ],
       "widgetUpdate": true
     },
     "claude": {
       "version": "1.12.0-beta.11-claude.1",
       "notes": [
-        "Choose Focus, Standard or Detailed. Browse tasks with Previous and Next. Enable phone swipes if you like.",
-        "Choose Practice from memory on a linked video to see one question. Return without changing any checkmarks.",
-        "Browse grouped lectures and sources. View hidden work that still counts toward your goal.",
-        "Upgrade the same dashboard first, then update the paired script to 4.36. Keep your settings and pairing."
+        "Widget 4.37 lets you dismiss the saved-plan notice for one date. It returns if the schedule changes.",
+        "Find all sessions under Classes. Cancellation and exam warnings stay visible.",
+        "In Scriptable, open your paired widget and choose Settings → Check for updates. Install 4.37 and run the same script again.",
+        "If you already have this dashboard version, only the phone needs updating. Keep the same plan and pairing."
       ],
       "widgetUpdate": true
     }
