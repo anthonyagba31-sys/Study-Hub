@@ -1,9 +1,11 @@
 # Study Hub
 **Classmate beta · 1.12.0-beta.11**
 
-In Scriptable, open your paired widget and choose **Settings → Check for updates**. Install **4.37**, then rerun the same script. Keep your existing pairing. If you already have the current dashboard, this update only requires the phone. For older dashboards, [update the existing plan](./Updates.md#update-a-connected-plan) first.
+In Scriptable, open your paired widget and choose **Settings → Check for updates**. Install **4.38**, then rerun the same script. Keep your existing pairing. If you already have the current dashboard, this update only requires the phone. For older dashboards, [update the existing plan](./Updates.md#update-a-connected-plan) first.
 
-Tap **×** on the saved-plan notice to dismiss it for that date on this phone. It stays dismissed when you reopen Scriptable and returns if the schedule changes. **Classes → Only in the saved plan** still lists the sessions. Other warnings remain visible.
+Tap **×** once to hide the saved-plan reminder for every day of this block on this phone. It stays hidden when you refresh, reopen Scriptable or change the schedule. A dismissal saved in v4.37 carries over for that block.
+
+You can still see the classes under **Classes → Only in the saved plan**. Exam alerts, cancellations and schedule conflicts stay visible. To bring the reminder back, turn on **Settings → Connections → Saved-plan reminders**.
 
 Use **Focus** for one assignment at a time, **Standard** for your daily checklist or **Detailed** for the full view. In Focus, **Previous** and **Next** let you browse without checking anything off. Swipe navigation is optional in Scriptable under **Settings → Display mode**.
 
@@ -38,7 +40,7 @@ Study Hub checks existing files and notes first. It preserves annotated copies w
 
 If your widget is older than **4.36**, update the same connected plan first. Then use **Settings → Check for updates** in Scriptable and run the same paired script. Open **Settings → Count toward daily goal** and save, or make your selection on the web. The next successful sync carries those choices across devices. Separate offline plans keep the choices on each device.
 
-**Widget 4.37** · Open **Settings → Resources** in Scriptable. Choose **Home Screen** or **Scriptable**, then use the switches and arrows to pick which resources appear and in what order. Faculty slides start hidden on the Home Screen and remain available in Scriptable. [Update your existing widget](./Updates.md#update-your-iphone-widget) without rebuilding your plan or pairing again.
+**Widget 4.38** · Open **Settings → Resources** in Scriptable. Choose **Home Screen** or **Scriptable**, then use the switches and arrows to pick which resources appear and in what order. Faculty slides start hidden on the Home Screen and remain available in Scriptable. [Update your existing widget](./Updates.md#update-your-iphone-widget) without rebuilding your plan or pairing again.
 
 **Already paired?** [Add the updater once](./Updates.md#one-time-setup-for-an-older-paired-script) if you have a v4.30 widget with Blocks. Your private plan stays in place. Starting with widget build **4.31**, tap **Update → Update now** or open **Settings → Check for updates**. Both editions back up the old script before installation.
 
@@ -170,4 +172,4 @@ Under **Daily goal**, choose **Verify only** for lecture comparisons or **Verify
 
 In **Close the loop**, matched slides and recall prompts share a lecture heading. Each retains its check. Select a daily section heading or **Collapse tabs** to simplify the view. This browser remembers your choices for the block. Collapsing a section leaves the daily goal unchanged.
 
-With widget **4.37**, keep the same script and pairing. In Scriptable Settings, tap a heading to open just that section. The phone remembers each section independently.
+With widget **4.38**, keep the same script and pairing. In Scriptable Settings, tap a heading to open just that section. The phone remembers each section independently.

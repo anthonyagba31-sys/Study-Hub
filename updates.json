@@ -5,20 +5,20 @@
     "chatgpt": {
       "version": "1.12.0-beta.11",
       "notes": [
-        "Widget 4.37 lets you dismiss the saved-plan notice for one date. It returns if the schedule changes.",
-        "Find all sessions under Classes. Cancellation and exam warnings stay visible.",
-        "In Scriptable, open your paired widget and choose Settings → Check for updates. Install 4.37 and run the same script again.",
-        "If you already have this dashboard version, only the phone needs updating. Keep the same plan and pairing."
+        "Widget 4.38 remembers × for every date in the current block on this phone. Saved v4.37 dismissals carry over.",
+        "Find saved sessions under Classes. Exam and cancellation alerts stay visible. Restore the reminder in Settings → Connections → Saved-plan reminders.",
+        "In your paired Scriptable script, open Settings → Check for updates, install 4.38 and run the same script again.",
+        "Keep your plan and pairing. This widget update works with the current dashboard."
       ],
       "widgetUpdate": true
     },
     "claude": {
       "version": "1.12.0-beta.11-claude.1",
       "notes": [
-        "Widget 4.37 lets you dismiss the saved-plan notice for one date. It returns if the schedule changes.",
-        "Find all sessions under Classes. Cancellation and exam warnings stay visible.",
-        "In Scriptable, open your paired widget and choose Settings → Check for updates. Install 4.37 and run the same script again.",
-        "If you already have this dashboard version, only the phone needs updating. Keep the same plan and pairing."
+        "Widget 4.38 remembers × for every date in the current block on this phone. Saved v4.37 dismissals carry over.",
+        "Find saved sessions under Classes. Exam and cancellation alerts stay visible. Restore the reminder in Settings → Connections → Saved-plan reminders.",
+        "In your paired Scriptable script, open Settings → Check for updates, install 4.38 and run the same script again.",
+        "Keep your plan and pairing. This widget update works with the current dashboard."
       ],
       "widgetUpdate": true
     }
