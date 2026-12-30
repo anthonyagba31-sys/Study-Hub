@@ -1,7 +1,9 @@
 # Study Hub for Claude
 **Classmate beta · 1.12.0-beta.11-claude.1**
 
-[Update your existing dashboard](./Updates.md#update-a-connected-plan) first. In Scriptable choose **Settings → Check for updates**, install **4.36**, then run the same paired script again. Keep your original course folder, account and pairing.
+In Scriptable, open your paired widget and choose **Settings → Check for updates**. Install **4.37**, then rerun the same script. Keep your existing pairing. If you already have the current dashboard, this update only requires the phone. For older dashboards, [update the existing plan](./Updates.md#update-a-connected-plan) first.
+
+Tap **×** on the saved-plan notice to dismiss it for that date on this phone. It stays dismissed when you reopen Scriptable and returns if the schedule changes. **Classes → Only in the saved plan** still lists the sessions. Other warnings remain visible.
 
 Use **Focus** for one assignment at a time, **Standard** for your daily checklist or **Detailed** for the full view. In Focus, **Previous** and **Next** let you browse without checking anything off. Swipe navigation is optional in Scriptable under **Settings → Display mode**.
 
@@ -21,7 +23,7 @@ To practice first, open the [interactive walkthrough](./Study-Hub-Walkthrough.ht
 
 If your widget is older than **4.36**, update the same connected plan first. Then use **Settings → Check for updates** in Scriptable and run the same paired script. Open **Settings → Count toward daily goal** and save, or make your selection on the web. The next successful sync carries those choices across devices. Separate offline plans keep the choices on each device.
 
-**Already paired?** Widget **4.36** lets you choose resources separately for the Home Screen and Scriptable in **Settings → Resources**. Tap **Update → Update now** when a release is available, or open **Settings → Check for updates** in the Scriptable dashboard. Run the same script again after installation. If you don’t see that setting, [enable the updater once](./Updates.md#update-your-iphone-widget) and keep your pairing.
+**Already paired?** Widget **4.37** lets you choose resources separately for the Home Screen and Scriptable in **Settings → Resources**. Tap **Update → Update now** when a release is available, or open **Settings → Check for updates** in the Scriptable dashboard. Run the same script again after installation. If you don’t see that setting, [enable the updater once](./Updates.md#update-your-iphone-widget) and keep your pairing.
 
 **Already have a working course?** Keep using it. Skip installation and see [Updates](./Updates.md). If you use regular Claude chat, go to [Try it in Claude](#try-it-in-claude).
 
@@ -127,4 +129,4 @@ Under **Daily goal**, choose **Verify only** for lecture comparisons or **Verify
 
 In **Close the loop**, matched slides and recall prompts share a lecture heading. Each retains its check. Select a daily section heading or **Collapse tabs** to simplify the view. This browser remembers your choices for the block. Collapsing a section leaves the daily goal unchanged.
 
-With widget **4.36**, keep the same script and pairing. In Scriptable Settings, tap a heading to open just that section. The phone remembers each section independently.
+With widget **4.37**, keep the same script and pairing. In Scriptable Settings, tap a heading to open just that section. The phone remembers each section independently.

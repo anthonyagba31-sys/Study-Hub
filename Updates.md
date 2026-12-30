@@ -1,8 +1,10 @@
 # Update Study Hub without starting over
 
-## Study Hub 1.12.0-beta.11 and widget 4.36
+## Study Hub 1.12.0-beta.11 and widget 4.37
 
-Use ChatGPT **1.12.0-beta.11** or Claude **1.12.0-beta.11-claude.1**. [Update your existing dashboard](#update-a-connected-plan) first. In Scriptable choose **Settings → Check for updates**, install **4.36**, then run the same paired script again. Keep your original course folder, account and pairing.
+Use ChatGPT **1.12.0-beta.11** or Claude **1.12.0-beta.11-claude.1**. In Scriptable, open your paired widget and choose **Settings → Check for updates**. Install **4.37**, then rerun the same script. Keep your existing pairing. If you already have the current dashboard, this update only requires the phone. For older dashboards, [update the existing plan](#update-a-connected-plan) first.
+
+Tap **×** on the saved-plan notice to dismiss it for that date on this phone. It stays dismissed when you reopen Scriptable and returns if the schedule changes. **Classes → Only in the saved plan** still lists the sessions. Other warnings remain visible.
 
 **For an existing deployment**, use the same plan IDs, storage, hostname, credentials and previous build. Back up the current plan and checks. Preserve the migration history. ChatGPT Sites adds `0004_home.sql`. Claude Cloudflare adds `0005_home.sql`. Apply pending migrations in order to the existing database. The local server adds the table when it starts with your existing data folder. The new table stores the paired phone’s hidden resource groups so the dashboard can flag work you might miss. Verify the same checks, custom tasks, preferences, switches and pairing after the upgrade.
 
@@ -25,7 +27,7 @@ Changing tools alone leaves the deployed dashboard and phone script at their exi
 
 ## Daily goals
 
-Both editions and widget **4.36** support a separate daily goal for each block.
+Both editions and widget **4.37** support a separate daily goal for each block.
 
 **Daily goal** · Pick which tasks count in each block. All assigned resources count initially. In your plan, open **Daily goal**, uncheck any resources you want to keep optional, then save. For example, choose Anki and Bootcamp and leave faculty slides available for reference. Optional work keeps its checkmarks and contributes no time or tasks to the daily goal. Rechecking the resource restores its progress. Hiding a section only changes where it appears.
 
@@ -55,9 +57,9 @@ Update the existing dashboard in place using the steps below. Retain your plan a
 
 ## Update your iPhone widget
 
-With **4.36**, open **Settings → Resources** in Scriptable. Select **Home Screen** or **Scriptable** and use the switches and arrows to show, hide or rearrange groups. The Home Screen starts with Anki first and faculty slides hidden. The expanded plan still shows faculty slides. Use the daily goal separately to decide what counts. Reset applies only to the selected view.
+With **4.37**, open **Settings → Resources** in Scriptable. Select **Home Screen** or **Scriptable** and use the switches and arrows to show, hide or rearrange groups. The Home Screen starts with Anki first and faculty slides hidden. The expanded plan still shows faculty slides. Use the daily goal separately to decide what counts. Reset applies only to the selected view.
 
-Widget build **4.36** retains the exam countdown on the Home Screen and in the Scriptable dashboard for ChatGPT and Claude. For example, selecting Dec 23 for a Jan 11 exam shows **19 days**. The day before the exam shows **TOMORROW!** and the exam date shows **TODAY!** until the scheduled end time. Previewing a future exam day keeps **TODAY!** visible. If you have build 4.31, use the built-in updater below. Your phone, hosted dashboard and installed study tools each have their own version. A widget update changes only the software in your paired script. Your study plans, progress, preferences and pairing stay in place. Offline previews use a separate script.
+Widget build **4.37** retains the exam countdown on the Home Screen and in the Scriptable dashboard for ChatGPT and Claude. For example, selecting Dec 23 for a Jan 11 exam shows **19 days**. The day before the exam shows **TOMORROW!** and the exam date shows **TODAY!** until the scheduled end time. Previewing a future exam day keeps **TODAY!** visible. If you have build 4.31, use the built-in updater below. Your phone, hosted dashboard and installed study tools each have their own version. A widget update changes only the software in your paired script. Your study plans, progress, preferences and pairing stay in place. Offline previews use a separate script.
 
 ### If your widget already has the updater
 
@@ -73,7 +75,7 @@ If you have an original **v4.30 with Blocks** from Study Hub 1.9, you can add th
 
 1. Finish syncing, then [download Study-Hub-Setup.js](./Study-Hub-Setup.js) from this repository with **Download raw file**. Save it in **iCloud Drive → Scriptable** as a separate script. Keep the original widget script in place.
 2. In Scriptable on your iPhone, run **Study-Hub-Setup** once. If several supported scripts are found, select your paired beta. Check the name and edition, then tap **Update now**. The installer keeps the original name, connection and display settings, with a backup in **Study Hub Backups**.
-3. Run your usual widget script again. Check **Settings → Check for updates** for v4.36 or later and verify your existing progress. You can remove only the separate setup script after that. Avoid downloading the older script again from a dashboard that hasn't yet been upgraded.
+3. Run your usual widget script again. Check **Settings → Check for updates** for v4.37 or later and verify your existing progress. You can remove only the separate setup script after that. Avoid downloading the older script again from a dashboard that hasn't yet been upgraded.
 
 The installer looks for Scriptable files whose names start with Study Hub, Study_Hub or Study-Hub. It skips unsupported versions, previews and customized code. Future widget releases are verified using the signing key built into the updater. Only a public release check and a generic download go to GitHub. Your study plan and sign-in stay out of these requests.
 
@@ -172,4 +174,4 @@ Under **Daily goal**, choose **Verify only** for lecture comparisons or **Verify
 
 In **Close the loop**, matched slides and recall prompts share a lecture heading. Each retains its check. Select a daily section heading or **Collapse tabs** to simplify the view. This browser remembers your choices for the block. Collapsing a section leaves the daily goal unchanged.
 
-With widget **4.36**, keep the same script and pairing. In Scriptable Settings, tap a heading to open just that section. The phone remembers each section independently.
+With widget **4.37**, keep the same script and pairing. In Scriptable Settings, tap a heading to open just that section. The phone remembers each section independently.
