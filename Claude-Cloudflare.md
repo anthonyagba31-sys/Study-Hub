@@ -53,7 +53,7 @@ python3 -IB "$P/scripts/cloudflare.py" --input plan.json --settings choices.json
 
 **Review before publishing.** Check cloud-v1/REVIEW.json privately, compare the address in binding.json and the account, name and database ID in worker/wrangler.jsonc with Cloudflare. Stop if anything differs. The student should save the 64-character owner key from cloud-v1/OWNER-KEY.txt in a password manager. Never display it in a chat, terminal, URL or screenshot. Keep the entire project private. Publish only through the generated worker directory. Never serve the project as static files.
 
-After explicit approval for the verified destination and data, apply the initial migration and deploy. Check that the migration succeeded before continuing.
+After approval for the verified destination and data, apply the migrations through `0005_home.sql`. Confirm that each one succeeded before deploying.
 
 ```sh
 cd cloud-v1/worker
@@ -87,7 +87,16 @@ python3 -IB "$P/scripts/cloudflare.py" --input new-plan.json --settings choices.
 (cd cloud-v2/worker && npx wrangler@4 deploy --dry-run)
 ```
 
-Review the revised data and verify the **same** account, Worker, address and D1 database. With approval run `(cd cloud-v2/worker && npx wrangler@4 d1 migrations apply DB --remote && npx wrangler@4 deploy)`. Apply pending migrations only. Keep the original migration history and database. Refresh both devices and confirm a previously completed task. Removing or changing a task ID can hide its previous check. Updating the GitHub download alone does not deploy a student’s plan or fetch new lectures.
+Review the revised data and verify the **same** account, Worker, address and D1 database. After approval, run these commands from the new Worker folder.
+
+```sh
+cd cloud-v2/worker
+npx wrangler@4 d1 migrations list DB --remote
+npx wrangler@4 d1 migrations apply DB --remote
+npx wrangler@4 d1 migrations list DB --remote
+```
+
+Apply only pending migrations. Confirm that no migrations remain through `0005_home.sql` before running `npx wrangler@4 deploy`. The new table stores the hidden Home Screen resource groups for the current pairing across blocks. Update the widget to 4.36 on the same phone, then sync once. Existing visibility choices carry over and daily goal choices remain separate. Keep the original migration history and database. Refresh both devices and confirm a previously completed task. Removing or changing a task ID can hide its previous check. Updating the GitHub download alone does not deploy a student’s plan or fetch new lectures.
 
 - **Lost or exposed key** — Use the same revision procedure with the current plan and add `--rotate-owner` to the Python command. Save the fresh key privately. Deploying this change invalidates old browser sessions. Sign in with the new key, disconnect any paired widget and pair your own phone again. Retain the latest binding and migration for future updates.
 - **Stop hosting** — Save any needed progress privately first. Disconnect the widget. In your account, identify this exact Worker and D1 database using binding.json. Removing the Worker stops access. Deleting the database also removes saved progress. Never remove a resource from another project.
@@ -127,4 +136,4 @@ Verify the private build, all original assignments and the same account, Worker,
 (cd cloud-v2/worker && npx wrangler@4 d1 migrations apply DB --remote && npx wrangler@4 deploy)
 ```
 
-Keep 0001_start.sql and 0002_blocks.sql intact. Apply any missing migrations in order, including 0003_semester.sql and 0004_goals.sql on the same database before deploying the new Worker. Preserve study_goals along with progress, pairing and scheduled blocks. The existing scheduled date stays in place. Never reset the database, create a new Worker or rotate keys to add a draft.
+Keep 0001_start.sql and 0002_blocks.sql intact. Apply any missing migrations in order, including 0003_semester.sql, 0004_goals.sql and 0005_home.sql on the same database before deploying the new Worker. Preserve study_goals and study_home along with progress, pairing and scheduled blocks. The existing scheduled date stays in place. Never reset the database, create a new Worker or rotate keys to add a draft.

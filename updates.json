@@ -3,22 +3,22 @@
   "product": "study-hub",
   "editions": {
     "chatgpt": {
-      "version": "1.12.0-beta.1",
+      "version": "1.12.0-beta.11",
       "notes": [
-        "Choose First Aid checks or untimed readings under Daily goal. Use your own edition and verified page references.",
-        "Close the loop groups related slides and recall under one heading with separate checks.",
-        "Collapse tabs and daily sections in the browser or individual Settings sections in Scriptable. Each device remembers your choices.",
-        "Update your existing dashboard first, then install widget 4.35 from Scriptable Settings. Keep the same pairing."
+        "Choose Focus, Standard or Detailed. Browse tasks with Previous and Next. Enable phone swipes if you like.",
+        "Choose Practice from memory on a linked video to see one question. Return without changing any checkmarks.",
+        "Browse grouped lectures and sources. View hidden work that still counts toward your goal.",
+        "Upgrade the same dashboard first, then update the paired script to 4.36. Keep your settings and pairing."
       ],
       "widgetUpdate": true
     },
     "claude": {
-      "version": "1.12.0-beta.1-claude.1",
+      "version": "1.12.0-beta.11-claude.1",
       "notes": [
-        "Choose First Aid checks or untimed readings under Daily goal. Use your own edition and verified page references.",
-        "Close the loop groups related slides and recall under one heading with separate checks.",
-        "Collapse tabs and daily sections in the browser or individual Settings sections in Scriptable. Each device remembers your choices.",
-        "Update your existing dashboard first, then install widget 4.35 from Scriptable Settings. Keep the same pairing."
+        "Choose Focus, Standard or Detailed. Browse tasks with Previous and Next. Enable phone swipes if you like.",
+        "Choose Practice from memory on a linked video to see one question. Return without changing any checkmarks.",
+        "Browse grouped lectures and sources. View hidden work that still counts toward your goal.",
+        "Upgrade the same dashboard first, then update the paired script to 4.36. Keep your settings and pairing."
       ],
       "widgetUpdate": true
     }
